@@ -32,6 +32,11 @@
     "mains": "skids",
     "note": "Approximate: Dec 17 1903, the headwind left out, so the roll here is longer than the 12 m on the rail",
     "cockpit": {
+      "eye": [
+        -0.85,
+        0.8,
+        0.47
+      ],
       "still": {
         "throttle": "the 1903 Flyer had no throttle: its engine ran at one speed",
         "gauges": "the 1903 Flyer carried no flight instruments"

@@ -92,6 +92,9 @@ export function createTakeoffSim(root, model, opts = {}) {
   // Profile from the published figures: constant acceleration to liftoff over the ground roll.
   const vr = cfg.vr_kt * KT, vlof = (cfg.lof_kt ?? cfg.vr_kt * 1.06) * KT, accel = (vlof * vlof) / (2 * cfg.roll_m);
   const RUNUP = 5, pitchMax = cfg.pitch_deg ?? 8, climb = cfg.climb_deg ?? 4, gearTime = cfg.gear_s ?? 8, flaps = cfg.flaps ?? 0;
+  // A drooping nose (the Tu-144D): takeoff.nose { prop, value } holds it down for the takeoff and landing, and
+  // the takeoff raises it once the airplane is climbing away.
+  const nose = anim && cfg.nose && anim.props.includes(cfg.nose.prop) ? cfg.nose : null;
   const gearProps = anim ? anim.props.filter(p => /position-norm$/.test(p)) : [];
   const mainComp = anim ? anim.props.filter(p => /gear\[[1-9]\]\/compression-norm$/.test(p)) : [];
   const noseComp = anim ? anim.props.filter(p => /gear\[0\]\/compression-norm$/.test(p)) : [];
@@ -108,14 +111,15 @@ export function createTakeoffSim(root, model, opts = {}) {
   // crew does with the yoke, pedals, throttles, flap and gear levers, brakes and speedbrake.
   // One setter per property, matched once; the props the airframe animates itself are not touched here.
   const RULES = [
-    [/airspeed-indicator\/indicated-speed(-numbers)?-kt$|^velocities\/airspeed-kt$/, c => c.kt],
-    [/indicated-mach$/, c => c.kt / 661.5],
+    [/airspeed-(indicator|standby)\/indicated-speed(-numbers)?-kt$|^velocities\/airspeed-kt$/, c => c.kt],
+    [/indicated-mach$|^velocities\/mach$/, c => c.kt / 661.5],
+    [/tas-indicator\/indicated-speed-fps$|ground-speed-fps$/, c => c.kt * 1.68781],
     [/altimeter(\[\d+\])?\/indicated-altitude-ft$|^position\/altitude-agl-ft$|radar-altitude-ft$/, c => c.ft],
     [/setting-inhg$/, () => 29.92],
     [/setting-hpa$/, () => 1013],
     [/vertical-speed-fpm$|indicated-speed-fpm$/, c => c.fpm],
-    [/^velocities\/vertical-speed-fps$/, c => c.fpm / 60],
-    [/^orientation\/pitch-deg$|attitude-indicator(\[\d+\])?\/indicated-pitch-deg$/, c => c.pitch],
+    [/^velocities\/vertical-speed-fps$|vertical-speed-indicator\/indicated-speed-fps$|\/output\/vertical-speed-fps$/, c => c.fpm / 60],
+    [/^orientation\/pitch-deg$|attitude-(indicator|standby)(\[\d+\])?\/indicated-pitch-deg$/, c => c.pitch],
     [/heading(-indicator)?.*heading-deg$|magnetic-compass\/indicated-heading-deg$|^orientation\/heading-deg$/, () => 270],
     [/^engines\/engine(\[\d+\])?\/n1$/, c => lerp(21, 92, c.power)],
     [/^engines\/engine(\[\d+\])?\/n2$/, c => lerp(60, 97, c.power)],
@@ -167,7 +171,18 @@ export function createTakeoffSim(root, model, opts = {}) {
     [/^controls\/cockpit\/spoilers-lever-(rotate|translate)$/, c => c.speedbrake],
   ];
   const setters = anim ? anim.props.flatMap(p => { const r = RULES.find(([re]) => re.test(p)); return r ? [[p, r[1]]] : []; }) : [];
-  const cockpit = c => { for (const [p, f] of setters) anim.values[p] = f(c, p); };
+  // crew: the last cockpit state, for screens drawn over the model (src/screens.js), which read any
+  // property through the same rules (readout) whether or not a mesh animation names it.
+  let crew = null;
+  const cockpit = c => { crew = c; if (anim) for (const [p, f] of setters) anim.values[p] = f(c, p); };
+  const ruleOf = new Map();
+  const readout = p => {
+    if (!crew) return undefined;
+    // The copilot's and standby instruments (airspeed-indicator[1]) read what the captain's do.
+    if (!ruleOf.has(p)) { const q = p.replace(/\[\d+\]/g, ''); ruleOf.set(p, (RULES.find(([re]) => re.test(p)) ?? RULES.find(([re]) => re.test(q)))?.[1] ?? null); }
+    const f = ruleOf.get(p);
+    return f ? f(crew, p) : undefined;
+  };
   let s; // simulation state
   const reset = () => {
     s = { t: 0, x: 0, v: 0, h: 0, gamma: 0, pitch: 0, tR: null, tL: null, yLift: 0, wheel: 0, prop: 0, done: false };
@@ -234,6 +249,7 @@ export function createTakeoffSim(root, model, opts = {}) {
       for (const p of anim.props) {
         if (/elevator-pos-norm$/.test(p)) anim.values[p] = rest[p] + ele;
         else if (/flap-pos-norm$/.test(p)) anim.values[p] = rest[p] + flaps * (after < 14 ? 1 : 1 - smooth(14, 22, after));
+        else if (p === nose?.prop) anim.values[p] = nose.value * smooth(0, RUNUP - 1, t) * (after < 20 ? 1 : 1 - smooth(20, 30, after));
         else if (/velocities\/uBody-fps$/.test(p)) anim.spin[p] = s.wheel;
       }
       for (const p of rpmProps) anim.spin[p] = s.prop;
@@ -266,8 +282,8 @@ export function createTakeoffSim(root, model, opts = {}) {
 
   if (opts.kind === 'landing') return landing();
   return {
-    anim, cfg, pivot, lowestMain, tailClear, place, step, vr, RUNUP, gearTime, gearProps, tail,
-    get s() { return s; },
+    anim, cfg, pivot, lowestMain, tailClear, place, step, vr, RUNUP, gearTime, gearProps, tail, readout,
+    get s() { return s; }, get crew() { return crew; },
     reset: () => { reset(); },
   };
 
@@ -333,6 +349,7 @@ export function createTakeoffSim(root, model, opts = {}) {
         for (const p of anim.props) {
           if (/elevator-pos-norm$/.test(p)) anim.values[p] = rest[p] + ele;
           else if (/flap-pos-norm$/.test(p)) anim.values[p] = rest[p] + (lc.flaps ?? 1);
+          else if (p === nose?.prop) anim.values[p] = nose.value;
           else if (/velocities\/uBody-fps$/.test(p)) anim.spin[p] = L.wheel;
         }
         for (const p of rpmProps) anim.spin[p] = L.prop;
@@ -361,8 +378,8 @@ export function createTakeoffSim(root, model, opts = {}) {
     // lowestMain reads s.pitch: point it at the landing state.
     s = new Proxy({}, { get: (_, k) => L[k] });
     return {
-      anim, cfg, landing: lc, pivot, lowestMain, tailClear, place: placeL, step: stepL, vapp, gearProps, tail,
-      get s() { return L; },
+      anim, cfg, landing: lc, pivot, lowestMain, tailClear, place: placeL, step: stepL, vapp, gearProps, tail, readout,
+      get s() { return L; }, get crew() { return crew; },
       reset: () => { resetL(); },
     };
   }
@@ -373,12 +390,12 @@ const PILOT = /(^|\/)(pilots?|copilot|general_(co)?pilot|liner_pilot|pilotWWII|f
 /**
  * Where the captain looks from: the head of the left-hand pilot figure in the front row, in root space
  * (studio pose), and that figure's meshes, which the cockpit view hides so it does not look out through
- * its own head. Models with no pilot (the Wright Flyer) get a point at pilot height over the centre.
+ * its own head. Models with no pilot (the Wright Flyer) use cfg.eye, else a point at pilot height over the centre.
  * cfg (takeoff.cockpit): offset [x, y, z] metres added to the eye (x aft, y up), hide: mesh or file
  * names ("/regex/" allowed) that block the view and are hidden in it (a head-up display), oneSided: skins
  * drawn from outside only in the view (the Concorde's nose, whose windows are painted on).
  * @param {THREE.Object3D} root
- * @param {{ offset?: number[], hide?: string[], oneSided?: string[] }} [cfg]
+ * @param {{ offset?: number[], eye?: number[], hide?: string[], oneSided?: string[] }} [cfg]
  * @returns {{ eye: THREE.Vector3, hide: THREE.Mesh[], oneSided: THREE.Mesh[] }}
  */
 export function captainEye(root, cfg = {}) {
@@ -401,6 +418,8 @@ export function captainEye(root, cfg = {}) {
     return { meshes, minX, eye: new THREE.Vector3(c[0] - 0.06, top - 0.12, c[2]) };
   });
   if (!list.length) {
+    // No figure aboard (the Wright Flyer, flown prone): cockpit.eye gives the pilot's eye point in model axes.
+    if (cfg.eye) return { eye: new THREE.Vector3(...cfg.eye).add(shift), hide: extra, oneSided };
     const b = new THREE.Box3().setFromObject(root), c = b.getCenter(new THREE.Vector3());
     return { eye: new THREE.Vector3(c.x, b.min.y + 1.0, 0).add(shift), hide: extra, oneSided };
   }

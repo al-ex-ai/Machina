@@ -25,7 +25,7 @@ const cockpitMain = rest.includes('--cockpit');
 const instruments = rest.includes('--instruments') || cockpitMain;
 // Cockpit files also keep what the crew moves: yoke or stick, pedals, throttles and the other engine levers,
 // flap and gear levers, brakes; and the engine gauges. The takeoff and landing scenes drive them all.
-const INSTR = /^(instrumentation\/|orientation\/(pitch|roll|heading)-deg$|velocities\/(airspeed-kt|vertical-speed-fps)$|position\/altitude-agl-ft$|autopilot\/internal\/current-vertical-speed-fpm$|engines\/engine(\[\d+\])?\/(n1|n2|rpm|egt-degf|egt-degc|fuel-flow_pph|fuel-flow-gph|mp-osi|mp-inhg|oil-pressure-psi|oil-temperature-degf|cht-degf|epr|thrust_lb|torque-ftlb)$|surface-positions\/[\w-]+-pos-norm$|controls\/flight\/(elevator|aileron|rudder|flaps|speedbrake|spoilers|elevator-trim)$|controls\/engines\/engine(\[\d+\])?\/(throttle|mixture|propeller-pitch|condition|reverser)$|controls\/gear\/(gear-down|brake-left|brake-right|brake-parking)$|fcs\/(elevator|rudder|left-aileron|right-aileron)-pos-(rad|deg|norm)$|controls\/cockpit\/(flaps-lever(-rotate)?|gear-lever|rudder-pedal|brake-pedal-(left|right)|spoilers-lever-(rotate|translate))$)/;
+const INSTR = /^(instrumentation\/|orientation\/(pitch|roll|heading)-deg$|velocities\/(airspeed-kt|vertical-speed-fps)$|position\/altitude-agl-ft$|autopilot\/internal\/current-vertical-speed-fpm$|engines\/(engine(\[\d+\])?|active-engine)\/(n1|n2|rpm|egt-degf|egt-degc|fuel-flow_pph|fuel-flow-gph|mp-osi|mp-inhg|oil-pressure-psi|oil-temperature-degf|cht-degf|epr|thrust_lb|torque-ftlb)$|surface-positions\/[\w-]+-pos-norm$|controls\/flight\/(elevator|aileron|rudder|flaps|speedbrake|spoilers|elevator-trim)$|controls\/engines\/engine(\[\d+\])?\/(throttle|mixture|propeller-pitch|condition|reverser)$|controls\/gear\/(gear-down|brake-left|brake-right|brake-parking)$|fcs\/(elevator|rudder|left-aileron|right-aileron)-pos-(rad|deg|norm)$|controls\/cockpit\/(flaps-lever(-rotate)?|gear-lever|rudder-pedal|brake-pedal-(left|right)|spoilers-lever-(rotate|translate))$)/;
 // /params/x=property: the value of an alias the including model sets (e.g. a shared propeller XML's
 // /params/rpm, given per engine by the airframe XML that includes it).
 const paramArgs = rest.filter(s => s.startsWith('/params/'));
@@ -35,7 +35,11 @@ const POSE = [ // property pattern -> value
   ...sets.map(kv => { const i = kv.lastIndexOf('='); return [exact(kv.slice(0, i)), Number(kv.slice(i + 1)), kv.slice(0, i)]; }),
   [/gear\/gear\[\d+\]\/position-norm/, 1],
 ];
-const ANIM = /^(gear\/gear\[\d+\]\/(position|compression)-norm|surface-positions\/(flap|elevator|rudder)-pos-norm|engines\/engine\[\d+\]\/(rpm|n1|n2)|velocities\/uBody-fps)$/;
+const ANIM0 = /^(gear\/gear\[\d+\]\/(position|compression)-norm|surface-positions\/(flap|elevator|rudder)-pos-norm|engines\/engine\[\d+\]\/(rpm|n1|n2)|velocities\/uBody-fps)$/;
+// --keep=<property>: also keep the animations on a property the model uses for something the scenes
+// move, such as the Tu-144D nose, which droops on surface-positions/wing-fold-pos-norm (takeoff.nose).
+const KEEP = rest.filter(s => s.startsWith('--keep=')).map(s => s.slice(7));
+const ANIM = { test: p => ANIM0.test(p) || KEEP.includes(p) };
 const xml = readFileSync(xmlPath, 'latin1').replace(/<!--[\s\S]*?-->/g, '');
 // Property aliases: <property alias="/params/a/b"/> reads the text of <params><a><b> in this file.
 const params = new Map();

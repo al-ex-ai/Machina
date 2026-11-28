@@ -412,6 +412,11 @@ export async function loadAssetModel(model, opts = {}) {
   const root = assembleParts(loaded, model);
   // The Machina livery is the default for models that opt in; "original" keeps the source paint.
   if (a.machina && !opts.original) applyMachinaPaint(root, a.machina, { stripe: opts.accent });
+  // FlightGear 2D panels and glass displays, drawn parked; the takeoff scene redraws them as it flies.
+  if (files.some(f => f.panel2d) || a.displays?.length) {
+    const { attachScreens } = await import('./screens.js');
+    root.userData.screens = await attachScreens(root, model, base).catch(err => { console.warn('screens', err); return null; });
+  }
   return root;
 }
 

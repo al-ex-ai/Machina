@@ -1,0 +1,21 @@
+AC3Db
+MATERIAL "panel2d" rgb 1 1 1  amb 1 1 1  emis 0 0 0  spec 0 0 0  shi 0  trans 0
+OBJECT world
+kids 1
+OBJECT poly
+name "panel2d"
+texture "panel2d.png"
+numvert 4
+-21.495 0.872 -0.546
+-20.842 0.872 -0.458
+-20.842000000000002 1.1985000000000001 -0.45799999999999996
+-21.495 1.1985 -0.546
+numsurf 1
+SURF 0x10
+mat 0
+refs 4
+0 0 0
+1 1 0
+2 1 1
+3 0 1
+kids 0

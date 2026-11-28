@@ -30,11 +30,7 @@
     "climb_deg": 7,
     "rpm": 2200,
     "note": "Approximate: mid-weight takeoff, flaps 10",
-    "cockpit": {
-      "still": {
-        "throttle": "the package animates RHthrottle and LHthrottle, but its cockpit mesh does not contain them"
-      }
-    }
+    "cockpit": {}
   },
   "asset": {
     "path": "assets/aircraft/dhc6",
@@ -8123,6 +8119,254 @@
               0,
               0,
               -1
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Flightdeck/flightdeck.ac",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "translate",
+            "objects": [
+              "RHpedal"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 0.025,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "LHpedal"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 0.025,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Yoke",
+              "Yoke1",
+              "Yoke2",
+              "tiller"
+            ],
+            "prop": "controls/flight/elevator",
+            "factor": 10,
+            "origin": [
+              -3.663,
+              -0.401,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Yoke1"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": 40,
+            "origin": [
+              -3.644,
+              0.267,
+              0.516
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Yoke2"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": 40,
+            "origin": [
+              -3.644,
+              0.267,
+              -0.491
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "LHthrottle"
+            ],
+            "prop": "controls/engines/engine[0]/throttle",
+            "factor": 8.8,
+            "origin": [
+              -3.6,
+              2.14,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "RHthrottle"
+            ],
+            "prop": "controls/engines/engine[1]/throttle",
+            "factor": 8.8,
+            "origin": [
+              -3.6,
+              2.14,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "LHprop"
+            ],
+            "prop": "controls/engines/engine[0]/propeller-pitch",
+            "factor": 12.4,
+            "origin": [
+              -3.6,
+              2.14,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "RHprop"
+            ],
+            "prop": "controls/engines/engine[1]/propeller-pitch",
+            "factor": 12.4,
+            "origin": [
+              -3.6,
+              2.14,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "LHcondition"
+            ],
+            "prop": "controls/engines/engine[0]/condition",
+            "factor": 12.8,
+            "origin": [
+              -3.6,
+              2.14,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "RHcondition"
+            ],
+            "prop": "controls/engines/engine[1]/condition",
+            "factor": 12.8,
+            "origin": [
+              -3.6,
+              2.14,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "trimwheel-elevator"
+            ],
+            "prop": "controls/flight/elevator-trim",
+            "factor": 360,
+            "origin": [
+              -3.0756,
+              -0.0467,
+              0.202
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "trimind-elevator"
+            ],
+            "prop": "controls/flight/elevator-trim",
+            "factor": 21,
+            "origin": [
+              -3.0671,
+              -0.0557,
+              0.1915
+            ],
+            "axis": [
+              0,
+              0,
+              1
             ]
           }
         ],

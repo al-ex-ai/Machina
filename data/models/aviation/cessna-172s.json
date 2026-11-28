@@ -1458,6 +1458,58 @@
           }
         ],
         "poseState": {}
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/AI/AI-fg1000.ac",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/FG1000/GDU-1044B.1.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -0.357,
+              "y": -0.2,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/FG1000/GDU-1040.2.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -0.357,
+              "y": 0.15,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
       }
     ],
     "recolor": {
@@ -1468,7 +1520,21 @@
         192,
         236
       ]
-    }
+    },
+    "displays": [
+      {
+        "mesh": "Screen1",
+        "kind": "pfd",
+        "style": "boeing",
+        "file": "Models/Interior/Panel/Instruments/FG1000/GDU-1044B.1.ac"
+      },
+      {
+        "mesh": "Screen2",
+        "kind": "nd",
+        "style": "boeing",
+        "file": "Models/Interior/Panel/Instruments/FG1000/GDU-1040.2.ac"
+      }
+    ]
   },
   "landing": {
     "vapp_kt": 65,

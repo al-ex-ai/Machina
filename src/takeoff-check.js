@@ -1,6 +1,9 @@
 // Takeoff checks run without a browser (test/takeoff.test.js, scripts/check-takeoff.js): the model's own
 // animations played at the takeoff's start state and with the gear up, measured against the studio pose.
 import * as THREE from 'three';
+import { panelState, panelReader } from './panel2d.js';
+import { readings } from './glass.js';
+import { displayMeshes } from './screen-uv.js';
 import { fgAnimator } from './fg-anim.js';
 import { createTakeoffSim } from './takeoff-sim.js';
 
@@ -114,10 +117,12 @@ export function measureTakeoffRun(root, model, { every = 0.1, kind = 'takeoff' }
 /**
  * Which cockpit and cabin meshes move during a takeoff or landing (yokes, pedals, levers, needles, digit
  * drums): those whose own matrix or texture coordinates change between samples once the scene is going.
+ * panels: [{ name, spec }] FlightGear 2D panels of the model (src/panel2d.js); one whose picture changes
+ * counts as moving gauges.
  * @returns {{ moved: string[], kinds: Set<string> }} moved: source names of the meshes that moved;
  *   kinds: which crew props drove them (controls, throttle, gauges)
  */
-export function cockpitMotion(root, model, { kind = 'takeoff', every = 0.5 } = {}) {
+export function cockpitMotion(root, model, { kind = 'takeoff', every = 0.5, panels = [] } = {}) {
   const sim = createTakeoffSim(root, model, { kind });
   const inside = [];
   // The cabin parts, and cockpit files filed under another part (the 777's pedestal).
@@ -125,6 +130,10 @@ export function cockpitMotion(root, model, { kind = 'takeoff', every = 0.5 } = {
   root.traverse(o => { if (!o.isMesh) return; let p = o; while (p && !p.userData.part) p = p.parent; if (p?.userData.system === 'interior' || COCKPIT_FILE.test(o.userData.file ?? '')) inside.push(o); });
   const end = kind === 'landing' ? () => sim.s.done : () => sim.s.tL !== null && sim.s.t > sim.s.tL + 25;
   const first = new Map(), moved = new Set(), kinds = new Set();
+  const panelFirst = new Map(), panelMoved = new Set(), read = panelReader(sim);
+  // Glass displays (asset.displays) whose screen mesh is there, drawn from the crew state.
+  const shown = (model.asset.displays ?? []).filter(d => displayMeshes(root, d).length);
+  const glassFirst = new Map();
   const snap = o => [...o.matrix.elements, ...(o.userData.fgTex ? o.geometry.attributes.uv.array.slice(0, 8) : [])];
   let next = 1;
   sim.place();
@@ -132,6 +141,19 @@ export function cockpitMotion(root, model, { kind = 'takeoff', every = 0.5 } = {
     sim.step(0.02);
     if (sim.s.t < next) continue;
     next += every;
+    for (const d of shown) {
+      const k = `${d.file ?? ''}:${d.mesh}`;
+      if (panelMoved.has(k)) continue;
+      const now = JSON.stringify(readings(sim.crew, model));
+      if (!glassFirst.has(k)) glassFirst.set(k, now);
+      else if (now !== glassFirst.get(k)) { panelMoved.add(k); kinds.add('gauges'); }
+    }
+    for (const { name, spec } of panels) {
+      if (panelMoved.has(name)) continue;
+      const now = JSON.stringify(panelState(spec, read));
+      if (!panelFirst.has(name)) panelFirst.set(name, now);
+      else if (now !== panelFirst.get(name)) { panelMoved.add(name); kinds.add('gauges'); }
+    }
     for (const o of inside) {
       const now = snap(o);
       if (!first.has(o)) { first.set(o, now); continue; }
@@ -147,5 +169,5 @@ export function cockpitMotion(root, model, { kind = 'takeoff', every = 0.5 } = {
   }
   sim.anim?.reset();
   root.matrixAutoUpdate = true; root.matrix.identity(); root.updateMatrixWorld(true);
-  return { moved: [...moved].map(o => o.userData.source ?? o.name), kinds };
+  return { moved: [...[...moved].map(o => o.userData.source ?? o.name), ...panelMoved], kinds };
 }

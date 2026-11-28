@@ -37,10 +37,7 @@
     "cockpit": {
       "hide": [
         "hud_screen"
-      ],
-      "still": {
-        "gauges": "glass cockpit: the displays have no drawn picture yet, and the standby instruments are glass too"
-      }
+      ]
     }
   },
   "geometry": {
@@ -3523,7 +3520,43 @@
       "plain": [
         "sharklets"
       ]
-    }
+    },
+    "displays": [
+      {
+        "mesh": "pfd1.screen",
+        "kind": "pfd",
+        "style": "airbus"
+      },
+      {
+        "mesh": "pfd2.screen",
+        "kind": "pfd",
+        "style": "airbus"
+      },
+      {
+        "mesh": "ND.screen",
+        "kind": "nd",
+        "style": "airbus"
+      },
+      {
+        "mesh": "ND_R.screen",
+        "kind": "nd",
+        "style": "airbus"
+      },
+      {
+        "mesh": "uecam.screen",
+        "kind": "engines",
+        "style": "airbus",
+        "hide": [
+          "uecam.screen2"
+        ],
+        "file": "Models/Instruments/Upper-ECAM/res/Upper-ECAM.ac"
+      },
+      {
+        "mesh": "lecam.screen",
+        "kind": "secondary",
+        "style": "airbus"
+      }
+    ]
   },
   "landing": {
     "vapp_kt": 133,

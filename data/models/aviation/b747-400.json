@@ -5466,7 +5466,34 @@
         190,
         234
       ]
-    }
+    },
+    "displays": [
+      {
+        "mesh": "pfdScreen",
+        "kind": "pfd",
+        "style": "boeing"
+      },
+      {
+        "mesh": "ndScreenL",
+        "kind": "nd",
+        "style": "boeing"
+      },
+      {
+        "mesh": "ndScreenR",
+        "kind": "nd",
+        "style": "boeing"
+      },
+      {
+        "mesh": "Upper-EICAS-Screen",
+        "kind": "engines",
+        "style": "boeing"
+      },
+      {
+        "mesh": "Lower-EICAS-Screen",
+        "kind": "secondary",
+        "style": "boeing"
+      }
+    ]
   },
   "parts": {
     "engine-1": {

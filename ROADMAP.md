@@ -56,18 +56,26 @@ One milestone per week. Each milestone ends with everything committed, `npm test
 - One screen with tabs (Line-up, Overlay, Silhouettes, Specs) instead of a long page; the silhouette sheet scales to fit
 - Opened from the Compare tab or the compare button on any model page; the selection lives in the URL
 
+## M3.5 Flight (done)
+
+- Takeoff and landing for every listed airplane, from published rotation speeds, approach speeds and ground rolls
+- Gear, doors, oleos, flaps, elevator, propellers and wheels moved by each model's own FlightGear animations, groups, selects and expressions included
+- Follow, runway spotter, chase and cockpit cameras; pilots at each type's captain eye point, seats in every x-ray
+- Live cockpits: yokes, sticks, pedals, throttles and levers follow the controls; analog gauges from the FlightGear instrument animations, FlightGear 2D panels drawn in 3D, and drawn glass screens (PFD, ND, engines) in a Boeing or Airbus manner
+- Takeoff, landing and cockpit rules in MODEL_STANDARD.md, checked frame by frame by the tests
+
 ## M4. Deeper detail
 
-- Animations from the FlightGear model data: flaps, slats, gear retraction, rotors and propellers
+- Animations from the FlightGear model data: flaps, slats, gear retraction, rotors and propellers (done for airplanes with the flight scenes; rotors still to do)
 - Labels with leader lines and a measure tool (click two points)
 - Cutaway view and richer part data sheets
 - Machina livery for engines and any remaining plain models
 
 ## M5. More aircraft and categories (in progress)
 
-- Shipped: 777, A380 real mesh, 707 full package, Spitfire Mk IX, P-51D (Warbirds collection), Helicopters category with classes and collections
-- In the workshop: Ju 52 (silver finish and markings to finish), DC-3 and Tu-154M (below the standard)
-- Next FlightGear batch, each held to MODEL_STANDARD.md: Constellation L-1049H, CH-47, Alouette III, Bell X-1, DC-6, ATR 72, EC135
+- Shipped: 777, A380 real mesh, 707 full package, Spitfire Mk IX, P-51D (Warbirds collection), Helicopters category with classes and collections, Ju 52, Constellation L-1049H, DC-3, DHC-6, EC135, Tu-154B-2, Tu-144D, Yak-40
+- In the workshop: Tu-154M (below the standard)
+- Next FlightGear batch, each held to MODEL_STANDARD.md: Boeing 314 Clipper, DC-6, CH-47, Alouette III, Bell X-1, ATR 72
 - Space category from NASA's public-domain models: Space Shuttle, ISS, Hubble, Curiosity
 
 ## M6. Data and authoring

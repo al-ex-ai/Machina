@@ -15,8 +15,8 @@ if (!root || !modelFile) { console.error('Usage: node scripts/import-fg-interior
 const model = JSON.parse(readFileSync(modelFile, 'utf8'));
 const dest = model.asset.path;
 const aircraftName = basename(normalize(root));
-const INSIDE = /(^|\/)vc[._]|interior|cockpit|panel|instrument|seat|pilot|yoke|pedal|cabin|stick|throttle|glareshield/i;
-const SKIP = /light(source|cone|_cone)|spot_light|roof_light|lightmap|halo|flare|effects?\/|lights?\/|sounds?\/|shadow|\/ai\/|immat|livery|liveries|procedural|flame|smoke|reflect|ground\/|services?\/|stairs?\b|pushback|catering|chocks?\b|traffic.?cone|floats?\b|amphib|\bskis?\b/i;
+const INSIDE = /(^|\/)vc[._]|interior|cockpit|flight.?deck|panel|instrument|seat|pilot|yoke|pedal|cabin|stick|throttle|glareshield/i;
+const SKIP = /light(source|cone|_cone)|spot_light|roof_light|lightmap|halo|flare|effects?\/|lights?\/|sounds?\/|shadow|(?<!instruments)\/ai\/|immat|livery|liveries|procedural|flame|smoke|reflect|ground\/|services?\/|stairs?\b|pushback|catering|chocks?\b|traffic.?cone|floats?\b|amphib|\bskis?\b/i;
 
 const num = (block, tag) => { const m = new RegExp(`<${tag}>\\s*([-\\d.eE+]+)\\s*</${tag}>`).exec(block); return m ? Number(m[1]) : undefined; };
 function placement(block) {

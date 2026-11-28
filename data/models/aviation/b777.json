@@ -10815,7 +10815,68 @@
         "fin",
         "rudder"
       ]
-    }
+    },
+    "displays": [
+      {
+        "mesh": "EFIS.screen",
+        "file": "Models/Instruments/PFD/PFD_L.ac",
+        "kind": "pfd",
+        "style": "boeing",
+        "hide": [
+          "*"
+        ]
+      },
+      {
+        "mesh": "EFIS.screen",
+        "file": "Models/Instruments/PFD/PFD_R.ac",
+        "kind": "pfd",
+        "style": "boeing",
+        "hide": [
+          "*"
+        ]
+      },
+      {
+        "mesh": "ND.screenL",
+        "kind": "nd",
+        "style": "boeing",
+        "file": "Models/Instruments/ND/ND_L.ac",
+        "hide": [
+          "*"
+        ]
+      },
+      {
+        "mesh": "ND.screenR",
+        "kind": "nd",
+        "style": "boeing",
+        "file": "Models/Instruments/ND/ND_R.ac",
+        "hide": [
+          "*"
+        ]
+      },
+      {
+        "mesh": "EFIS.screen",
+        "file": "Models/Instruments/UEICAS/UEICAS.ac",
+        "kind": "engines",
+        "style": "boeing",
+        "hide": [
+          "EFIS.screenoff",
+          "Models/Instruments/UEICAS/analog.ac::*",
+          "Models/Instruments/UEICAS/analog1.ac::*",
+          "Models/Instruments/UEICAS/flap-gear.ac::*"
+        ]
+      },
+      {
+        "mesh": "MFD.screen",
+        "kind": "secondary",
+        "style": "boeing",
+        "hide": [
+          "MFD.screenoff",
+          "Models/Instruments/stby-ai.ac::StbyAI.screenoff",
+          "Models/Instruments/stby-asi.ac::StbyAsi.screenoff",
+          "Models/Instruments/stby-alt.ac::StbyAlt.screenoff"
+        ]
+      }
+    ]
   },
   "landing": {
     "vapp_kt": 145,

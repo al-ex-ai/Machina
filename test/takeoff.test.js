@@ -67,7 +67,9 @@ for (const m of listed) {
   // and gauges move, unless takeoff.cockpit.still says why the package's cockpit cannot.
   for (const kind of m.landing ? ['takeoff', 'landing'] : ['takeoff']) test(`${m.id}: the cockpit moves during the ${kind}`, () => {
     const c = m.takeoff?.cockpit ?? {};
-    const r = cockpitMotion(loadAssetNode(m), m, { kind });
+    // FlightGear 2D panels (scripts/fg-panel.js) count when their picture changes.
+    const panels = (m.asset.files ?? []).filter(f => f.panel2d).map(f => ({ name: f.file, spec: JSON.parse(readFileSync(`${ROOT}${m.asset.path}/${f.panel2d}`, 'utf8')) }));
+    const r = cockpitMotion(loadAssetNode(m), m, { kind, panels });
     assert.ok(r.moved.length >= 3, `only ${r.moved.length} cockpit meshes move (${r.moved.join(', ')})`);
     // takeoff.cockpit.still: { kind: why } for what the package's cockpit cannot move (no separate lever drawn, glass displays).
     const still = c.still ?? {};

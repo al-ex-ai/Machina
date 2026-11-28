@@ -36,11 +36,7 @@
         0,
         -0.08,
         0
-      ],
-      "still": {
-        "throttle": "the package draws its throttle quadrant without separate levers, so there is nothing to move",
-        "controls": "the package draws no control yokes or rudder pedals in its flight deck"
-      }
+      ]
     }
   },
   "asset": {
@@ -23635,6 +23631,651 @@
           "label": "Passenger seats",
           "system": "interior"
         }
+      },
+      {
+        "file": "Models/FlightDeck/flightdeck.ac",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "throttle.l"
+            ],
+            "prop": "controls/engines/engine[0]/throttle",
+            "factor": 40,
+            "origin": [
+              -23.3103,
+              1.3439,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "throttle.r"
+            ],
+            "prop": "controls/engines/engine[1]/throttle",
+            "factor": 40,
+            "origin": [
+              -23.3103,
+              1.3439,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "flaps.lever"
+            ],
+            "prop": "controls/flight/flaps",
+            "factor": 70,
+            "origin": [
+              -23.3103,
+              1.3439,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "spdbrk.lever"
+            ],
+            "prop": "controls/flight/speedbrake",
+            "factor": 60,
+            "origin": [
+              -23.3103,
+              1.3439,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "pedal.left"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 0.1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "pedal.right"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -0.1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "pedal.left",
+              "pedal.right"
+            ],
+            "prop": "controls/gear/brake-left",
+            "factor": -0.06,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "yoke.left.roll",
+              "yoke.right.roll",
+              "yokepitch"
+            ],
+            "prop": "controls/flight/elevator",
+            "factor": 30,
+            "origin": [
+              -23.279,
+              1.1191,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "yoke.left.roll"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": 30,
+            "origin": [
+              0,
+              1.7127,
+              0.5776
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "yoke.right.roll"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": 30,
+            "origin": [
+              0,
+              1.7127,
+              -0.5776
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "tiller.l"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 45,
+            "origin": [
+              -23.1922,
+              1.5636,
+              1.1832
+            ],
+            "axis": [
+              -0.496552,
+              -0.725227,
+              0.476951
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "tiller.r"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 45,
+            "origin": [
+              -23.1922,
+              1.5636,
+              -1.1832
+            ],
+            "axis": [
+              -0.496552,
+              -0.725227,
+              -0.476951
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "gearlever"
+            ],
+            "prop": "controls/gear/gear-down",
+            "factor": 60,
+            "origin": [
+              -23.767,
+              1.651,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "wxradar-tilt"
+            ],
+            "prop": "instrumentation/wxradar/tilt",
+            "table": [
+              [
+                -1,
+                -16
+              ],
+              [
+                -2,
+                -32
+              ],
+              [
+                -3,
+                -48
+              ],
+              [
+                -4,
+                -64
+              ],
+              [
+                -5,
+                -80
+              ],
+              [
+                -6,
+                -84
+              ],
+              [
+                -7,
+                -88
+              ],
+              [
+                -8,
+                -92
+              ],
+              [
+                -9,
+                -96
+              ],
+              [
+                -10,
+                -100
+              ],
+              [
+                -11,
+                -104
+              ],
+              [
+                -12,
+                -108
+              ],
+              [
+                -13,
+                -112
+              ],
+              [
+                -14,
+                -116
+              ],
+              [
+                -15,
+                -120
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                16
+              ],
+              [
+                2,
+                32
+              ],
+              [
+                3,
+                48
+              ],
+              [
+                4,
+                64
+              ],
+              [
+                5,
+                80
+              ],
+              [
+                6,
+                84
+              ],
+              [
+                7,
+                88
+              ],
+              [
+                8,
+                92
+              ],
+              [
+                9,
+                96
+              ],
+              [
+                10,
+                100
+              ],
+              [
+                11,
+                104
+              ],
+              [
+                12,
+                108
+              ],
+              [
+                13,
+                112
+              ],
+              [
+                14,
+                116
+              ],
+              [
+                15,
+                120
+              ]
+            ],
+            "origin": [
+              -22.8038,
+              0,
+              0.1589
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "wxradar-master"
+            ],
+            "prop": "instrumentation/wxradar/serviceable",
+            "factor": 60,
+            "origin": [
+              0,
+              1.3484,
+              0.1985
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "wxradar-multi-scan"
+            ],
+            "prop": "instrumentation/wxradar/multi-scan",
+            "factor": 60,
+            "origin": [
+              0,
+              1.3484,
+              0.1082
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "wxradar-precip"
+            ],
+            "prop": "instrumentation/wxradar/precip",
+            "factor": 40,
+            "origin": [
+              -22.7939,
+              1.347,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "navrange"
+            ],
+            "prop": "instrumentation/ndfull/range",
+            "table": [
+              [
+                1,
+                -120
+              ],
+              [
+                2,
+                -90
+              ],
+              [
+                4,
+                -60
+              ],
+              [
+                8,
+                -30
+              ],
+              [
+                16,
+                0
+              ],
+              [
+                32,
+                30
+              ],
+              [
+                64,
+                60
+              ],
+              [
+                128,
+                90
+              ],
+              [
+                250,
+                120
+              ]
+            ],
+            "origin": [
+              -23.7522,
+              1.9529,
+              0.3519
+            ],
+            "axis": [
+              -0.959531,
+              -0.281602,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "navrange1"
+            ],
+            "prop": "instrumentation/ndfull/range",
+            "table": [
+              [
+                1,
+                -120
+              ],
+              [
+                2,
+                -90
+              ],
+              [
+                4,
+                -60
+              ],
+              [
+                8,
+                -30
+              ],
+              [
+                16,
+                0
+              ],
+              [
+                32,
+                30
+              ],
+              [
+                64,
+                60
+              ],
+              [
+                128,
+                90
+              ],
+              [
+                250,
+                120
+              ]
+            ],
+            "origin": [
+              -23.7522,
+              1.9522,
+              -0.3137
+            ],
+            "axis": [
+              -0.956674,
+              -0.291162,
+              0
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "stby-ai"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "orientation/pitch-deg",
+                "factor": 0.00473764,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "kind": "rotate",
+                "prop": "orientation/roll-deg",
+                "factor": 1,
+                "offset": 0,
+                "axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "center": [
+                  0.25,
+                  0.5
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "vor.btn"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nd-settings/vor",
+                "factor": -0.25,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "wpt.btn",
+              "fix.btn"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nd-settings/wpt",
+                "factor": -0.25,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "arpt.btn"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nd-settings/arpt",
+                "factor": -0.25,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       }
     ],
     "fallback": {

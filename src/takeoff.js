@@ -186,6 +186,9 @@ export function startTakeoff(viewer, model, hud, onExit) {
   const { anim, vr, RUNUP, gearTime, gearProps, tail } = sims.takeoff;
   const step = dt => sim.step(dt), place = () => sim.place();
   blur = propellerBlur(root, anim);
+  // Cockpit screens (FlightGear 2D panels) drawn from the simulation while it runs.
+  let screens = null;
+  root.traverse(o => { if (o.userData.screens) screens = o.userData.screens; });
   const reset = () => { sim.reset(); blur.set(0); };
 
   // Cameras: follow (orbit freely while it tracks the model), runway (a spectator beside the runway
@@ -311,6 +314,7 @@ export function startTakeoff(viewer, model, hud, onExit) {
       place();
     }
     aim();
+    if (mode === 'cockpit') screens?.update(sim);
     $('#to-phase').textContent = phase();
     $('#to-kt').textContent = Math.round(sim.s.v / KT);
     $('#to-ft').textContent = Math.round(sim.s.h * FT);
@@ -323,6 +327,7 @@ export function startTakeoff(viewer, model, hud, onExit) {
     viewer.scene.remove(scenery);
     scenery.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } });
     blur.dispose();
+    screens?.update(null, true);
     sim.anim?.reset();
     root.matrix.identity();
     root.matrixAutoUpdate = true;

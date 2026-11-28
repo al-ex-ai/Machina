@@ -8310,7 +8310,48 @@
       ],
       "titleY": 0.6,
       "titleSize": 0.75
-    }
+    },
+    "displays": [
+      {
+        "mesh": "nd.l",
+        "file": "Models/FlightDeck/fd_panel.ac",
+        "kind": "nd",
+        "style": "airbus",
+        "hide": [
+          "Cube.236"
+        ]
+      },
+      {
+        "mesh": "nd.r",
+        "file": "Models/FlightDeck/fd_panel.ac",
+        "kind": "nd",
+        "style": "airbus",
+        "hide": [
+          "Cube.232"
+        ]
+      },
+      {
+        "mesh": "vsd.l",
+        "file": "Models/FlightDeck/fd_panel.ac",
+        "kind": "vsd",
+        "style": "airbus"
+      },
+      {
+        "mesh": "vsd.r",
+        "file": "Models/FlightDeck/fd_panel.ac",
+        "kind": "vsd",
+        "style": "airbus"
+      },
+      {
+        "mesh": "ewd",
+        "file": "Models/FlightDeck/fd_panel.ac",
+        "kind": "engines",
+        "style": "airbus",
+        "hide": [
+          "Cube.229"
+        ]
+      }
+    ]
   },
   "landing": {
     "vapp_kt": 138,

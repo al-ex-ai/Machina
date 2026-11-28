@@ -28,7 +28,13 @@
     "climb_deg": 7,
     "gear_s": 10,
     "jet": true,
-    "note": "Approximate: mid-weight takeoff, flaps 15"
+    "note": "Approximate: mid-weight takeoff, flaps 15",
+    "cockpit": {
+      "hide": [
+        "MESH178",
+        "MESH199"
+      ]
+    }
   },
   "sources": [
     {
@@ -11752,7 +11758,8 @@
     "hide": [
       "/_nav$/",
       "/halo/i",
-      "crew"
+      "crew",
+      "/^(hs|hotspot)(_?\\d+)*$|_hotspot_\\d+$/"
     ],
     "parts": [
       {

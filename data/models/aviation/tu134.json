@@ -30,6 +30,9 @@
     "jet": true,
     "note": "Approximate: mid-weight takeoff",
     "cockpit": {
+      "hide": [
+        "intvitres"
+      ],
       "still": {
         "throttle": "the package draws its throttle quadrant without separate levers, so there is nothing to move"
       }

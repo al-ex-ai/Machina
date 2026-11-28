@@ -40,10 +40,7 @@
         "Front_1",
         "Screen_0",
         "Screen_1"
-      ],
-      "still": {
-        "gauges": "the main instrument panel is a 2D panel in FlightGear, so the 3D flight deck has no gauges to move"
-      }
+      ]
     }
   },
   "sources": [
@@ -4011,6 +4008,231 @@
         "fallback": {
           "id": "passenger-seats",
           "label": "Passenger seats",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DAutopilot.ac",
+        "panel2d": "Panels/2d/Panel2DAutopilot.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DAutopilotRight.ac",
+        "panel2d": "Panels/2d/Panel2DAutopilotRight.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DPilot.ac",
+        "panel2d": "Panels/2d/Panel2DPilot.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DOverhead.ac",
+        "panel2d": "Panels/2d/Panel2DOverhead.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DOverheadLighting.ac",
+        "panel2d": "Panels/2d/Panel2DOverheadLighting.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DOverheadChannel.ac",
+        "panel2d": "Panels/2d/Panel2DOverheadChannel.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DOverheadShutdown.ac",
+        "panel2d": "Panels/2d/Panel2DOverheadShutdown.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DOverheadEngineer.ac",
+        "panel2d": "Panels/2d/Panel2DOverheadEngineer.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DConsoleCaptain.ac",
+        "panel2d": "Panels/2d/Panel2DConsoleCaptain.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DConsoleCaptainTop.ac",
+        "panel2d": "Panels/2d/Panel2DConsoleCaptainTop.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DConsoleCopilot.ac",
+        "panel2d": "Panels/2d/Panel2DConsoleCopilot.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DConsoleCopilotTop.ac",
+        "panel2d": "Panels/2d/Panel2DConsoleCopilotTop.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DPedestalBottom.ac",
+        "panel2d": "Panels/2d/Panel2DPedestalBottom.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DEngineerPressure.ac",
+        "panel2d": "Panels/2d/Panel2DEngineerPressure.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DEngineerIntake.ac",
+        "panel2d": "Panels/2d/Panel2DEngineerIntake.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DEngineerLighting.ac",
+        "panel2d": "Panels/2d/Panel2DEngineerLighting.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DEngineerEngine.ac",
+        "panel2d": "Panels/2d/Panel2DEngineerEngine.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DEngineerAir.ac",
+        "panel2d": "Panels/2d/Panel2DEngineerAir.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DEngineerTemperature.ac",
+        "panel2d": "Panels/2d/Panel2DEngineerTemperature.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DEngineerFuelTop.ac",
+        "panel2d": "Panels/2d/Panel2DEngineerFuelTop.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DEngineerFuel.ac",
+        "panel2d": "Panels/2d/Panel2DEngineerFuel.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DEngineerHydraulic.ac",
+        "panel2d": "Panels/2d/Panel2DEngineerHydraulic.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DEngineerElectricTop.ac",
+        "panel2d": "Panels/2d/Panel2DEngineerElectricTop.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DEngineerElectric.ac",
+        "panel2d": "Panels/2d/Panel2DEngineerElectric.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Panels/2d/Panel2DEngineerCompass.ac",
+        "panel2d": "Panels/2d/Panel2DEngineerCompass.json",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
           "system": "interior"
         }
       }

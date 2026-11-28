@@ -195,11 +195,36 @@
         "Phones: the parts list is a bottom sheet opened from the tool dock, the dock fits on two rows instead of scrolling off screen, the takeoff controls sit along the bottom, landscape fills the screen with the stage, and stray scrollbars are gone",
         "Fixed along the way: animation tables written high to low and object names in another case now play as FlightGear plays them, and the takeoff controls wrap on a narrow desktop stage instead of clipping"
       ]
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Every cockpit reads the flight",
+      "items": [
+        "Glass cockpits draw their own screens: primary flight display with attitude, speed and altitude tapes, vertical speed, heading and modes; navigation display; engine display; and the secondary engine page, in a Boeing or an Airbus manner, all following the takeoff and landing. The A320neo, 777, 747-400 and A380 have them",
+        "Each picture is fitted to its screen from the screen's own shape, upright whichever way the screen faces, and a mesh holding two screens shows the picture on both",
+        "FlightGear 2D panels come into the 3D cockpit: a new importer reads the panel files, their instruments, layers, conditions and moving parts, and draws them live on the panel quads. The Concorde gets its full flight deck this way, 23 panels with the pilots' flight instruments and the engineer's station",
+        "The Piper Cub got its panel gauges: airspeed, altimeter, tachometer, oil, slip ball and compass",
+        "The cockpit test now counts drawn screens and 2D panels as moving gauges"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Every cockpit looked at, one by one",
+      "tag": "M3.5",
+      "items": [
+        "The 787 gets its whole FlightGear flight deck: glareshield, main panel, pedestal, seats, yokes, pedals, throttles and the flap and gear levers, all moving through the takeoff and landing. The Twin Otter gets its glareshield, main panel and overhead panel the same way",
+        "The Cessna 172S gets its G1000: the two display bezels come from FlightGear's shared FG1000 instruments, converted from glTF to AC3D by a new script, and their screens draw the flight and navigation displays live, with the standby attitude indicator beside them",
+        "The Tu-144D droops its nose 11.5 degrees for the takeoff and the landing, as the real airplane did, from its own FlightGear animation, and raises it once climbing away; the cockpit view looks out over the lowered nose",
+        "The Wright Flyer's cockpit camera lies where Orville lay, prone in the hip cradle on the lower wing, looking out past the elevator",
+        "Inner window layers and click areas that FlightGear never draws are put away in the cockpit view, so windshields and panels read clean from the captain's seat",
+        "The cockpit importer now keeps files named flight deck and attitude indicators kept in an AI folder, which a rule meant for FlightGear's AI traffic had left out",
+        "A roadmap milestone for the flight work: takeoff, landing, cameras, crew and live cockpits"
+      ]
     }
   ],
   "next": [
-    "Glass cockpits: drawn displays, so the screens read the flight like the dials do",
     "Next real aircraft: Boeing 314 Clipper, DC-6, CH-47, Alouette III, Bell X-1 and ATR 72, each held to the model standard",
+    "Space category from NASA's public-domain models: Space Shuttle, ISS, Hubble, Curiosity",
     "M4 Deeper detail: labels and a measure tool, cutaway view"
   ]
 }
