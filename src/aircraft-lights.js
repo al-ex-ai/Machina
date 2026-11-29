@@ -102,8 +102,9 @@ export function createAircraftLights(root, model, time) {
     add(dots([at.right], '#22ff6a', 12 * k));
     add(dots([at.tail], '#ffffff', 10 * k));
   }
-  const beacon = set.beacon ? add(dots([at.top, at.belly], '#ff2416', 16)) : null;
-  const strobe = set.strobe ? add(dots([at.left.clone().add(new THREE.Vector3(0.3, 0, 0)), at.right.clone().add(new THREE.Vector3(0.3, 0, 0)), at.tail], '#ffffff', 30)) : null;
+  // The flashing lights are only drawn at dusk and night: in daylight a flash this small does not show.
+  const beacon = set.beacon && dark ? add(dots([at.top, at.belly], '#ff2416', 16)) : null;
+  const strobe = set.strobe && dark ? add(dots([at.left.clone().add(new THREE.Vector3(0.3, 0, 0)), at.right.clone().add(new THREE.Vector3(0.3, 0, 0)), at.tail], '#ffffff', 30)) : null;
   const landingDots = set.landing ? add(dots(at.landing, '#fff4dc', 18 * k)) : null;
   // After dark the lights also light things: the landing lights the runway ahead, the beacon and strobes
   // flash on the skin around them. (Real lights, so only at dusk and night: they cost shading time.)
@@ -122,12 +123,14 @@ export function createAircraftLights(root, model, time) {
   }
   const pulse = (t, period, len, offset = 0) => ((t + offset) % period) < len;
   return {
-    /** @param {number} now seconds; @param {{ landing?: boolean }} [state] landing lights on or off */
+    /** @param {number} now seconds; @param {{ landing?: boolean, done?: boolean }} [state] landing lights on or off, scene over */
     update(now, state = {}) {
-      if (beacon) { const on = pulse(now, 1.0, 0.12); beacon.visible = on; if (beaconLamp) beaconLamp.intensity = on ? 40 : 0; }
+      // Once the scene is over the airplane is frozen in place: the flashing lights stop with it.
+      const live = !state.done;
+      if (beacon) { const on = live && pulse(now, 1.0, 0.12); beacon.visible = on; if (beaconLamp) beaconLamp.intensity = on ? 40 : 0; }
       if (strobe) {
         // Boeing and most: one flash a second. Airbus: two quick flashes.
-        const on = pulse(now, 1.1, 0.05, 0.4) || (set.strobe === 2 && pulse(now, 1.1, 0.05, 0.25));
+        const on = live && (pulse(now, 1.1, 0.05, 0.4) || (set.strobe === 2 && pulse(now, 1.1, 0.05, 0.25)));
         strobe.visible = on;
         for (const l of strobeLamps) l.intensity = on ? 160 : 0;
       }

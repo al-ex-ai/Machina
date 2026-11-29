@@ -193,7 +193,7 @@ export function createTakeoffSim(root, model, opts = {}) {
   };
   let s; // simulation state
   const reset = () => {
-    s = { t: 0, x: 0, v: 0, h: 0, gamma: 0, pitch: 0, yaw: 0, roll: 0, bump: 0, tR: null, tL: null, yLift: 0, wheel: 0, prop: 0, done: false };
+    s = { t: 0, x: 0, v: 0, h: 0, gamma: 0, pitch: 0, yaw: 0, roll: 0, bump: 0, tR: null, tL: null, yLift: 0, wheel: 0, prop: 0, power: 0, reheat: 0, done: false };
     anim?.reset();
     blur.set(0);
   };
@@ -253,6 +253,9 @@ export function createTakeoffSim(root, model, opts = {}) {
     const power = smooth(0, 1, (rpm - 700) / ((cfg.rpm ?? 2800) - 700));
     s.prop += lerp(540, 5400, power) * dt;
     blur.set(smooth(0.15, 0.6, power));
+    // Engine output for the exhaust (src/engine-glow.js): power, and reheat while the throttles are fully forward.
+    s.power = power;
+    s.reheat = s.tL !== null && t - s.tL > 20 ? 1 - smooth(s.tL + 20, s.tL + 21, t) : smooth(RUNUP - 1, RUNUP, t);
     if (anim) {
       const after = s.tL === null ? -1 : t - s.tL;
       for (const p of gearProps) anim.values[p] = after < 3 ? 1 : 1 - smooth(3, 3 + gearTime, after);
@@ -378,6 +381,8 @@ export function createTakeoffSim(root, model, opts = {}) {
       if (L.tD !== null) L.wheel += L.v * FT * 6 * dt;
       L.prop += (L.tD === null ? 1600 : lerp(700, 1600, L.v / vapp)) * dt;
       blur.set(0.25);
+      L.power = L.tD === null ? (L.tF === null ? 0.35 : 0.35 * (1 - smooth(L.tF, L.tF + 2, L.t))) : jet && L.v > 60 * KT_ ? 0.55 : 0.05;
+      L.reheat = 0;
       if (anim) {
         for (const p of gearProps) anim.values[p] = 1;
         const tD = L.tD ?? Infinity, tN = L.tN ?? Infinity;

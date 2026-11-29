@@ -6,6 +6,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createTakeoffSim, captainEye } from './takeoff-sim.js';
 import { CONDITIONS, DEFAULT_CONDITIONS, applyConditions, isDefault, windAt } from './conditions.js';
 import { createAircraftLights } from './aircraft-lights.js';
+import { createEngineGlow } from './engine-glow.js';
 
 const KT = 0.514444, FT = 3.28084;
 const RUNWAY = { length: 3000, width: 45, start: 100 }; // the model starts 100 m past the threshold, facing -x
@@ -269,7 +270,7 @@ export function startTakeoff(viewer, model, hud, onExit) {
 
   // Everything the conditions change is built by build() and taken down by teardown(): the scenery (runway
   // length, lights, wet surface), the simulations (figures, wind), the airplane's lights and the sky.
-  let cond = { ...chosen }, cx, scenery, sims, sim, blur = null, lights, flood = null, screens = null, cfg;
+  let cond = { ...chosen }, cx, scenery, sims, sim, blur = null, lights, exhaust, flood = null, screens = null, cfg;
   let kind = 'takeoff';
   const build = () => {
     cx = applyConditions(model, cond);
@@ -287,6 +288,7 @@ export function startTakeoff(viewer, model, hud, onExit) {
     sim = sims[kind];
     blur = propellerBlur(root, sims.takeoff.anim);
     lights = createAircraftLights(root, model, cond.time);
+    exhaust = createEngineGlow(root, model, cond.time);
     // After dark a dim flood light over the instrument panel, as crews fly with at night.
     if (cond.time !== 'day') {
       flood = new THREE.PointLight('#ffd7a3', cond.time === 'night' ? 0.18 : 0.08, 1.8, 2);
@@ -303,6 +305,7 @@ export function startTakeoff(viewer, model, hud, onExit) {
     scenery.group.traverse(o => { if (o.isMesh || o.isPoints) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } });
     blur.dispose();
     lights.dispose();
+    exhaust.dispose();
     if (flood) { root.remove(flood); flood.dispose(); flood = null; }
   };
   build();
@@ -459,7 +462,8 @@ export function startTakeoff(viewer, model, hud, onExit) {
     }
     aim();
     scenery.update(sim.s.t);
-    lights.update(now / 1000);
+    lights.update(now / 1000, { done: sim.s.done });
+    exhaust.update(now / 1000, sim.s);
     if (mode === 'cockpit') screens?.update(sim);
     $('#to-phase').textContent = phase();
     $('#to-kt').textContent = Math.round((sim.s.v / KT) * cx.iasK);

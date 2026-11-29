@@ -9,6 +9,7 @@ import { loadAssetNode } from '../src/assets-node.js';
 import { measureTakeoff, measureTakeoffRun, cockpitMotion } from '../src/takeoff-check.js';
 import { captainEye } from '../src/takeoff-sim.js';
 import { lightPoints } from '../src/aircraft-lights.js';
+import { enginePoints } from '../src/engine-glow.js';
 import { applyConditions, DEFAULT_CONDITIONS, isDefault, lightSet } from '../src/conditions.js';
 import * as THREE from 'three';
 
@@ -65,6 +66,14 @@ for (const m of listed) {
     assert.ok(p.top.y > p.belly.y + 0.5, 'beacons not on top and bottom of the fuselage');
     const c = applyConditions(m, conditions);
     assert.ok(c.takeoff.roll_m * 1.1 < c.runway_m, `${c.takeoff.roll_m} m run on a ${c.runway_m} m runway`);
+  });
+  if (m.takeoff?.jet) test(`${m.id}: one exhaust per engine, at the back of a nacelle`, () => {
+    const root = loadAssetNode(m), e = enginePoints(root, m), box = new THREE.Box3().setFromObject(root).expandByScalar(0.2);
+    assert.equal(e.length, m.specs.engine_count, `${e.length} nozzles found for ${m.specs.engine_count} engines`);
+    for (const { at, r } of e) {
+      assert.ok(box.containsPoint(at), `nozzle at ${at.toArray().map(v => v.toFixed(1))} is off the airframe`);
+      assert.ok(r > 0.15 && r < 1.8, `nozzle radius ${r.toFixed(2)} m`);
+    }
   });
   test(`${m.id}: the cockpit view looks out`, () => {
     // Rays from the captain's eye across the middle of the view: nothing solid closer than 43 cm (glass is
