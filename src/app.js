@@ -554,6 +554,7 @@ function renderModel(id, partId) {
             <button class="tool" id="person" type="button" aria-pressed="false" title="Show a 1.8 m person (P)">Person <kbd>P</kbd></button>
             <button class="tool" id="reset" type="button" title="Reset the camera (R)">Reset <kbd>R</kbd></button>
             ${m.takeoff && m.asset ? '<span class="sep"></span><button class="tool" id="takeoff" type="button" aria-pressed="false" title="Watch it take off (T)">Takeoff <kbd>T</kbd></button>' : ''}
+            ${m.takeoff && m.landing && m.asset ? '<button class="tool" id="landing" type="button" aria-pressed="false" title="Watch it land (L)">Landing <kbd>L</kbd></button>' : ''}
           </div>
         </section>
         <button type="button" class="parts-scrim" data-parts-sheet tabindex="-1" aria-label="Close the parts list"></button>
@@ -581,17 +582,27 @@ function renderModel(id, partId) {
       v.setPerson(on);
     });
     $('#reset').addEventListener('click', () => v.resetView());
-    $('#takeoff')?.addEventListener('click', () => {
-      if (stopTakeoff) return endTakeoff();
+    // Takeoff and Landing open the same scene on either half. In the scene the other one switches to it,
+    // and the lit one leaves; the scene's own Takeoff and Landing buttons keep these in step.
+    const lit = kind => ['takeoff', 'landing'].forEach(k => $(`#${k}`)?.setAttribute('aria-pressed', String(k === kind)));
+    $('#takeoff-hud')?.addEventListener('click', e => { const k = e.target.closest('[data-kind]')?.dataset.kind; if (k && stopTakeoff) lit(k); });
+    const fly = kind => {
+      if (stopTakeoff) {
+        if ($(`#${kind}`).getAttribute('aria-pressed') === 'true') return endTakeoff();
+        $(`#takeoff-hud [data-kind="${kind}"]`)?.click();
+        return;
+      }
       if (!state.shownDetailed || !v.getModel()) return;
       setPicking(false);
       if (state.xray) $('#xray').click();
       $('#explode').value = 0;
       v.setExplode(0);
       $('#stage').classList.add('takeoff-on');
-      $('#takeoff').setAttribute('aria-pressed', 'true');
-      stopTakeoff = startTakeoff(v, m, $('#takeoff-hud'), endTakeoff);
-    });
+      $(`#${kind}`).setAttribute('aria-pressed', 'true');
+      stopTakeoff = startTakeoff(v, m, $('#takeoff-hud'), endTakeoff, kind);
+    };
+    $('#takeoff')?.addEventListener('click', () => fly('takeoff'));
+    $('#landing')?.addEventListener('click', () => fly('landing'));
     showModel(m, partId);
     return;
   }
@@ -618,6 +629,7 @@ function endTakeoff() {
   stop();
   $('#stage')?.classList.remove('takeoff-on');
   $('#takeoff')?.setAttribute('aria-pressed', 'false');
+  $('#landing')?.setAttribute('aria-pressed', 'false');
 }
 
 /** Turn clicking parts in the view on or off. Turning it off clears the selection. */
@@ -971,6 +983,7 @@ document.addEventListener('keydown', e => {
   if (parseRoute().name !== 'model' || e.target.matches('input, textarea') || e.target.closest('.vtab, .paint-btn')) return;
   if (e.key === 'Escape') { if (document.querySelector('.model-page.parts-open')) setPartsSheet(false); else if (stopTakeoff) endTakeoff(); else viewer?.select(null); }
   else if (e.key === 't' || e.key === 'T') $('#takeoff')?.click();
+  else if (e.key === 'l' || e.key === 'L') $('#landing')?.click();
   else if (e.key === 'r' || e.key === 'R') viewer?.resetView();
   else if (e.key === 'p' || e.key === 'P') $('#person')?.click();
   else if (e.key === 'x' || e.key === 'X') $('#xray')?.click();

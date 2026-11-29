@@ -219,6 +219,8 @@ export function createTakeoffSim(root, model, opts = {}) {
     return 25;
   })();
 
+  const tailArm = Math.max(1, box.max.x - pivot.x);
+
   function step(dt) {
     s.t += dt;
     const t = s.t;
@@ -229,7 +231,15 @@ export function createTakeoffSim(root, model, opts = {}) {
     }
     if (s.tR === null && s.v >= vr) s.tR = t;
     if (tail && s.tR === null) s.pitch = -tail * smooth(0.35 * vr, 0.8 * vr, s.v);
-    if (s.tR !== null) s.pitch = Math.min(s.h < 10 ? Math.min(pitchMax, tailClear - 1) : pitchMax, s.pitch + (tail ? 1.5 : 2.6) * dt);
+    if (s.tR !== null) {
+      // The nose comes up as a pilot raises it: the pitch rate builds over the first half second, eases off
+      // as the attitude nears its target, and the tail-strike limit near the runway gives way as the airplane
+      // climbs, so there is no corner where the rotation stops and starts again.
+      // Climbing h above the runway, the tail (arm metres behind the main wheels) can swing atan(h / arm) further down.
+      const cap = Math.min(pitchMax, tailClear - 1 + R2D * Math.atan(s.h / tailArm));
+      const rate = (tail ? 1.5 : 2.6) * smooth(s.tR, s.tR + 0.6, t);
+      s.pitch = Math.min(cap, s.pitch + Math.min(rate, Math.max(0, (cap - s.pitch) * 1.2)) * dt);
+    }
     if (s.tL === null && s.v >= vlof) { s.tL = t; s.yLift = -lowestMain(); }
     if (s.tL !== null) {
       s.gamma = THREE.MathUtils.degToRad(climb) * smooth(s.tL, s.tL + 5, t);

@@ -255,9 +255,10 @@ function propellerBlur(root, anim) {
  * @param {any} model catalog entry with a takeoff block
  * @param {HTMLElement} hud element to draw the readout and controls into
  * @param {() => void} onExit called when the user leaves the scene
+ * @param {'takeoff' | 'landing'} [start] which scene to open on (landing only where the model has landing figures)
  * @returns {() => void} stops the scene and puts the studio back
  */
-export function startTakeoff(viewer, model, hud, onExit) {
+export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
   const root = viewer.getModel();
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
@@ -271,7 +272,7 @@ export function startTakeoff(viewer, model, hud, onExit) {
   // Everything the conditions change is built by build() and taken down by teardown(): the scenery (runway
   // length, lights, wet surface), the simulations (figures, wind), the airplane's lights and the sky.
   let cond = { ...chosen }, cx, scenery, sims, sim, blur = null, lights, exhaust, flood = null, screens = null, cfg;
-  let kind = 'takeoff';
+  let kind = start === 'landing' && model.landing ? 'landing' : 'takeoff';
   const build = () => {
     cx = applyConditions(model, cond);
     cfg = cx.takeoff;

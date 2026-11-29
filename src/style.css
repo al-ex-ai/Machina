@@ -647,7 +647,7 @@ button { font: inherit; color: inherit; }
 
 /* Takeoff scene: the studio tools give way to a readout and the scene's own controls. */
 .stage.takeoff-on .hud-top, .stage.takeoff-on .paint, .stage.takeoff-on .drawer-open { display: none; }
-.stage.takeoff-on .dock > :not(#takeoff) { display: none; }
+.stage.takeoff-on .dock > :not(#takeoff, #landing) { display: none; }
 .takeoff-hud { position: absolute; top: 14px; left: 16px; right: 16px; z-index: 3; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none; }
 .takeoff-hud[hidden] { display: none; }
 .takeoff-hud > * { pointer-events: auto; }
