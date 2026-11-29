@@ -64,6 +64,13 @@ One milestone per week. Each milestone ends with everything committed, `npm test
 - Live cockpits: yokes, sticks, pedals, throttles and levers follow the controls; analog gauges from the FlightGear instrument animations, FlightGear 2D panels drawn in 3D, and drawn glass screens (PFD, ND, engines) in a Boeing or Airbus manner
 - Takeoff, landing and cockpit rules in MODEL_STANDARD.md, checked frame by frame by the tests
 
+## M3.6 Flight conditions (in progress)
+
+- Conditions for every airplane, scaled from its own figures: day, dusk or night; calm, crosswind or gusty; dry or wet runway; sea level, hot day or high and hot; light, typical or heavy load (done)
+- Exterior lights by era, placed from each model's shape: steady navigation lights, flashing red beacon, white strobes (one flash, two on Airbuses), landing lights that light the runway (done)
+- Runway, approach and threshold lights, windsocks and stars after dark; crabbed crosswind approaches with a de-crab in the flare (done)
+- Next: failures (engine out after V1, gear that will not come down), a grass strip for light airplanes, then You fly it (rotate and flare yourself, scored against the published profile)
+
 ## M4. Deeper detail
 
 - Animations from the FlightGear model data: flaps, slats, gear retraction, rotors and propellers (done for airplanes with the flight scenes; rotors still to do)

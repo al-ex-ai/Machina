@@ -220,9 +220,23 @@
         "The cockpit importer now keeps files named flight deck and attitude indicators kept in an AI folder, which a rule meant for FlightGear's AI traffic had left out",
         "A roadmap milestone for the flight work: takeoff, landing, cameras, crew and live cockpits"
       ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Day, dusk and night, wind and weather",
+      "tag": "M3.6",
+      "items": [
+        "A Conditions panel in the takeoff and landing scenes, for every airplane: day, dusk or night, calm, crosswind or gusty, dry or wet runway, sea level, a hot day or a high and hot airport, and a light, typical or heavy load",
+        "Each airplane's published figures are scaled by the usual rules: a heavy 737 on a 5,000 ft airport on a 35 degree day rotates faster and needs twice the runway, and the scene lays out a runway long enough for it; a wet runway adds 40 percent to the landing roll",
+        "Crosswinds as pilots fly them: a wing held down into the wind on the runway, a crab into it once airborne, and on the landing a crabbed approach kicked straight with rudder in the flare. Gusts bump the airplane in roll, pitch and height, and two windsocks show which way it blows",
+        "Exterior lights by era, placed from each model's own shape: red and green navigation lights and a white tail light, a red beacon flashing on top and under the belly, white strobes flashing once (twice on Airbuses), and landing lights that light the runway ahead. None on the Wright Flyer, no strobes on the warbirds",
+        "After dark: runway edge, centreline, threshold and approach lights, a starry sky, a moonlit airframe and a softly lit instrument panel in the cockpit view"
+      ]
     }
   ],
   "next": [
+    "Failures and a grass strip: engine out after V1, gear that will not come down, short grass for the light airplanes",
+    "You fly it: rotate and flare yourself, scored against the published profile",
     "Next real aircraft: Boeing 314 Clipper, DC-6, CH-47, Alouette III, Bell X-1 and ATR 72, each held to the model standard",
     "Space category from NASA's public-domain models: Space Shuttle, ISS, Hubble, Curiosity",
     "M4 Deeper detail: labels and a measure tool, cutaway view"

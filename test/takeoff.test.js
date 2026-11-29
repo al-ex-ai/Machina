@@ -8,6 +8,8 @@ import { loadCatalog } from '../src/catalog-node.js';
 import { loadAssetNode } from '../src/assets-node.js';
 import { measureTakeoff, measureTakeoffRun, cockpitMotion } from '../src/takeoff-check.js';
 import { captainEye } from '../src/takeoff-sim.js';
+import { lightPoints } from '../src/aircraft-lights.js';
+import { applyConditions, DEFAULT_CONDITIONS, isDefault, lightSet } from '../src/conditions.js';
 import * as THREE from 'three';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -50,6 +52,19 @@ for (const m of listed) {
     assert.ok(r.depth <= 0.02, `${r.part} ${r.mesh} is ${r.depth.toFixed(2)} m under the runway during the ${r.phase} (t ${r.t} s)`);
     const l = m.landing;
     assert.ok(l.vapp_kt > 20 && l.vapp_kt < 200 && l.roll_m > 20 && l.roll_m < 3000, 'landing figures out of range');
+  });
+  test(`${m.id}: gusty crosswind, heavy, high and hot: nothing goes through the runway, and the lights sit on the airframe`, () => {
+    const root = loadAssetNode(m), conditions = { wind: 'gusty', load: 'heavy', airport: 'high' };
+    for (const kind of m.landing ? ['takeoff', 'landing'] : ['takeoff']) {
+      const r = measureTakeoffRun(root, m, { kind, conditions, every: 0.25 });
+      assert.ok(r.depth <= 0.02, `${kind}: ${r.part} ${r.mesh} is ${r.depth.toFixed(2)} m under the runway during the ${r.phase} (t ${r.t} s)`);
+    }
+    const p = lightPoints(root), size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
+    assert.ok(p, 'no light positions');
+    assert.ok(p.left.z > 0.4 * size.z && p.right.z < -0.4 * size.z, `wingtip lights at z ${p.left.z.toFixed(1)} and ${p.right.z.toFixed(1)}, span ${size.z.toFixed(1)}`);
+    assert.ok(p.top.y > p.belly.y + 0.5, 'beacons not on top and bottom of the fuselage');
+    const c = applyConditions(m, conditions);
+    assert.ok(c.takeoff.roll_m * 1.1 < c.runway_m, `${c.takeoff.roll_m} m run on a ${c.runway_m} m runway`);
   });
   test(`${m.id}: the cockpit view looks out`, () => {
     // Rays from the captain's eye across the middle of the view: nothing solid closer than 43 cm (glass is
@@ -94,3 +109,28 @@ for (const m of listed) {
     }
   });
 }
+
+test('conditions: the published case leaves the figures alone, and harder conditions need more runway', () => {
+  const m = listed.find(x => x.id === 'b737-300');
+  const d = applyConditions(m, DEFAULT_CONDITIONS);
+  assert.equal(d.takeoff.vr_kt, m.takeoff.vr_kt);
+  assert.equal(d.takeoff.roll_m, m.takeoff.roll_m);
+  assert.equal(d.landing.roll_m, m.landing.roll_m);
+  assert.equal(d.wind.kt, 0);
+  assert.ok(isDefault({ ...DEFAULT_CONDITIONS, time: 'night' }), 'the time of day does not change the figures');
+  const hard = applyConditions(m, { load: 'heavy', airport: 'high', runway: 'wet' });
+  assert.ok(hard.takeoff.roll_m > 1.5 * m.takeoff.roll_m, `heavy, high and hot run ${hard.takeoff.roll_m} m`);
+  assert.ok(hard.takeoff.vr_kt * hard.iasK > m.takeoff.vr_kt, 'heavier rotates at a higher indicated speed');
+  assert.ok(hard.landing.roll_m > 1.4 * m.landing.roll_m, 'wet landing roll');
+  assert.ok(applyConditions(m, { load: 'light' }).takeoff.roll_m < m.takeoff.roll_m);
+  const cub = listed.find(x => x.id === 'j3-cub');
+  if (cub) assert.ok(applyConditions(cub, { wind: 'cross' }).wind.kt < 15, 'a slow airplane gets a lighter crosswind');
+});
+
+test('lights by era: none on the Wright Flyer, no strobes before the jet age, a double flash on Airbuses', () => {
+  const by = id => listed.find(x => x.id === id);
+  if (by('wright-flyer')) assert.deepEqual(lightSet(by('wright-flyer')), { nav: false, landing: false, beacon: false, strobe: 0 });
+  if (by('spitfire-ix')) assert.equal(lightSet(by('spitfire-ix')).strobe, 0);
+  if (by('a320neo')) assert.equal(lightSet(by('a320neo')).strobe, 2);
+  if (by('b737-300')) assert.equal(lightSet(by('b737-300')).strobe, 1);
+});

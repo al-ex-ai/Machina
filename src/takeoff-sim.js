@@ -3,6 +3,7 @@
 // src/takeoff-check.js plays it frame by frame in Node to check nothing goes through the runway.
 import * as THREE from 'three';
 import { fgAnimator } from './fg-anim.js';
+import { windAt, noise } from './conditions.js';
 
 const KT = 0.514444, FT = 3.28084;
 
@@ -42,7 +43,9 @@ export const lerp = (a, b, t) => a + (b - a) * t;
 /**
  * @param {THREE.Object3D} root a loaded model in its studio pose
  * @param {any} model catalog entry with a takeoff block
- * @param {{ blur?: (amount: number) => void }} [opts] blur: called each step with how far the propellers are spun up (0..1)
+ * @param {{ blur?: (amount: number) => void, kind?: 'landing', wind?: { kt: number, gust: number }, iasK?: number }} [opts] blur: called each step
+ *   with how far the propellers are spun up (0..1); wind: a crosswind from the right (src/conditions.js); iasK: indicated over
+ *   true airspeed (below 1 on a hot or high airport, where the airplane runs faster over the ground for the same reading)
  */
 export function createTakeoffSim(root, model, opts = {}) {
   const cfg = model.takeoff;
@@ -105,6 +108,11 @@ export function createTakeoffSim(root, model, opts = {}) {
   // Surfaces rest where the model was drawn (poseState), and move from there.
   const rest = anim ? { ...anim.values } : {};
   const blur = { set: opts.blur ?? (() => {}) };
+  // Crosswind from the right: on the runway the crew holds the wing down into it with aileron and keeps
+  // straight with rudder; in the air the airplane crabs (nose into the wind) to track the centreline.
+  // Gusts bump it in roll, pitch and height. iasK: what the airspeed indicator reads against true speed.
+  const wind = opts.wind?.kt ? opts.wind : null, iasK = opts.iasK ?? 1, gusty = wind?.gust ? 1 : 0;
+  const R2D = 180 / Math.PI;
 
   // The cockpit (src/fg-anim.js moves its needles, digit drums, levers and controls): what the airplane is
   // doing, engine readings from how far the engines are spun up (power 0 idle .. 1 takeoff), and what the
@@ -185,7 +193,7 @@ export function createTakeoffSim(root, model, opts = {}) {
   };
   let s; // simulation state
   const reset = () => {
-    s = { t: 0, x: 0, v: 0, h: 0, gamma: 0, pitch: 0, tR: null, tL: null, yLift: 0, wheel: 0, prop: 0, done: false };
+    s = { t: 0, x: 0, v: 0, h: 0, gamma: 0, pitch: 0, yaw: 0, roll: 0, bump: 0, tR: null, tL: null, yLift: 0, wheel: 0, prop: 0, done: false };
     anim?.reset();
     blur.set(0);
   };
@@ -228,6 +236,14 @@ export function createTakeoffSim(root, model, opts = {}) {
       s.h += s.v * Math.sin(s.gamma) * dt;
     }
     s.x += s.v * Math.cos(s.gamma) * dt;
+    const wk = windAt(wind, t), wv = wk * KT;
+    if (wind) {
+      const air = s.tL === null ? 0 : smooth(s.tL, s.tL + 4, t), low = s.tL === null ? 0 : smooth(s.tL, s.tL + 2.5, t);
+      s.yaw = -Math.atan2(wv, Math.max(s.v, 1)) * R2D * air;
+      const clear = Math.min(1, s.h / 10); // close to the runway the bumps are small, or a wheel would dip into it
+      s.roll = gusty * 3.5 * noise(t * 0.8, 2) * low * clear; // level on the runway: a roll there would dip the wheels on one side
+      s.bump = gusty * 0.6 * noise(t * 0.6, 3) * low * clear;
+    }
     // Wheels roll with the ground speed and are braked after liftoff; the propellers are shown at a rate
     // the eye can follow (true rates alias into a standstill at screen frame rates).
     const groundV = s.tL === null ? s.v : s.v * Math.max(0, 1 - (t - s.tL) / 3);
@@ -257,8 +273,9 @@ export function createTakeoffSim(root, model, opts = {}) {
       // pedal and aileron corrections down the runway, gear lever up once climbing, flap lever ahead of the flaps.
       const wob = s.v > 2 && (tL === null || after < 6) ? 1 : 0.3;
       cockpit({
-        kt: s.v / KT, ft: s.h * FT, fpm: s.v * Math.sin(s.gamma) * FT * 60, pitch: s.pitch, power, rpm,
-        ele, ail: 0.06 * wob * Math.sin(t * 1.1 + 0.6), rud: (tL === null ? 0.1 : 0.03) * Math.sin(t * 0.8),
+        kt: (s.v / KT) * iasK, ft: s.h * FT, fpm: s.v * Math.sin(s.gamma) * FT * 60, pitch: s.pitch, power, rpm,
+        ele, ail: 0.06 * wob * Math.sin(t * 1.1 + 0.6) + (wind && tL === null ? Math.min(0.6, wk / 30) * lerp(1, 0.3, smooth(0, vr, s.v)) : 0) + gusty * 0.15 * noise(t, 4),
+        rud: (tL === null ? 0.1 : 0.03) * Math.sin(t * 0.8) - (wind && tL === null ? Math.min(0.4, wk / 40) * smooth(0.3 * vr, vr, s.v) : 0),
         throttle: tL !== null && after > 20 ? lerp(1, 0.88, smooth(20, 23, after)) : smooth(1.2, 3, t),
         reverse: 0, brake: t < RUNUP ? 1 : 0, speedbrake: 0,
         gearLever: after < 2.5 ? 1 : 0, flapLever: flaps * (after < 13 ? 1 : 0),
@@ -275,14 +292,24 @@ export function createTakeoffSim(root, model, opts = {}) {
     // 747's body gear) must not swing into the runway while it is still close.
     const y = s.tL === null ? -lowestMain() : Math.max(s.yLift + s.h, s.h < 20 ? -lowestMain() : -Infinity);
     root.matrixAutoUpdate = false;
-    M.makeTranslation(-s.x, y, 0).multiply(P.makeTranslation(pivot.x, pivot.y, pivot.z)).multiply(R.makeRotationZ(-THREE.MathUtils.degToRad(s.pitch))).multiply(P.makeTranslation(-pivot.x, -pivot.y, -pivot.z));
+    pose(-s.x, y + s.bump, s.pitch, s.yaw, s.roll);
+  };
+  // Translate, then turn about the main wheels: heading (yaw, + to the left), pitch (+ nose up), roll (+ right wing up).
+  const RY = new THREE.Matrix4(), RX = new THREE.Matrix4();
+  function pose(x, y, pitch, yaw, roll) {
+    root.matrixAutoUpdate = false;
+    M.makeTranslation(x, y, 0).multiply(P.makeTranslation(pivot.x, pivot.y, pivot.z));
+    if (yaw) M.multiply(RY.makeRotationY(THREE.MathUtils.degToRad(yaw)));
+    M.multiply(R.makeRotationZ(-THREE.MathUtils.degToRad(pitch)));
+    if (roll) M.multiply(RX.makeRotationX(THREE.MathUtils.degToRad(roll)));
+    M.multiply(P.makeTranslation(-pivot.x, -pivot.y, -pivot.z));
     root.matrix.copy(M);
     root.matrixWorldNeedsUpdate = true;
-  };
+  }
 
   if (opts.kind === 'landing') return landing();
   return {
-    anim, cfg, pivot, lowestMain, tailClear, place, step, vr, RUNUP, gearTime, gearProps, tail, readout,
+    anim, cfg, pivot, lowestMain, tailClear, place, step, vr, RUNUP, gearTime, gearProps, tail, readout, iasK,
     get s() { return s; }, get crew() { return crew; },
     reset: () => { reset(); },
   };
@@ -312,7 +339,7 @@ export function createTakeoffSim(root, model, opts = {}) {
       anim?.reset();
       // In the air the oleos hang extended: compression 0, from the first frame.
       if (anim) { for (const p of [...mainComp, ...noseComp]) anim.values[p] = 0; anim.apply(); }
-      L = { t: 0, x: TD - 100 - toTouchdown, v: vapp, h: H0, pitch: appPitch, tF: null, tD: null, tN: null, wheel: 0, prop: 0, done: false, sink: vapp * Math.sin(glide) };
+      L = { t: 0, x: TD - 100 - toTouchdown, v: vapp, h: H0, pitch: appPitch, yaw: 0, roll: 0, bump: 0, tF: null, tD: null, tN: null, wheel: 0, prop: 0, done: false, sink: vapp * Math.sin(glide) };
       blur.set(0.2);
     };
     resetL();
@@ -337,6 +364,17 @@ export function createTakeoffSim(root, model, opts = {}) {
         if (L.v === 0 && L.t - L.tD > 5) L.done = true;
       }
       L.x += L.v * dt;
+      // Crosswind: crabbed on the approach, the crab kicked out with rudder in the flare and the into-wind
+      // wing lowered, level again as the wheels touch; gusts bump it until the flare.
+      const wk = windAt(wind, L.t), wv = wk * KT;
+      if (wind) {
+        const decrab = L.tF === null ? 0 : smooth(L.tF, L.tF + 2.5, L.t), airborne = L.tD === null ? 1 : 0;
+        L.yaw = -Math.atan2(wv, L.v) * R2D * (1 - decrab) * airborne;
+        const wingLow = -Math.min(3, wk / 5) * decrab * Math.min(1, L.h / (FLARE * 0.5));
+        const calm = L.tF === null ? 1 : 1 - smooth(L.tF, L.tF + 1.5, L.t);
+        L.roll = airborne * (wingLow + gusty * 3 * noise(L.t * 0.8, 2) * calm);
+        L.bump = airborne * gusty * 0.5 * noise(L.t * 0.6, 3) * calm;
+      }
       if (L.tD !== null) L.wheel += L.v * FT * 6 * dt;
       L.prop += (L.tD === null ? 1600 : lerp(700, 1600, L.v / vapp)) * dt;
       blur.set(0.25);
@@ -358,8 +396,9 @@ export function createTakeoffSim(root, model, opts = {}) {
         const power = L.tD === null ? (L.tF === null ? 0.35 : 0.35 * (1 - smooth(L.tF, L.tF + 2, L.t))) : jet && L.v > 60 * KT_ ? 0.55 : 0.05;
         const rev = jet && L.tD !== null && L.v > 60 * KT_ ? smooth(tD, tD + 1.5, L.t) : 0;
         cockpit({
-          kt: L.v / KT_, ft: L.h * FT, fpm: L.tD === null ? -L.sink * FT * 60 : 0, pitch: L.pitch, power, rpm: lerp(700, cfg.rpm ?? 2800, power),
-          ele, ail: L.tD === null ? 0.07 * Math.sin(L.t * 0.9) : 0, rud: L.tD === null ? 0.05 * Math.sin(L.t * 0.6 + 1) : 0.06 * Math.sin(L.t * 1.2) * (L.v > 5 ? 1 : 0),
+          kt: (L.v / KT_) * iasK, ft: L.h * FT, fpm: L.tD === null ? -L.sink * FT * 60 : 0, pitch: L.pitch, power, rpm: lerp(700, cfg.rpm ?? 2800, power),
+          ele, ail: (L.tD === null ? 0.07 * Math.sin(L.t * 0.9) : wind ? Math.min(0.6, wk / 30) * lerp(1, 0.3, L.v / vapp) : 0) + (wind && L.tD === null ? -L.roll / 12 : 0),
+          rud: (L.tD === null ? 0.05 * Math.sin(L.t * 0.6 + 1) : 0.06 * Math.sin(L.t * 1.2) * (L.v > 5 ? 1 : 0)) + (wind && L.tF !== null && L.tD === null ? -Math.min(0.5, wk / 30) : 0),
           throttle: L.tD === null ? (L.tF === null ? 0.35 : 0.35 * (1 - smooth(L.tF, L.tF + 2, L.t))) : 0,
           reverse: rev > 0.5 ? 1 : 0, brake: L.tN !== null && L.v > 0 ? 0.8 : 0, speedbrake: jet && L.tD !== null ? smooth(tD, tD + 1, L.t) : 0,
           gearLever: 1, flapLever: lc.flaps ?? 1,
@@ -369,16 +408,13 @@ export function createTakeoffSim(root, model, opts = {}) {
     };
     const placeL = () => {
       // In the air the lowest point of the gear (pitched) is L.h above the runway; on it, on the runway.
-      const y = -lowestMain() + (L.tD === null ? L.h : 0);
-      root.matrixAutoUpdate = false;
-      M.makeTranslation(-L.x, y, 0).multiply(P.makeTranslation(pivot.x, pivot.y, pivot.z)).multiply(R.makeRotationZ(-THREE.MathUtils.degToRad(L.pitch))).multiply(P.makeTranslation(-pivot.x, -pivot.y, -pivot.z));
-      root.matrix.copy(M);
-      root.matrixWorldNeedsUpdate = true;
+      const y = -lowestMain() + (L.tD === null ? L.h + L.bump : 0);
+      pose(-L.x, y, L.pitch, L.yaw, L.roll);
     };
     // lowestMain reads s.pitch: point it at the landing state.
     s = new Proxy({}, { get: (_, k) => L[k] });
     return {
-      anim, cfg, landing: lc, pivot, lowestMain, tailClear, place: placeL, step: stepL, vapp, gearProps, tail, readout,
+      anim, cfg, landing: lc, pivot, lowestMain, tailClear, place: placeL, step: stepL, vapp, gearProps, tail, readout, iasK,
       get s() { return L; }, get crew() { return crew; },
       reset: () => { resetL(); },
     };

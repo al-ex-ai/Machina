@@ -4,12 +4,23 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createTakeoffSim, captainEye } from './takeoff-sim.js';
+import { CONDITIONS, DEFAULT_CONDITIONS, applyConditions, isDefault, windAt } from './conditions.js';
+import { createAircraftLights } from './aircraft-lights.js';
 
 const KT = 0.514444, FT = 3.28084;
 const RUNWAY = { length: 3000, width: 45, start: 100 }; // the model starts 100 m past the threshold, facing -x
+const RUNWAY0 = RUNWAY;
+// The conditions last chosen, kept for the next takeoff in this visit.
+let chosen = { ...DEFAULT_CONDITIONS };
 
-/** Runway, grass and a scatter of trees for a sense of speed. width: meters, wide enough for the wings. */
-function buildScenery(width) {
+/**
+ * Runway, grass and a scatter of trees for a sense of speed. width: meters, wide enough for the wings;
+ * length: meters (long airports for heavy, hot and high takeoffs); time: runway, approach and edge lights
+ * and stars after dark; wet: a darker, glossier surface. Returns the group and update(t, windKt) for the
+ * windsocks.
+ */
+function buildScenery(width, length = RUNWAY0.length, { time = 'day', wet = false, wind = null } = {}) {
+  const RUNWAY = { ...RUNWAY0, length };
   const RW = { ...RUNWAY, width };
   const g = new THREE.Group();
   g.name = 'takeoff-scenery';
@@ -26,16 +37,16 @@ function buildScenery(width) {
   const c = document.createElement('canvas');
   c.width = c.height = 256;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#55595d';
+  ctx.fillStyle = wet ? '#3a3e42' : '#55595d';
   ctx.fillRect(0, 0, 256, 256);
   // Soft patches a few pixels across, not single-pixel grain: fine grain sparkles as the runway slides past.
-  for (let i = 0; i < 1400; i++) { const l = 78 + Math.random() * 24; ctx.fillStyle = `rgba(${l},${l + 2},${l + 4},0.35)`; ctx.beginPath(); ctx.arc(Math.random() * 256, Math.random() * 256, 3 + Math.random() * 6, 0, 7); ctx.fill(); }
+  for (let i = 0; i < 1400; i++) { const l = (wet ? 54 : 78) + Math.random() * 24; ctx.fillStyle = `rgba(${l},${l + 2},${l + 4},0.35)`; ctx.beginPath(); ctx.arc(Math.random() * 256, Math.random() * 256, 3 + Math.random() * 6, 0, 7); ctx.fill(); }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(RUNWAY.length / 12, RW.width / 12);
   tex.anisotropy = 8;
-  const asphalt = new THREE.Mesh(new THREE.PlaneGeometry(RUNWAY.length, RW.width), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92 }));
+  const asphalt = new THREE.Mesh(new THREE.PlaneGeometry(RUNWAY.length, RW.width), new THREE.MeshStandardMaterial({ map: tex, roughness: wet ? 0.28 : 0.92, metalness: wet ? 0.15 : 0 }));
   asphalt.rotation.x = -Math.PI / 2;
   asphalt.position.set(RUNWAY.start - RUNWAY.length / 2, 0, 0);
   asphalt.receiveShadow = true;
@@ -57,7 +68,7 @@ function buildScenery(width) {
   }
   for (let x = s - 50; x > e + 50; x -= 50) strip(x, x - 30, 0, 0.9);
   for (const side of [1, -1]) strip(s, e, side * (hw - 0.6), 0.9);
-  const marks = new THREE.Mesh(mergeGeometries(strips), new THREE.MeshStandardMaterial({ color: '#e9ebe6', roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -16 }));
+  const marks = new THREE.Mesh(mergeGeometries(strips), new THREE.MeshStandardMaterial({ color: wet ? '#c9ccc7' : '#e9ebe6', roughness: wet ? 0.35 : 0.8, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -16 }));
   marks.receiveShadow = true;
   g.add(marks);
   const m = new THREE.Matrix4();
@@ -76,6 +87,87 @@ function buildScenery(width) {
   }
   trees.castShadow = false;
   g.add(trees);
+  if (time !== 'day') g.add(runwayLights(s, e, hw, time));
+  if (time === 'night') g.add(stars());
+  // Windsocks: one by the threshold, one across from the runway spotter. They hang limp in calm air and
+  // stand out downwind (to the left of the runway heading, the wind blowing from the right) as it picks up.
+  const socks = [[s - 320, -(hw + 45)], [-(length * 0.3), hw + 70]].map(([x, z]) => { const w = windsock(); w.position.set(x, 0, z); g.add(w); return w; });
+  return {
+    group: g,
+    update(t) {
+      const kt = windAt(wind, t), ext = Math.min(1, kt / 15);
+      for (const w of socks) {
+        const sock = w.userData.sock;
+        sock.rotation.x = -(1 - ext) * 1.35 - 0.05 + 0.05 * Math.sin(t * 7 + w.position.x);
+        sock.rotation.y = 0.06 * Math.sin(t * 1.7 + w.position.z) * (wind?.gust ? 2 : 1);
+      }
+    },
+  };
+}
+
+/** A windsock on a pole: orange and white bands, hinged at the top and pointing along +z when the wind fills it. */
+function windsock() {
+  const g = new THREE.Group();
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 6, 8), new THREE.MeshStandardMaterial({ color: '#d9dcdf', roughness: 0.6 }));
+  pole.position.y = 3;
+  g.add(pole);
+  const sock = new THREE.Group();
+  sock.position.y = 6;
+  for (let i = 0; i < 5; i++) {
+    const r0 = 0.45 - i * 0.06, r1 = r0 - 0.06;
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, 0.7, 14, 1, true), new THREE.MeshStandardMaterial({ color: i % 2 ? '#f4f4f0' : '#ff6a1a', roughness: 0.9, side: THREE.DoubleSide }));
+    band.rotation.x = Math.PI / 2;
+    band.position.z = 0.35 + i * 0.7;
+    sock.add(band);
+  }
+  g.add(sock);
+  g.userData.sock = sock;
+  return g;
+}
+
+/** Dots of light a fixed size on screen (runway and approach lights read as points at any distance). */
+function lightDots(points, color, size) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const x = c.getContext('2d'), r = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.3, 'rgba(255,255,255,0.7)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = r; x.fillRect(0, 0, 32, 32);
+  const geo = new THREE.BufferGeometry().setFromPoints(points);
+  const p = new THREE.Points(geo, new THREE.PointsMaterial({ color, size, map: new THREE.CanvasTexture(c), sizeAttenuation: false, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+  p.frustumCulled = false;
+  return p;
+}
+
+/**
+ * Runway lighting: white edge lights every 60 m (amber over the last 600 m), centreline lights every 30 m
+ * (red over the last 300 m), a green threshold bar, red lights across the far end, and a line of approach
+ * lights with a crossbar 300 m out, leading in to the threshold.
+ */
+function runwayLights(s, e, hw, time) {
+  const g = new THREE.Group();
+  const k = time === 'night' ? 1 : 0.7, V = (x, z) => new THREE.Vector3(x, 0.3, z);
+  const edge = [], amber = [], centre = [], red = [], green = [], end = [], approach = [];
+  for (let x = s; x >= e; x -= 60) for (const z of [hw + 1, -hw - 1]) (x - e < 600 ? amber : edge).push(V(x, z));
+  for (let x = s - 15; x > e; x -= 30) (x - e < 300 ? red : centre).push(V(x, 0));
+  for (let z = -hw - 4; z <= hw + 4; z += 3) { green.push(V(s + 1, z)); end.push(V(e - 1, z)); }
+  for (let d = 60; d <= 900; d += 30) for (const z of [-1.5, 0, 1.5]) approach.push(V(s + d, z));
+  for (let z = -15; z <= 15; z += 1.5) approach.push(V(s + 300, z));
+  g.add(lightDots(edge, '#fff3dd', 6 * k), lightDots(amber, '#ffc048', 6 * k), lightDots(centre, '#ffffff', 4 * k), lightDots(red, '#ff3020', 4 * k),
+    lightDots(green, '#3dff7a', 7 * k), lightDots(end, '#ff2a1a', 7 * k), lightDots(approach, '#fff6e6', 7 * k));
+  return g;
+}
+
+/** A sky of stars for the night scene. */
+function stars() {
+  let seed = 11;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const pts = [], dim = [];
+  for (let i = 0; i < 1600; i++) {
+    const az = rnd() * Math.PI * 2, el = Math.asin(0.05 + 0.95 * rnd()), r = 8500;
+    (rnd() < 0.85 ? dim : pts).push(new THREE.Vector3(Math.cos(az) * Math.cos(el) * r - 1500, Math.sin(el) * r, Math.sin(az) * Math.cos(el) * r));
+  }
+  const g = new THREE.Group();
+  g.add(lightDots(dim, '#9fb0cc', 2), lightDots(pts, '#ffffff', 3));
   return g;
 }
 
@@ -166,37 +258,61 @@ function propellerBlur(root, anim) {
  */
 export function startTakeoff(viewer, model, hud, onExit) {
   const root = viewer.getModel();
-  const cfg = model.takeoff;
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
   const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
   // Real runways are 45 to 60 m wide and the biggest wings overhang them; here the wingtips stay over the asphalt.
   const width = Math.max(RUNWAY.width, Math.ceil((size.z + 16) / 5) * 5);
-  const scenery = buildScenery(width);
-  viewer.scene.add(scenery);
-  viewer.setOutdoor(true);
-
   const L = Math.max(size.x, size.z);
-  let blur = null;
-  // Takeoff, and landing where the model has landing figures: one simulation each, on the same model; only
-  // the one shown moves it (switching resets the other's animations first).
-  const sims = { takeoff: createTakeoffSim(root, model, { blur: a => blur?.set(a) }) };
-  if (model.landing) sims.landing = createTakeoffSim(root, model, { blur: a => blur?.set(a), kind: 'landing' });
-  let kind = 'takeoff', sim = sims.takeoff;
-  const { anim, vr, RUNUP, gearTime, gearProps, tail } = sims.takeoff;
+  const cam = viewer.camera, controls = viewer.controls;
+  const pilot = captainEye(root, model.takeoff.cockpit);
+
+  // Everything the conditions change is built by build() and taken down by teardown(): the scenery (runway
+  // length, lights, wet surface), the simulations (figures, wind), the airplane's lights and the sky.
+  let cond = { ...chosen }, cx, scenery, sims, sim, blur = null, lights, flood = null, screens = null, cfg;
+  let kind = 'takeoff';
+  const build = () => {
+    cx = applyConditions(model, cond);
+    cfg = cx.takeoff;
+    const m = { ...model, takeoff: cx.takeoff, landing: cx.landing };
+    scenery = buildScenery(width, cx.runway_m, { time: cond.time, wet: cx.wet, wind: cx.wind });
+    viewer.scene.add(scenery.group);
+    viewer.setOutdoor(true, cond.time);
+    // Takeoff, and landing where the model has landing figures: one simulation each, on the same model; only
+    // the one shown moves it (switching resets the other's animations first).
+    const opts = { blur: a => blur?.set(a), wind: cx.wind, iasK: cx.iasK };
+    sims = { takeoff: createTakeoffSim(root, m, opts) };
+    if (model.landing) sims.landing = createTakeoffSim(root, m, { ...opts, kind: 'landing' });
+    if (!sims[kind]) kind = 'takeoff';
+    sim = sims[kind];
+    blur = propellerBlur(root, sims.takeoff.anim);
+    lights = createAircraftLights(root, model, cond.time);
+    // After dark a dim flood light over the instrument panel, as crews fly with at night.
+    if (cond.time !== 'day') {
+      flood = new THREE.PointLight('#ffd7a3', cond.time === 'night' ? 0.18 : 0.08, 1.8, 2);
+      flood.position.copy(pilot.eye).add(new THREE.Vector3(-0.5, -0.15, 0));
+      root.add(flood);
+    }
+    // Cockpit screens (FlightGear 2D panels) drawn from the simulation while it runs.
+    screens = null;
+    root.traverse(o => { if (o.userData.screens) screens = o.userData.screens; });
+  };
+  const teardown = () => {
+    sim.anim?.reset();
+    viewer.scene.remove(scenery.group);
+    scenery.group.traverse(o => { if (o.isMesh || o.isPoints) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } });
+    blur.dispose();
+    lights.dispose();
+    if (flood) { root.remove(flood); flood.dispose(); flood = null; }
+  };
+  build();
   const step = dt => sim.step(dt), place = () => sim.place();
-  blur = propellerBlur(root, anim);
-  // Cockpit screens (FlightGear 2D panels) drawn from the simulation while it runs.
-  let screens = null;
-  root.traverse(o => { if (o.userData.screens) screens = o.userData.screens; });
   const reset = () => { sim.reset(); blur.set(0); };
 
   // Cameras: follow (orbit freely while it tracks the model), runway (a spectator beside the runway
   // near the liftoff point), chase (behind and above) and cockpit (from the captain's eyes, the captain
   // figure hidden, with a near plane close enough for the panel).
-  const cam = viewer.camera, controls = viewer.controls;
   const focus = new THREE.Vector3(), last = new THREE.Vector3(), tmp = new THREE.Vector3();
-  const pilot = captainEye(root, cfg.cockpit);
   const near0 = cam.near;
   // From inside, glass is mostly clear (sim liveries and tints are made to be seen from outside).
   const glass = [], skins = new Map();
@@ -226,7 +342,7 @@ export function startTakeoff(viewer, model, hud, onExit) {
   // A spotter beside the runway just short of the liftoff point, with a long lens that keeps the model
   // about a third of the frame wide however far away it is.
   const spotAt = k => new THREE.Vector3(k === 'landing' ? -((model.landing.touchdown_m ?? 400) - 100) : -(cfg.roll_m * 0.92), 1.7, width / 2 + 110);
-  let spot = spotAt('takeoff');
+  let spot = spotAt(kind);
   const fov0 = cam.fov;
   const aim = () => {
     focus.copy(center).applyMatrix4(root.matrix);
@@ -254,8 +370,8 @@ export function startTakeoff(viewer, model, hud, onExit) {
   };
 
   let speed = 2;
-  const runupLabel = cfg.jet ? 'Spool up' : 'Engine run-up';
-  const moved = !anim ? '' : `${gearProps.length ? 'Gear, flaps' : 'Flaps'} and elevator move by the model's own animations.`;
+  const runupLabel = model.takeoff.jet ? 'Spool up' : 'Engine run-up';
+  const label = s => s[0].toUpperCase() + s.slice(1);
   hud.hidden = false;
   hud.innerHTML = `
     <div class="to-read">
@@ -263,19 +379,29 @@ export function startTakeoff(viewer, model, hud, onExit) {
       <span><b id="to-kt">0</b> kt</span><span><b id="to-ft">0</b> ft</span><span><b id="to-m">0</b> m</span>
     </div>
     <div class="to-bar" role="toolbar" aria-label="Takeoff controls">
-      ${sims.landing ? `<span class="to-group" aria-label="Scene">${['takeoff', 'landing'].map(k => `<button type="button" class="tool" data-kind="${k}" aria-pressed="${k === kind}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</span>` : ''}
-      <span class="to-group" aria-label="Camera">${['follow', 'cockpit', 'runway', 'chase'].map(c => `<button type="button" class="tool" data-cam="${c}" aria-pressed="false">${c[0].toUpperCase() + c.slice(1)}</button>`).join('')}</span>
+      ${model.landing ? `<span class="to-group" aria-label="Scene">${['takeoff', 'landing'].map(k => `<button type="button" class="tool" data-kind="${k}" aria-pressed="${k === kind}">${label(k)}</button>`).join('')}</span>` : ''}
+      <span class="to-group" aria-label="Camera">${['follow', 'cockpit', 'runway', 'chase'].map(c => `<button type="button" class="tool" data-cam="${c}" aria-pressed="false">${label(c)}</button>`).join('')}</span>
       <span class="to-group" aria-label="Speed">${[1, 2, 4].map(k => `<button type="button" class="tool" data-speed="${k}" aria-pressed="${k === speed}">${k}×</button>`).join('')}</span>
+      <button type="button" class="tool" data-to="conditions" aria-expanded="false" aria-controls="to-cond">Conditions</button>
       <button type="button" class="tool" data-to="replay">Replay</button>
       <button type="button" class="tool" data-to="exit">Exit</button>
     </div>
+    <div class="to-bar to-cond" id="to-cond" role="group" aria-label="Conditions" hidden>
+      ${Object.entries(CONDITIONS).map(([k, opts]) => `<span class="to-group" aria-label="${label(k)}"><span class="to-k">${label(k)}</span>${Object.entries(opts).map(([v, name]) => `<button type="button" class="tool" data-cond="${k}" data-v="${v}" aria-pressed="${cond[k] === v}">${name}</button>`).join('')}</span>`).join('')}
+    </div>
     <p class="to-note" id="to-note"></p>`;
-  const note = () => {
-    $('#to-note').innerHTML = kind === 'landing'
-      ? `Scripted from published landing figures (V<sub>APP</sub> ${model.landing.vapp_kt} kt, ${model.landing.roll_m.toLocaleString('en')} m roll). ${moved}`
-      : `Scripted from published takeoff figures (V<sub>R</sub> ${cfg.vr_kt} kt, ${cfg.roll_m.toLocaleString('en')} m roll). ${moved}`;
-  };
   const $ = sel => hud.querySelector(sel);
+  const fmt = n => Math.round(n).toLocaleString('en');
+  const note = () => {
+    const anim = sims.takeoff.anim, gear = sims.takeoff.gearProps.length;
+    const moved = !anim ? '' : `${gear ? 'Gear, flaps' : 'Flaps'} and elevator move by the model's own animations.`;
+    const ias = kt => fmt(kt * cx.iasK);
+    const plain = isDefault(cond);
+    const what = plain ? 'Scripted from published' : `Published figures scaled to ${cx.airportNote}, ${CONDITIONS.load[cond.load].toLowerCase()} load${cx.wet ? ', wet runway' : ''}${cx.wind.kt ? `, ${cx.wind.kt} kt crosswind${cx.wind.gust ? ` gusting ${cx.wind.kt + cx.wind.gust}` : ''}` : ''}`;
+    $('#to-note').innerHTML = kind === 'landing'
+      ? `${what}${plain ? ' landing figures' : ''} (V<sub>APP</sub> ${ias(cx.landing.vapp_kt)} kt, ${fmt(cx.landing.roll_m)} m roll). ${moved}`
+      : `${what}${plain ? ' takeoff figures' : ''} (V<sub>R</sub> ${ias(cfg.vr_kt)} kt, ${fmt(cfg.roll_m)} m roll${cx.runway_m > RUNWAY.length ? ` on a ${fmt(cx.runway_m)} m runway` : ''}). ${moved}`;
+  };
   hud.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.cam)));
   hud.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
     speed = Number(b.dataset.speed);
@@ -289,6 +415,23 @@ export function startTakeoff(viewer, model, hud, onExit) {
     hud.querySelectorAll('[data-kind]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     note(); reset(); place(); setMode(mode);
   }));
+  $('[data-to="conditions"]').addEventListener('click', e => {
+    const open = $('#to-cond').hidden;
+    $('#to-cond').hidden = !open;
+    e.currentTarget.setAttribute('aria-expanded', String(open));
+  });
+  // A new condition starts the scene again under it, keeping the camera and the takeoff or landing.
+  hud.querySelectorAll('[data-cond]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.cond;
+    if (cond[k] === b.dataset.v) return;
+    cond = { ...cond, [k]: b.dataset.v };
+    chosen = cond;
+    hud.querySelectorAll(`[data-cond="${k}"]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    teardown();
+    build();
+    spot = spotAt(kind);
+    note(); reset(); place(); setMode(mode);
+  }));
   note();
   $('[data-to="exit"]').addEventListener('click', () => onExit());
 
@@ -300,6 +443,7 @@ export function startTakeoff(viewer, model, hud, onExit) {
       const l = sim.s;
       return l.tD === null ? (l.tF === null ? 'Approach' : 'Flare') : l.tN === null ? 'Touchdown' : l.v > 0 ? 'Rollout' : 'Stopped';
     }
+    const { vr, RUNUP, gearTime, gearProps, tail } = sims.takeoff;
     if (sim.s.t < RUNUP) return runupLabel;
     if (sim.s.tR === null) return tail && sim.s.v > 0.5 * vr ? 'Tail up' : 'Takeoff roll';
     if (sim.s.tL === null) return 'Rotate';
@@ -314,9 +458,11 @@ export function startTakeoff(viewer, model, hud, onExit) {
       place();
     }
     aim();
+    scenery.update(sim.s.t);
+    lights.update(now / 1000);
     if (mode === 'cockpit') screens?.update(sim);
     $('#to-phase').textContent = phase();
-    $('#to-kt').textContent = Math.round(sim.s.v / KT);
+    $('#to-kt').textContent = Math.round((sim.s.v / KT) * cx.iasK);
     $('#to-ft').textContent = Math.round(sim.s.h * FT);
     $('#to-m').textContent = Math.round(sim.s.x).toLocaleString('en');
     return true;
@@ -324,11 +470,8 @@ export function startTakeoff(viewer, model, hud, onExit) {
 
   return function stop() {
     stopLoop();
-    viewer.scene.remove(scenery);
-    scenery.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } });
-    blur.dispose();
+    teardown();
     screens?.update(null, true);
-    sim.anim?.reset();
     root.matrix.identity();
     root.matrixAutoUpdate = true;
     root.matrixWorldNeedsUpdate = true;

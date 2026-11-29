@@ -6,6 +6,7 @@ import { readings } from './glass.js';
 import { displayMeshes } from './screen-uv.js';
 import { fgAnimator } from './fg-anim.js';
 import { createTakeoffSim } from './takeoff-sim.js';
+import { applyConditions } from './conditions.js';
 
 const v = new THREE.Vector3();
 
@@ -83,8 +84,10 @@ export function measureTakeoff(root, model) {
  * @returns {null | { depth: number, mesh: string, part: string, t: number, phase: string }} depth: deepest point
  *   below the runway (m, positive = under it)
  */
-export function measureTakeoffRun(root, model, { every = 0.1, kind = 'takeoff' } = {}) {
-  const sim = createTakeoffSim(root, model, { kind });
+export function measureTakeoffRun(root, model, { every = 0.1, kind = 'takeoff', conditions = null } = {}) {
+  // Under conditions (src/conditions.js) the figures are scaled and the wind crabs, rolls and bumps the airplane.
+  const cx = conditions ? applyConditions(model, conditions) : null;
+  const sim = cx ? createTakeoffSim(root, { ...model, takeoff: cx.takeoff, landing: cx.landing }, { kind, wind: cx.wind, iasK: cx.iasK }) : createTakeoffSim(root, model, { kind });
   const meshes = [];
   root.traverse(o => { if (o.isMesh) meshes.push(o); });
   const partOf = o => { let p = o; while (p && !p.userData.part) p = p.parent; return p?.userData.id ?? ''; };

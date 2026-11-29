@@ -35,17 +35,25 @@ function backdrop(name) {
   return t;
 }
 
-const _sunOff = new THREE.Vector3(), _sunC = new THREE.Vector3(), _zero = new THREE.Vector3(), _sunRot = new THREE.Matrix4(), _sunInv = new THREE.Matrix4();
+const _sunDir = new THREE.Vector3(-1.2, 3, 1.6), _sunOff = new THREE.Vector3(), _sunC = new THREE.Vector3(), _zero = new THREE.Vector3(), _sunRot = new THREE.Matrix4(), _sunInv = new THREE.Matrix4();
 
-/** A clear day sky, deep blue overhead to pale haze at the horizon. */
-function daySky() {
+// Outdoor light by time of day: sky gradient (top, middle, horizon), haze, the sun (or the moon at night),
+// its direction from the model, the fill from the sky, how much the studio reflections show, and stars.
+const SKIES = {
+  day: { sky: ['#4a7fb5', '#9dbcd8', '#d6e0e8'], fog: '#c9d6e2', sun: '#fff6ea', sunI: 2.2, hemi: 0.35, env: 1, dir: [-1.2, 3, 1.6] },
+  dusk: { sky: ['#27365a', '#a8604f', '#eea15e'], fog: '#b98668', sun: '#ffab66', sunI: 1.25, hemi: 0.16, env: 0.4, dir: [-3, 0.75, 1.4] },
+  night: { sky: ['#010309', '#050c1a', '#0f1b2e'], fog: '#0a1220', sun: '#a9bde0', sunI: 0.2, hemi: 0.05, env: 0.05, dir: [1.2, 3, -1.6] },
+};
+
+/** A sky from three colours, top to horizon. */
+function skyTexture([top, mid, low]) {
   const c = document.createElement('canvas');
   c.width = 2; c.height = 256;
   const g = c.getContext('2d');
   const grad = g.createLinearGradient(0, 0, 0, 256);
-  grad.addColorStop(0, '#4a7fb5');
-  grad.addColorStop(0.55, '#9dbcd8');
-  grad.addColorStop(1, '#d6e0e8');
+  grad.addColorStop(0, top);
+  grad.addColorStop(0.55, mid);
+  grad.addColorStop(1, low);
   g.fillStyle = grad;
   g.fillRect(0, 0, 2, 256);
   const t = new THREE.CanvasTexture(c);
@@ -185,7 +193,8 @@ export function createViewer(container) {
   controls.addEventListener('start', () => { dragging = true; });
   controls.addEventListener('end', () => { dragging = false; lastMove = performance.now(); });
 
-  scene.add(new THREE.HemisphereLight('#ffffff', '#b9c2cc', 0.35));
+  const hemi = new THREE.HemisphereLight('#ffffff', '#b9c2cc', 0.35);
+  scene.add(hemi);
   const sun = new THREE.DirectionalLight('#fff6ea', 2.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
@@ -201,7 +210,7 @@ export function createViewer(container) {
   ground.receiveShadow = true;
   scene.add(ground);
   let grid = null;
-  let outdoor = false;
+  let outdoor = false, outdoorSky = false, studioEnv = null;
 
   // Person for scale: 1.8 m tall
   const person = makeMannequin();
@@ -618,15 +627,25 @@ export function createViewer(container) {
      * every frame stays cheap, shadows follow the moving model, and the backdrop becomes a day sky with
      * haze. Turning it off restores the studio and frames the model again.
      */
-    setOutdoor(on) {
+    setOutdoor(on, time = 'day') {
       outdoor = on;
       ground.visible = !on;
       if (grid) grid.visible = !on;
       if (on) person.visible = false;
       sun.shadow.autoUpdate = on;
       gtao.enabled = !on && !xray && ao;
-      scene.background = on ? daySky() : backdrop(themeName);
-      scene.fog = on ? new THREE.Fog('#c9d6e2', 1500, 9000) : null;
+      const sky = SKIES[on ? time : 'day'] ?? SKIES.day;
+      if (scene.background?.isTexture && outdoorSky) scene.background.dispose();
+      scene.background = on ? skyTexture(sky.sky) : backdrop(themeName);
+      outdoorSky = on;
+      scene.fog = on ? new THREE.Fog(sky.fog, 1500, 9000) : null;
+      sun.color.set(sky.sun);
+      sun.intensity = sky.sunI;
+      hemi.intensity = sky.hemi;
+      _sunDir.set(...sky.dir);
+      if (on && studioEnv === null) studioEnv = scene.environmentIntensity;
+      scene.environmentIntensity = (studioEnv ?? scene.environmentIntensity) * (on ? sky.env : 1);
+      if (!on) studioEnv = null;
       // Depth precision: a near plane a meter out and a far plane just past the haze, so the runway
       // markings never fight the asphalt for depth.
       if (on) { camera.near = 1; camera.far = 10000; }
@@ -640,7 +659,7 @@ export function createViewer(container) {
     sunAround(center, radius) {
       // Snap the box to whole shadow-map texels in the light's own frame: a box that slides with the
       // model every frame makes its shadow edges and the ground under it shimmer.
-      const off = _sunOff.set(-1.2, 3, 1.6).multiplyScalar(radius);
+      const off = _sunOff.copy(_sunDir).multiplyScalar(radius);
       _sunRot.lookAt(off, _zero, THREE.Object3D.DEFAULT_UP);
       const texel = (radius * 3.2) / sun.shadow.mapSize.x;
       const c = _sunC.copy(center).applyMatrix4(_sunInv.copy(_sunRot).transpose());
