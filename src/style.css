@@ -569,6 +569,7 @@ button { font: inherit; color: inherit; }
 
 /* ── Browse and category pages ── */
 .browse-hero { grid-template-columns: 1fr auto; }
+@media (max-width: 760px) { .browse-hero { grid-template-columns: 1fr; } } /* stats under the text on a phone, not squeezed beside it */
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 24px; }
 .filters .spacer { flex: 1; }
 .filters .clear { font-size: 13px; color: var(--accent-ink); }
@@ -613,6 +614,12 @@ button { font: inherit; color: inherit; }
   .topbar-end { order: 3; margin-left: 0; }
   .topbar::after { content: ""; order: 4; flex-basis: 100%; height: 0; }
   .nav a { order: 5; flex: 1 1 auto; text-align: center; padding: 6px 4px; font-size: 14px; }
+}
+
+/* Small phones: the five links stay on one row, and so do the viewer tools. */
+@media (max-width: 380px) {
+  .nav a { font-size: 13px; padding: 6px 2px; }
+  .dock button.tool { font-size: 12px; padding: 6px 2px; }
 }
 
 /* Tablet header: tighter spacing so links, search and theme fit on one row */
@@ -715,6 +722,26 @@ button { font: inherit; color: inherit; }
   .to-group[aria-label="Speed"] { grid-column: auto; }
   .to-group .tool { flex: 1; }
   .to-bar .tool { justify-content: center; min-height: 38px; padding: 6px 4px; }
+  /* Conditions: one slim row of chips just above the controls, each a condition's name and its current
+     value; tapping a chip steps to the next value (takeoff.js). Sixteen buttons at once covered the stage. */
+  .to-cond { display: flex; flex-direction: row; align-items: stretch; flex: 0 0 auto; gap: 4px; padding: 4px; order: 2; margin-top: auto; }
+  .to-cond[hidden] { display: none; }
+  .takeoff-hud > .to-bar:not(.to-cond) { order: 3; }
+  .to-cond .to-group { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; grid-column: auto; border: 0; margin: 0; padding: 0; }
+  .to-cond .to-k { font-size: 10px; text-align: center; padding: 0; }
+  .to-cond .tool { min-height: 32px; padding: 2px 3px; font-size: 12px; line-height: 1.1; white-space: normal; text-align: center; }
+  .to-cond .tool[aria-pressed="false"] { display: none; }
+  /* The controls the same way: scene, camera and speed as chips showing their current choice (a tap steps
+     to the next), then Conditions, Replay and Exit, all in one row instead of four. */
+  .to-bar:not(.to-cond) { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 4px; padding: 4px; }
+  .to-bar:not(.to-cond) .to-group { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; border: 0; margin: 0; padding: 0; }
+  .to-bar:not(.to-cond) .to-group::before { content: attr(aria-label); font-size: 10px; color: var(--muted); text-align: center; }
+  .to-bar:not(.to-cond) .to-group .tool[aria-pressed="false"] { display: none; }
+  .to-bar:not(.to-cond) .tool { min-height: 32px; padding: 2px 3px; font-size: 12px; line-height: 1.1; white-space: normal; text-align: center; }
+  .to-bar:not(.to-cond) > .tool { flex: 1 1 0; min-width: 0; align-self: flex-end; }
+  /* While it is open the panel stands in for the other controls, leaving one Done button below it. */
+  .takeoff-hud.cond-open > .to-bar:not(.to-cond) > :not([data-to="conditions"]) { display: none; }
+  .takeoff-hud.cond-open [data-to="conditions"] { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
   .model-page .stage { height: 68svh; min-height: 360px; }
@@ -738,6 +765,18 @@ button { font: inherit; color: inherit; }
   .to-bar { display: flex; flex-wrap: nowrap; align-self: center; }
   .to-group, .to-group[aria-label="Speed"] { border-right: 1px solid var(--line); padding-right: 4px; margin-right: 2px; }
   .to-bar .tool { min-height: 36px; padding: 6px 9px; }
+  /* One header row: the phone header's second row of links would spill over the page under the 48 px bar. */
+  .topbar { flex-wrap: nowrap; height: var(--topbar-h); min-height: 0; padding: 0 10px; column-gap: 6px; }
+  .topbar::after { display: none; }
+  .nav a { order: 2; flex: 0 0 auto; padding: 5px 7px; font-size: 13px; }
+  .nav-search { order: 3; flex: 1 1 90px; min-width: 70px; }
+  .topbar-end { order: 4; }
+  .to-cond { display: flex; flex-wrap: nowrap; align-self: center; width: min(640px, 100%); }
+  .to-bar:not(.to-cond) { align-self: center; width: min(640px, 100%); }
+  .to-bar:not(.to-cond) .tool { min-height: 30px; padding: 2px 6px; }
+  .to-cond .to-group { grid-column: auto; border-right: 0; padding-right: 0; margin-right: 0; }
+  .to-cond .tool { min-height: 30px; padding: 2px 6px; }
+  .to-cond[hidden] { display: none; }
 }
 /* Touch: no tooltip left stuck on a swatch after a tap. */
 @media (hover: none) {

@@ -370,6 +370,13 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     controls.target.copy(focus);
     cam.lookAt(focus);
     if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    // Depth precision follows the subject: from a camera kilometres away (the runway spotter's long lens) a
+    // near plane a metre out leaves the depth buffer half a metre coarse there, and close surfaces (a
+    // radome's inner shell under its skin) flicker through. Outside, the near plane is 1% of the distance.
+    if (mode !== 'cockpit') {
+      const near = THREE.MathUtils.clamp(cam.position.distanceTo(focus) * 0.01, near0, 100);
+      if (Math.abs(cam.near - near) > near * 0.05) { cam.near = near; cam.updateProjectionMatrix(); }
+    }
     viewer.sunAround(tmp.copy(center).applyMatrix4(root.matrix), L * 0.9);
   };
 
@@ -377,6 +384,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
   const runupLabel = model.takeoff.jet ? 'Spool up' : 'Engine run-up';
   const label = s => s[0].toUpperCase() + s.slice(1);
   hud.hidden = false;
+  hud.classList.remove('cond-open');
   hud.innerHTML = `
     <div class="to-read">
       <span class="to-phase" id="to-phase">${runupLabel}</span>
@@ -423,14 +431,31 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     const open = $('#to-cond').hidden;
     $('#to-cond').hidden = !open;
     e.currentTarget.setAttribute('aria-expanded', String(open));
+    // On a phone the panel takes the place of the other controls while it is open (style.css .cond-open).
+    hud.classList.toggle('cond-open', open);
+    e.currentTarget.textContent = open ? 'Done' : 'Conditions';
   });
   // A new condition starts the scene again under it, keeping the camera and the takeoff or landing.
+  // On a phone each condition shows only its current value (style.css), and tapping it steps to the next.
+  const compact = matchMedia('(max-width: 760px), (max-height: 500px) and (orientation: landscape)');
+  // The same for the scene, camera and speed chips: a tap on the one shown steps to the next in its group.
+  hud.addEventListener('click', e => {
+    const b = e.target.closest('.to-bar:not(.to-cond) .to-group .tool[aria-pressed="true"]');
+    if (!b || !compact.matches) return;
+    e.stopPropagation();
+    const all = [...b.parentElement.querySelectorAll('.tool')];
+    all[(all.indexOf(b) + 1) % all.length].click();
+  }, true);
   hud.querySelectorAll('[data-cond]').forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.cond;
-    if (cond[k] === b.dataset.v) return;
-    cond = { ...cond, [k]: b.dataset.v };
+    const k = b.dataset.cond, all = [...hud.querySelectorAll(`[data-cond="${k}"]`)];
+    let pick = b;
+    if (cond[k] === b.dataset.v) {
+      if (!compact.matches) return;
+      pick = all[(all.indexOf(b) + 1) % all.length];
+    }
+    cond = { ...cond, [k]: pick.dataset.v };
     chosen = cond;
-    hud.querySelectorAll(`[data-cond="${k}"]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    all.forEach(x => x.setAttribute('aria-pressed', String(x === pick)));
     teardown();
     build();
     spot = spotAt(kind);
