@@ -2,7 +2,7 @@
 // translate animations at chosen property values (by default, landing gear down) and
 // store the resulting transforms on the asset file, in document order. Some models are
 // saved with the gear retracted and only lower it through these animations.
-// Usage: node scripts/fg-pose.js <model.xml> data/models/aviation/<id>.json [fileIndex] [--anim] [property=value ...] [/params/x=property ...]
+// Usage: node scripts/fg-pose.js <model.xml> data/models/aviation/<id>.json [fileIndex] [--anim] [property=value ...] [/params/x=property ...] [--map=a=b ...]
 //   Extra property=value pairs pose more animations, e.g. gear/gear[0]/compression-norm=1 to
 //   settle oleos stored at full extension onto the ground.
 //   --anim also keeps the animations themselves (gear, oleos, flaps, elevator, rudder, propellers,
@@ -30,12 +30,15 @@ const INSTR = /^(instrumentation\/|orientation\/(pitch|roll|heading)-deg$|veloci
 // /params/rpm, given per engine by the airframe XML that includes it).
 const paramArgs = rest.filter(s => s.startsWith('/params/'));
 const sets = rest.filter(s => !s.startsWith('--') && !s.startsWith('/params/'));
+// --map=<property>=<property>: play a package's private copy of a value as the standard one, such as the
+// multiplayer float[22] the XB-70 spins its nose wheels on, as velocities/uBody-fps.
+const MAP = new Map(rest.filter(s => s.startsWith('--map=')).map(s => { const kv = s.slice(6), i = kv.lastIndexOf('='); return [kv.slice(0, i), kv.slice(i + 1)]; }));
 const exact = k => new RegExp(`^${k.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}$`);
 const POSE = [ // property pattern -> value
   ...sets.map(kv => { const i = kv.lastIndexOf('='); return [exact(kv.slice(0, i)), Number(kv.slice(i + 1)), kv.slice(0, i)]; }),
   [/gear\/gear\[\d+\]\/position-norm/, 1],
 ];
-const ANIM0 = /^(gear\/gear\[\d+\]\/(position|compression)-norm|surface-positions\/(flap|elevator|rudder)-pos-norm|engines\/engine\[\d+\]\/(rpm|n1|n2)|velocities\/uBody-fps)$/;
+const ANIM0 = /^(gear\/gear\[\d+\]\/(position|compression)-norm|surface-positions\/((flap|slat)(-inner|-outer)?|elevator|rudder)-pos-norm|engines\/engine\[\d+\]\/(rpm|n1|n2)|velocities\/uBody-fps)$/;
 // --keep=<property>: also keep the animations on a property the model uses for something the scenes
 // move, such as the Tu-144D nose, which droops on surface-positions/wing-fold-pos-norm (takeoff.nose).
 const KEEP = rest.filter(s => s.startsWith('--keep=')).map(s => s.slice(7));
@@ -56,7 +59,10 @@ const params = new Map();
 const propertyOf = a => {
   const s = a.replace(/<condition>[\s\S]*?<\/condition>/g, '');
   // Absolute paths (/controls/flight/elevator) are the same properties as relative ones.
-  return canonical(/<property>\s*([^<]+?)\s*<\/property>/.exec(s)?.[1] ?? params.get(/<property\s+alias="([^"]+)"/.exec(s)?.[1]))?.replace(/^\//, '');
+  // An alias may climb out of its node first (../../params/n1): it still names this file's /params/n1.
+  const alias = /<property\s+alias="([^"]+)"/.exec(s)?.[1]?.replace(/^(\.\.\/)+/, '/');
+  const p = canonical(/<property>\s*([^<]+?)\s*<\/property>/.exec(s)?.[1] ?? params.get(alias))?.replace(/^\//, '');
+  return MAP.get(p) ?? p;
 };
 // A package's own copies of standard properties (the C172 smooths its yoke into sim/model/c172p/cockpit/...,
 // its airspeed needle reads JSBSim's): played as the standard ones.

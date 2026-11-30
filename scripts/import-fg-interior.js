@@ -81,7 +81,7 @@ walk(normalize(join(root, top)), [], false);
 // The asset's main file is placed without them, so files inside must not carry them either, or the whole
 // cockpit lands that far down the cabin.
 {
-  const own = readFileSync(normalize(join(root, top)), 'latin1').replace(/<!--[\s\S]*?-->/g, '').replace(/<(model|animation|text|light|effect|particlesystem|params)>[\s\S]*?<\/>/g, '');
+  const own = readFileSync(normalize(join(root, top)), 'latin1').replace(/<!--[\s\S]*?-->/g, '').replace(/<(model|animation|text|light|effect|particlesystem|params)>[\s\S]*?<\/\1>/g, '');
   const mainPlaced = (model.asset.files?.[0]?.chain?.length ?? 0) > 0 || model.asset.files?.[0]?.offset;
   // Only when the top XML is the main model file itself (the one drawing the airframe the asset starts with).
   const ownAc = /<path>\s*([^<]+?\.ac)\s*<\/path>/.exec(own)?.[1], mainAc = model.asset.files?.[0]?.file ?? model.asset.file;

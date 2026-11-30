@@ -277,7 +277,7 @@ export function createTakeoffSim(root, model, opts = {}) {
       const ele = t < tR - 0.4 ? pre : tL === null ? lerp(pre, -0.55, smooth(tR - 0.4, tR + 0.6, t)) : lerp(-0.55, -0.12, smooth(tL, tL + 8, t));
       for (const p of anim.props) {
         if (/elevator-pos-norm$/.test(p)) anim.values[p] = rest[p] + ele;
-        else if (/flap-pos-norm$/.test(p)) anim.values[p] = rest[p] + flaps * (after < 14 ? 1 : 1 - smooth(14, 22, after));
+        else if (/(flap|slat)(-inner|-outer)?-pos-norm$/.test(p)) anim.values[p] = rest[p] + flaps * (after < 14 ? 1 : 1 - smooth(14, 22, after));
         else if (p === nose?.prop) anim.values[p] = nose.value * smooth(0, RUNUP - 1, t) * (after < 20 ? 1 : 1 - smooth(20, 30, after));
         else if (/velocities\/uBody-fps$/.test(p)) anim.spin[p] = s.wheel;
       }
@@ -401,7 +401,7 @@ export function createTakeoffSim(root, model, opts = {}) {
         const ele = L.tF === null ? -0.1 : L.tD === null ? lerp(-0.1, -0.55, smooth(L.tF, L.tF + 2, L.t)) : lerp(-0.55, 0, smooth(tD + 1.5, tD + 4, L.t));
         for (const p of anim.props) {
           if (/elevator-pos-norm$/.test(p)) anim.values[p] = rest[p] + ele;
-          else if (/flap-pos-norm$/.test(p)) anim.values[p] = rest[p] + (lc.flaps ?? 1);
+          else if (/(flap|slat)(-inner|-outer)?-pos-norm$/.test(p)) anim.values[p] = rest[p] + (lc.flaps ?? 1);
           else if (p === nose?.prop) anim.values[p] = nose.value;
           else if (/velocities\/uBody-fps$/.test(p)) anim.spin[p] = L.wheel;
         }

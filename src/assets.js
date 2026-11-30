@@ -412,6 +412,12 @@ export async function loadAssetModel(model, opts = {}) {
   const root = assembleParts(loaded, model);
   // The Machina livery is the default for models that opt in; "original" keeps the source paint.
   if (a.machina && !opts.original) applyMachinaPaint(root, a.machina, { stripe: opts.accent });
+  // asset.front: meshes that lie on another skin with their own triangles (a wing fairing over the
+  // fuselage) are drawn a little in front of it, so the two do not flicker where they meet.
+  if (a.front?.length) {
+    const front = new RegExp(`^(${a.front.join('|')})$`);
+    root.traverse(o => { if (o.isMesh && front.test(o.name)) for (const m of [o.material].flat()) { m.polygonOffset = true; m.polygonOffsetFactor = -4; m.polygonOffsetUnits = -40; } });
+  }
   // FlightGear 2D panels and glass displays, drawn parked; the takeoff scene redraws them as it flies.
   if (files.some(f => f.panel2d) || a.displays?.length) {
     const { attachScreens } = await import('./screens.js');
