@@ -435,24 +435,60 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     hud.classList.toggle('cond-open', open);
     e.currentTarget.textContent = open ? 'Done' : 'Conditions';
   });
-  // A new condition starts the scene again under it, keeping the camera and the takeoff or landing.
-  // On a phone each condition shows only its current value (style.css), and tapping it steps to the next.
+  // On a phone each group shows only its current choice (style.css); tapping it opens a picker wheel with
+  // every choice of that group, to swipe through or tap, instead of stepping through them one by one.
   const compact = matchMedia('(max-width: 760px), (max-height: 500px) and (orientation: landscape)');
-  // The same for the scene, camera and speed chips: a tap on the one shown steps to the next in its group.
+  let picker = null, picking = false;
+  const off = new AbortController(); // the hud outlives the scene, so its listeners go with it
+  const closePicker = () => { picker?.remove(); picker = null; };
+  const openPicker = group => {
+    const opts = [...group.querySelectorAll('.tool')];
+    const cur = opts.findIndex(o => o.getAttribute('aria-pressed') === 'true');
+    picker = document.createElement('div');
+    picker.className = 'to-pick';
+    picker.innerHTML = `<span class="to-pick-k">${group.getAttribute('aria-label')}</span>
+      <div class="to-wheel" role="listbox" aria-label="${group.getAttribute('aria-label')}">${opts.map((o, i) =>
+        `<button type="button" role="option" data-i="${i}" aria-selected="${i === cur}">${o.textContent}</button>`).join('')}</div>`;
+    hud.append(picker);
+    const bar = group.closest('.to-bar'), hb = hud.getBoundingClientRect();
+    picker.style.bottom = `${hb.bottom - bar.getBoundingClientRect().top + 6}px`;
+    const wheel = picker.querySelector('.to-wheel'), items = [...wheel.children], row = items[0].offsetHeight;
+    wheel.scrollTop = cur * row;
+    let chosen = cur, timer = 0;
+    const choose = i => {
+      if (i === chosen) return;
+      chosen = i;
+      items.forEach((x, k) => x.setAttribute('aria-selected', String(k === i)));
+      picking = true; opts[i].click(); picking = false;
+    };
+    // The row that settles in the middle band is the choice, as on a time picker.
+    wheel.addEventListener('scroll', () => {
+      const i = Math.max(0, Math.min(items.length - 1, Math.round(wheel.scrollTop / row)));
+      items.forEach((x, k) => x.classList.toggle('mid', k === i));
+      clearTimeout(timer);
+      timer = setTimeout(() => choose(i), 160);
+    });
+    items.forEach((x, i) => x.addEventListener('click', () => {
+      if (Math.round(wheel.scrollTop / row) === i) { choose(i); closePicker(); }
+      else wheel.scrollTo({ top: i * row, behavior: 'smooth' });
+    }));
+    items[cur].classList.add('mid');
+  };
   hud.addEventListener('click', e => {
-    const b = e.target.closest('.to-bar:not(.to-cond) .to-group .tool[aria-pressed="true"]');
+    if (picking) return;
+    if (picker && !picker.contains(e.target)) { const same = e.target.closest('.to-group'); closePicker(); if (same) { e.stopPropagation(); return; } }
+    const b = e.target.closest('.to-group .tool[aria-pressed="true"]');
     if (!b || !compact.matches) return;
     e.stopPropagation();
-    const all = [...b.parentElement.querySelectorAll('.tool')];
-    all[(all.indexOf(b) + 1) % all.length].click();
-  }, true);
+    openPicker(b.parentElement);
+  }, { capture: true, signal: off.signal });
+  // Tapping the stage outside the controls closes the picker.
+  document.addEventListener('pointerdown', e => { if (picker && !hud.contains(e.target)) closePicker(); }, { capture: true, signal: off.signal });
+  // A new condition starts the scene again under it, keeping the camera and the takeoff or landing.
   hud.querySelectorAll('[data-cond]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.cond, all = [...hud.querySelectorAll(`[data-cond="${k}"]`)];
-    let pick = b;
-    if (cond[k] === b.dataset.v) {
-      if (!compact.matches) return;
-      pick = all[(all.indexOf(b) + 1) % all.length];
-    }
+    const pick = b;
+    if (cond[k] === b.dataset.v) return;
     cond = { ...cond, [k]: pick.dataset.v };
     chosen = cond;
     all.forEach(x => x.setAttribute('aria-pressed', String(x === pick)));
@@ -510,6 +546,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     cam.near = near0;
     cam.fov = fov0;
     cam.updateProjectionMatrix();
+    off.abort();
     hud.hidden = true;
     hud.innerHTML = '';
     viewer.setOutdoor(false);
