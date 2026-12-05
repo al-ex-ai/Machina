@@ -29,6 +29,7 @@ Machina's own code is MIT licensed (see `LICENSE`). Third-party files keep their
 | Yakovlev Yak-40 model and textures | `assets/aircraft/yak40/` | Yak40devels | GPL-3.0 |
 | Concorde model and textures (airline branding painted out) | `assets/aircraft/concorde/` | FlightGear Concorde contributors | GPL-2.0 |
 | Eurocopter EC135 model and textures | `assets/aircraft/ec135/` | Heiko Schulz and contributors | GPL-2.0 |
+| Boeing CH-47 Chinook model and textures (national markings painted out) | `assets/aircraft/ch47/` | Syd Adams, Melchior Franz, Maik Justus and AndersG | GPL-2.0 |
 | Antonov An-225 Mriya model and textures | `assets/aircraft/an225b/` | Firefly (model), HerbyW (FlightGear), Lee Elliot (original project) | GPL-2.0 |
 | Lockheed SR-71 Blackbird model and textures | `assets/aircraft/sr71/` | FlightGear Lockheed-SR71 contributors | GPL-2.0 |
 | Boeing 777-200ER model and textures | `assets/aircraft/777/` | Syd Adams and the 777 contributors | GPL-2.0 |
