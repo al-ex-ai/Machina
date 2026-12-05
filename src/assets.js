@@ -63,8 +63,16 @@ export function assembleParts(loaded, model) {
     }
     // File-scoped rules (for example a left wing file) win over the model-wide ones.
     const local = (fileParts ?? []).map(r => ({ ...r, res: r.match.map(toRegExp) }));
-    group.traverse(o => { if (o.isMesh) meshes.push([o, fallback ?? defaultFallback, local, file, entry]); });
+    group.traverse(o => { if (o.isMesh) meshes.push([o, fallback ?? defaultFallback, local, file, entry, group]); });
   }
+  // asset.matchGroups: a mesh whose own name matches no rule is matched by the groups above it in its file,
+  // for packages that name the group ("Turbine") and leave its pieces generic ("cylinder", "disk").
+  const byName = (name, local) => local.find(r => r.res.some(re => re.test(name))) ?? rules.find(r => r.res.some(re => re.test(name)));
+  const ruleFor = (mesh, local, top) => {
+    let rule = byName(mesh.name, local);
+    for (let p = mesh.parent; !rule && model.asset.matchGroups && p && p !== top; p = p.parent) if (p.name) rule = byName(p.name, local);
+    return rule;
+  };
   // Rules with "split" divide their meshes into N parts by side-to-side position,
   // numbered from the left (+z), e.g. four engines with identical object names.
   const splitOf = new Map();
@@ -78,8 +86,8 @@ export function assembleParts(loaded, model) {
     list.forEach(([mesh], i) => { splitOf.set(mesh, k); if (gaps.includes(i)) k++; });
   }
 
-  for (const [mesh, fallback, local, file, entry] of meshes) {
-    let rule = local.find(r => r.res.some(re => re.test(mesh.name))) ?? rules.find(r => r.res.some(re => re.test(mesh.name))) ?? fallback;
+  for (const [mesh, fallback, local, file, entry, top] of meshes) {
+    let rule = ruleFor(mesh, local, top) ?? fallback;
     if (rule.split) {
       const k = splitOf.get(mesh) ?? 0;
       rule = rule.sides
