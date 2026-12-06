@@ -44,6 +44,7 @@ Machina's own code is MIT licensed (see `LICENSE`). Third-party files keep their
 | Lockheed L-1049H Super Constellation model and textures | `assets/aircraft/l1049h/` | Gary R. Neely | GPL-2.0 |
 | Boeing B-17F Flying Fortress model and textures (author line painted out) | `assets/aircraft/b17/` | Emmanuel Baranger | GPL-2.0 |
 | Messerschmitt Bf 109 G-14 model and textures (national markings and unit codes painted out) | `assets/aircraft/bf109/` | Detlef Faber and Marco Schüle | GPL-2.0 |
+| Avro Lancaster B.I model and textures (roundels, fin flashes and squadron codes painted out) | `assets/aircraft/lancaster/` | Emmanuel Baranger | GPL-2.0 |
 | Parametric A320neo, 787-8, 747-400 and 707 (shapes measured from the FlightGear models above) | `data/models/aviation/*-parametric.json` | Authors of each source model, measured by Machina | Same license as the source model |
 | Boeing 737-300 reference drawing (measurements only) | `references/b737-300/` | Julien.scavini | CC BY-SA 3.0 |
 
