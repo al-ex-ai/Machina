@@ -48,6 +48,7 @@ Machina's own code is MIT licensed (see `LICENSE`). Third-party files keep their
 | Junkers Ju 87 B-2 Stuka model and textures | `assets/aircraft/ju87/` | Emmanuel Baranger | GPL-2.0 |
 | Heinkel He 111 H model and textures (national markings painted out) | `assets/aircraft/he111/` | Emmanuel Baranger | GPL-2.0 |
 | de Havilland Mosquito FB Mk VI model and textures (roundels, invasion stripes and codes painted out) | `assets/aircraft/mosquito/` | Ludovic Brenta and Detlef Faber | GPL-2.0 |
+| North American B-25J Mitchell model and textures (insignia and nose art painted out) | `assets/aircraft/b25/` | Emmanuel Baranger, Brett Harrisson and Laurent Hayvel | GPL-2.0 |
 | Parametric A320neo, 787-8, 747-400 and 707 (shapes measured from the FlightGear models above) | `data/models/aviation/*-parametric.json` | Authors of each source model, measured by Machina | Same license as the source model |
 | Boeing 737-300 reference drawing (measurements only) | `references/b737-300/` | Julien.scavini | CC BY-SA 3.0 |
 
