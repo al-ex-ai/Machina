@@ -436,12 +436,13 @@ export function createTakeoffSim(root, model, opts = {}) {
   }
 }
 
-const PILOT = /(^|\/)(pilots?|copilot|general_(co)?pilot|liner_pilot|pilotWWII|fighter_default)\.ac$/i;
+const PILOT = /(^|\/)(pilots?|pilot-[a-z]|copilot|general_(co)?pilot|liner_pilot|pilotWWII|ww2_pilot(_old)?|fighter_default)\.ac$/i;
 
 /**
  * Where the captain looks from: the head of the left-hand pilot figure in the front row, in root space
  * (studio pose), and that figure's meshes, which the cockpit view hides so it does not look out through
- * its own head. Models with no pilot (the Wright Flyer) use cfg.eye, else a point at pilot height over the centre.
+ * its own head. Models with no pilot (the Wright Flyer) use cfg.eye, else a point at pilot height over the centre;
+ * with figures aboard, cfg.eye picks the captain as the figure whose head is nearest it.
  * cfg (takeoff.cockpit): offset [x, y, z] metres added to the eye (x aft, y up), hide: mesh or file
  * names ("/regex/" allowed) that block the view and are hidden in it (a head-up display), oneSided: skins
  * drawn from outside only in the view (the Concorde's nose, whose windows are painted on).
@@ -474,8 +475,11 @@ export function captainEye(root, cfg = {}) {
     const b = new THREE.Box3().setFromObject(root), c = b.getCenter(new THREE.Vector3());
     return { eye: new THREE.Vector3(c.x, b.min.y + 1.0, 0).add(shift), hide: extra, oneSided };
   }
+  // A bomber's front row is the bombardier in the glazed nose: cockpit.eye then names the captain's seat,
+  // and the figure whose head is nearest it is the captain.
+  const want = cfg.eye && new THREE.Vector3(...cfg.eye);
   const front = Math.min(...list.map(f => f.minX));
   const row = list.filter(f => f.minX < front + 1.2);
-  const captain = row.reduce((a, f) => (f.eye.z > a.eye.z ? f : a));
+  const captain = want ? list.reduce((a, f) => (f.eye.distanceTo(want) < a.eye.distanceTo(want) ? f : a)) : row.reduce((a, f) => (f.eye.z > a.eye.z ? f : a));
   return { eye: captain.eye.clone().add(shift), hide: [...captain.meshes, ...extra], oneSided };
 }
