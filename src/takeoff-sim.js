@@ -353,7 +353,7 @@ export function createTakeoffSim(root, model, opts = {}) {
       // In the air the oleos hang extended: compression 0, from the first frame.
       if (anim) { for (const p of [...mainComp, ...noseComp]) anim.values[p] = 0; anim.apply(); }
       L = { t: 0, x: TD - 100 - toTouchdown, v: vapp, h: H0, pitch: appPitch, yaw: 0, roll: 0, bump: 0, tF: null, tD: null, tN: null, wheel: 0, prop: 0, done: false, sink: vapp * Math.sin(glide) };
-      blur.set(0.2);
+      blur.set(1);
     };
     resetL();
     const stepL = dt => {
@@ -389,8 +389,11 @@ export function createTakeoffSim(root, model, opts = {}) {
         L.bump = airborne * gusty * 0.5 * noise(L.t * 0.6, 3) * calm;
       }
       if (L.tD !== null) L.wheel += L.v * FT * 6 * dt;
-      L.prop += (L.tD === null ? 1600 : lerp(700, 1600, L.v / vapp)) * dt;
-      blur.set(0.25);
+      // On the approach a propeller runs near full rpm in fine pitch, a blur like the takeoff's; after
+      // touchdown it winds down with the ground speed.
+      const turn = L.tD === null ? 1 : Math.min(1, L.v / vapp);
+      L.prop += lerp(540, 5400, turn) * dt;
+      blur.set(smooth(0.15, 0.6, turn));
       L.power = L.tD === null ? (L.tF === null ? 0.35 : 0.35 * (1 - smooth(L.tF, L.tF + 2, L.t))) : jet && L.v > 60 * KT_ ? 0.55 : 0.05;
       L.reheat = 0;
       if (anim) {
