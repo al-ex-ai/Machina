@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { loadCatalog } from '../src/catalog-node.js';
 import { loadAssetNode } from '../src/assets-node.js';
 import { measureTakeoff, measureTakeoffRun, cockpitMotion } from '../src/takeoff-check.js';
-import { captainEye } from '../src/takeoff-sim.js';
+import { captainEye, createTakeoffSim } from '../src/takeoff-sim.js';
 import { lightPoints } from '../src/aircraft-lights.js';
 import { enginePoints } from '../src/engine-glow.js';
 import { applyConditions, DEFAULT_CONDITIONS, isDefault, lightSet } from '../src/conditions.js';
@@ -143,3 +143,40 @@ test('lights by era: none on the Wright Flyer, no strobes before the jet age, a 
   if (by('a320neo')) assert.equal(lightSet(by('a320neo')).strobe, 2);
   if (by('b737-300')) assert.equal(lightSet(by('b737-300')).strobe, 1);
 });
+
+// The circuit: takeoff, a 500 ft left-hand circuit and the landing as one flight. One of each kind of airplane
+// is flown frame by frame (a light airplane, a taildragger, an airliner, the droop-nose Tu-144D, a fixed-gear
+// dive bomber); every one flies the same code.
+for (const id of ['cessna-172s', 'spitfire-ix', 'b747-400', 'tu144d', 'ju87']) {
+  const m = listed.find(x => x.id === id);
+  if (!m) continue;
+  test(`${id}: flies a circuit without a jump at either handover, and lands where the landing does`, () => {
+    const root = loadAssetNode(m);
+    const sim = createTakeoffSim(root, m, { kind: 'circuit' });
+    const p = new THREE.Vector3(), q = new THREE.Vector3(), dt = 0.05;
+    sim.place(); p.setFromMatrixPosition(root.matrix);
+    const parts = [], legs = new Set();
+    let jump = 0, maxZ = 0, lowest = Infinity, track = 0;
+    for (let i = 0; i < 20000 && !sim.s.done; i++) {
+      const v = sim.s.v;
+      sim.step(dt); sim.place();
+      q.setFromMatrixPosition(root.matrix);
+      jump = Math.max(jump, q.distanceTo(p) - v * dt);
+      p.copy(q);
+      if (parts.at(-1) !== sim.part) parts.push(sim.part);
+      if (sim.part === 'pattern') { legs.add(sim.s.leg); lowest = Math.min(lowest, sim.s.h); track = Math.max(track, sim.s.track); }
+      maxZ = Math.max(maxZ, q.z);
+    }
+    sim.anim?.reset();
+    assert.deepEqual(parts, ['takeoff', 'pattern', 'landing']);
+    assert.deepEqual([...legs], ['Upwind', 'Crosswind', 'Downwind', 'Base', 'Final']);
+    assert.ok(sim.s.done && sim.s.v === 0, 'stopped on the runway');
+    assert.ok(jump < 0.05, `the airplane jumps ${jump.toFixed(2)} m in one frame`);
+    assert.ok(Math.abs(track - 2 * Math.PI) < 1e-6, 'turns through 360 degrees');
+    assert.ok(lowest >= 45, `down to ${lowest.toFixed(0)} m before final`);
+    const { R, D } = sim.plan;
+    assert.ok(Math.abs(maxZ - 2 * R) < 0.05 * R + 5, `downwind ${maxZ.toFixed(0)} m out for a ${R.toFixed(0)} m turn radius`);
+    assert.ok(Math.abs(p.z) < 0.01, 'lands on the centreline');
+    assert.ok(D < 40000, `circuit ${(D / 1000).toFixed(1)} km long`);
+  });
+}

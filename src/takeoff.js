@@ -8,7 +8,7 @@ import { CONDITIONS, DEFAULT_CONDITIONS, applyConditions, isDefault, windAt } fr
 import { createAircraftLights } from './aircraft-lights.js';
 import { createEngineGlow } from './engine-glow.js';
 
-const KT = 0.514444, FT = 3.28084;
+const KT = 0.514444, FT = 3.28084, UP = new THREE.Vector3(0, 1, 0);
 const RUNWAY = { length: 3000, width: 45, start: 100 }; // the model starts 100 m past the threshold, facing -x
 const RUNWAY0 = RUNWAY;
 // The conditions last chosen, kept for the next takeoff in this visit.
@@ -255,7 +255,7 @@ function propellerBlur(root, anim) {
  * @param {any} model catalog entry with a takeoff block
  * @param {HTMLElement} hud element to draw the readout and controls into
  * @param {() => void} onExit called when the user leaves the scene
- * @param {'takeoff' | 'landing'} [start] which scene to open on (landing only where the model has landing figures)
+ * @param {'takeoff' | 'landing' | 'circuit'} [start] which scene to open on (landing and circuit only where the model has landing figures)
  * @returns {() => void} stops the scene and puts the studio back
  */
 export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
@@ -272,7 +272,11 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
   // Everything the conditions change is built by build() and taken down by teardown(): the scenery (runway
   // length, lights, wet surface), the simulations (figures, wind), the airplane's lights and the sky.
   let cond = { ...chosen }, cx, scenery, sims, sim, blur = null, lights, exhaust, flood = null, screens = null, cfg;
-  let kind = start === 'landing' && model.landing ? 'landing' : 'takeoff';
+  // The circuit flies the takeoff, a 500 ft circuit and the landing in one go; not for the 1903 Flyer, which
+  // only flew straight.
+  const circuitOk = Boolean(model.landing) && model.landing.circuit !== false;
+  const kinds = ['takeoff', ...(model.landing ? ['landing'] : []), ...(circuitOk ? ['circuit'] : [])];
+  let kind = kinds.includes(start) ? start : 'takeoff';
   const build = () => {
     cx = applyConditions(model, cond);
     cfg = cx.takeoff;
@@ -285,6 +289,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     const opts = { blur: a => blur?.set(a), wind: cx.wind, iasK: cx.iasK };
     sims = { takeoff: createTakeoffSim(root, m, opts) };
     if (model.landing) sims.landing = createTakeoffSim(root, m, { ...opts, kind: 'landing' });
+    if (circuitOk) sims.circuit = createTakeoffSim(root, m, { ...opts, kind: 'circuit' });
     if (!sims[kind]) kind = 'takeoff';
     sim = sims[kind];
     blur = propellerBlur(root, sims.takeoff.anim);
@@ -345,7 +350,12 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
   };
   // A spotter beside the runway just short of the liftoff point, with a long lens that keeps the model
   // about a third of the frame wide however far away it is.
-  const spotAt = k => new THREE.Vector3(k === 'landing' ? -((model.landing.touchdown_m ?? 400) - 100) : -(cfg.roll_m * 0.92), 1.7, width / 2 + 110);
+  // In the circuit the spotter watches the takeoff from there, then the rest from the tower by the touchdown
+  // point: 30 m up, over the trees (16 m at most) that would hide the downwind leg from the ground.
+  const spotAt = k => {
+    const circling = k === 'circuit' && sim.part !== 'takeoff';
+    return new THREE.Vector3(k === 'landing' || circling ? -((model.landing.touchdown_m ?? 400) - 100) : -(cfg.roll_m * 0.92), circling ? 30 : 1.7, width / 2 + 110);
+  };
   let spot = spotAt(kind);
   const fov0 = cam.fov;
   const aim = () => {
@@ -363,7 +373,8 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
       focus.copy(pilot.eye).add(tmp.set(-20, -2.4, 0)).applyMatrix4(root.matrix);
       fov = 70;
     } else {
-      cam.position.copy(focus).add(tmp.set(1.6 * L, 0.32 * L, 0.45 * L));
+      // Behind and above, turning with the track round the circuit.
+      cam.position.copy(focus).add(tmp.set(1.6 * L, 0.32 * L, 0.45 * L).applyAxisAngle(UP, sim.s.track ?? 0));
     }
     // The orbit controls re-aim the camera at their target every frame, even while disabled, before this
     // runs: aim now as well, or the view lags the model by a frame.
@@ -391,7 +402,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
       <span><b id="to-kt">0</b> kt</span><span><b id="to-ft">0</b> ft</span><span><b id="to-m">0</b> m</span>
     </div>
     <div class="to-bar" role="toolbar" aria-label="Takeoff controls">
-      ${model.landing ? `<span class="to-group" aria-label="Scene">${['takeoff', 'landing'].map(k => `<button type="button" class="tool" data-kind="${k}" aria-pressed="${k === kind}">${label(k)}</button>`).join('')}</span>` : ''}
+      ${kinds.length > 1 ? `<span class="to-group" aria-label="Scene">${kinds.map(k => `<button type="button" class="tool" data-kind="${k}" aria-pressed="${k === kind}">${label(k)}</button>`).join('')}</span>` : ''}
       <span class="to-group" aria-label="Camera">${['follow', 'cockpit', 'runway', 'chase'].map(c => `<button type="button" class="tool" data-cam="${c}" aria-pressed="false">${label(c)}</button>`).join('')}</span>
       <span class="to-group" aria-label="Speed">${[1, 2, 4].map(k => `<button type="button" class="tool" data-speed="${k}" aria-pressed="${k === speed}">${k}×</button>`).join('')}</span>
       <button type="button" class="tool" data-to="conditions" aria-expanded="false" aria-controls="to-cond">Conditions</button>
@@ -410,7 +421,9 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     const ias = kt => fmt(kt * cx.iasK);
     const plain = isDefault(cond);
     const what = plain ? 'Scripted from published' : `Published figures scaled to ${cx.airportNote}, ${CONDITIONS.load[cond.load].toLowerCase()} load${cx.wet ? ', wet runway' : ''}${cx.wind.kt ? `, ${cx.wind.kt} kt crosswind${cx.wind.gust ? ` gusting ${cx.wind.kt + cx.wind.gust}` : ''}` : ''}`;
-    $('#to-note').innerHTML = kind === 'landing'
+    $('#to-note').innerHTML = kind === 'circuit'
+      ? `${what}${plain ? ' takeoff and landing figures' : ''} (V<sub>R</sub> ${ias(cfg.vr_kt)} kt, V<sub>APP</sub> ${ias(cx.landing.vapp_kt)} kt), round a left-hand circuit at 500 ft (higher for an airplane that has climbed past it before turning), with turns at 25 degrees of bank. ${moved}`
+      : kind === 'landing'
       ? `${what}${plain ? ' landing figures' : ''} (V<sub>APP</sub> ${ias(cx.landing.vapp_kt)} kt, ${fmt(cx.landing.roll_m)} m roll). ${moved}`
       : `${what}${plain ? ' takeoff figures' : ''} (V<sub>R</sub> ${ias(cfg.vr_kt)} kt, ${fmt(cfg.roll_m)} m roll${cx.runway_m > RUNWAY.length ? ` on a ${fmt(cx.runway_m)} m runway` : ''}). ${moved}`;
   };
@@ -419,7 +432,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     speed = Number(b.dataset.speed);
     hud.querySelectorAll('[data-speed]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   }));
-  $('[data-to="replay"]').addEventListener('click', () => { reset(); place(); setMode(mode); });
+  $('[data-to="replay"]').addEventListener('click', () => { reset(); spot = spotAt(kind); place(); setMode(mode); });
   hud.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.kind === kind) return;
     sim.anim?.reset();
@@ -504,9 +517,10 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
   setMode('follow');
   let prev = performance.now();
   const phase = () => {
-    if (kind === 'landing') {
+    if (kind === 'circuit' && sim.part === 'pattern') return sim.s.leg;
+    if (kind === 'landing' || (kind === 'circuit' && sim.part === 'landing')) {
       const l = sim.s;
-      return l.tD === null ? (l.tF === null ? 'Approach' : 'Flare') : l.tN === null ? 'Touchdown' : l.v > 0 ? 'Rollout' : 'Stopped';
+      return l.tD === null ? (l.tF === null ? (kind === 'circuit' ? 'Final' : 'Approach') : 'Flare') : l.tN === null ? 'Touchdown' : l.v > 0 ? 'Rollout' : 'Stopped';
     }
     const { vr, RUNUP, gearTime, gearProps, tail } = sims.takeoff;
     if (sim.s.t < RUNUP) return runupLabel;
@@ -519,7 +533,9 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     const dt = Math.min(0.05, (now - prev) / 1000) * speed;
     prev = now;
     if (!sim.s.done) {
+      const was = sim.part;
       for (let k = 0, n = Math.ceil(dt / 0.01); k < n; k++) step(dt / n);
+      if (sim.part !== was) spot = spotAt(kind);
       place();
     }
     aim();

@@ -69,6 +69,7 @@ One milestone per week. Each milestone ends with everything committed, `npm test
 - Conditions for every airplane, scaled from its own figures: day, dusk or night; calm, crosswind or gusty; dry or wet runway; sea level, hot day or high and hot; light, typical or heavy load (done)
 - Exterior lights by era, placed from each model's shape: steady navigation lights, flashing red beacon, white strobes (one flash, two on Airbuses), landing lights that light the runway (done)
 - Runway, approach and threshold lights, windsocks and stars after dark; crabbed crosswind approaches with a de-crab in the flare (done)
+- Circuit: the takeoff, a left-hand circuit at 500 ft and the landing as one flight, turns at 25 degrees of bank sized from each airplane's own approach speed, gear and flaps down on the downwind leg, compass and attitude indicator following the turns (done)
 - Next: failures (engine out after V1, gear that will not come down), a grass strip for light airplanes, then You fly it (rotate and flare yourself, scored against the published profile)
 
 ## M4. Deeper detail
