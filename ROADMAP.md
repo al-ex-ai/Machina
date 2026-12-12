@@ -70,6 +70,7 @@ One milestone per week. Each milestone ends with everything committed, `npm test
 - Exterior lights by era, placed from each model's shape: steady navigation lights, flashing red beacon, white strobes (one flash, two on Airbuses), landing lights that light the runway (done)
 - Runway, approach and threshold lights, windsocks and stars after dark; crabbed crosswind approaches with a de-crab in the flare (done)
 - Circuit: the takeoff, a left-hand circuit at 500 ft and the landing as one flight, turns at 25 degrees of bank sized from each airplane's own approach speed, gear and flaps down on the downwind leg, compass and attitude indicator following the turns (done)
+- Water: flying boats take off and land in a harbour, floating at their draft, over the hump and onto the step, with spray and a wake; landing on the step and afloat again (done)
 - Next: failures (engine out after V1, gear that will not come down), a grass strip for light airplanes, then You fly it (rotate and flare yourself, scored against the published profile)
 
 ## M4. Deeper detail
@@ -81,9 +82,9 @@ One milestone per week. Each milestone ends with everything committed, `npm test
 
 ## M5. More aircraft and categories (in progress)
 
-- Shipped: 777, A380 real mesh, 707 full package, Spitfire Mk IX, P-51D (Warbirds collection), Helicopters category with classes and collections, Ju 52, Constellation L-1049H, DC-3, DHC-6, EC135, Tu-154B-2, Tu-144D, Yak-40, XB-70, Bell X-1, Caravelle, ATR 72, DC-10, DC-6B, CH-47D Chinook, Alouette III, B-17F, Bf 109 G-14, Lancaster B.I, Ju 87 B-2, He 111 H, Mosquito FB Mk VI, B-25J
+- Shipped: 777, A380 real mesh, 707 full package, Spitfire Mk IX, P-51D (Warbirds collection), Helicopters category with classes and collections, Ju 52, Constellation L-1049H, DC-3, DHC-6, EC135, Tu-154B-2, Tu-144D, Yak-40, XB-70, Bell X-1, Caravelle, ATR 72, DC-10, DC-6B, CH-47D Chinook, Alouette III, B-17F, Bf 109 G-14, Lancaster B.I, Ju 87 B-2, He 111 H, Mosquito FB Mk VI, B-25J, Hughes H-4 Hercules (new Flying boats class)
 - In the workshop: Tu-154M (below the standard)
-- Waiting: Boeing 314 Clipper, until there is a water takeoff and landing scene for flying boats
+- Next flying boats: Boeing 314 Clipper, Dornier Do X, PBY Catalina
 - Space category from NASA's public-domain models: Space Shuttle, ISS, Hubble, Curiosity
 
 ## M6. Data and authoring
