@@ -52,6 +52,7 @@ Machina's own code is MIT licensed (see `LICENSE`). Third-party files keep their
 | Hughes H-4 Hercules model and textures (registration painted out) | `assets/aircraft/h4/` | Emmanuel Baranger and Benjamin Delrue | GPL-2.0 |
 | Dornier Do X model and textures (author line painted out) | `assets/aircraft/dox/` | Emmanuel Baranger and Marc Kraus | GPL-2.0 |
 | Boeing 314 Clipper model and textures (airline titles, flags, registration and logos painted out) | `assets/aircraft/b314/` | FlightGear Boeing 314 contributors | GPL-2.0 |
+| Consolidated PBY Catalina model and textures (civil-protection titles, emblem, registration and flags painted out) | `assets/aircraft/pby/` | Gerard Robin, Ron Jensen and the grtux hangar team | GPL-2.0 |
 | Parametric A320neo, 787-8, 747-400 and 707 (shapes measured from the FlightGear models above) | `data/models/aviation/*-parametric.json` | Authors of each source model, measured by Machina | Same license as the source model |
 | Boeing 737-300 reference drawing (measurements only) | `references/b737-300/` | Julien.scavini | CC BY-SA 3.0 |
 

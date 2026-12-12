@@ -75,6 +75,9 @@ const CANON = [
   [/^controls\/engines\/current-engine\//, p => p.replace(/^controls\/engines\/current-engine\//, 'controls/engines/engine[0]/')],
   // Throttle levers under the package's own names (the Twin Otter's throttle-fwd, the 777's throttle-lever).
   [/^controls\/engines\/engine(\[\d+\])?\/throttle-(fwd|lever|pos|norm)$/, p => p.replace(/throttle-\w+$/, 'throttle')],
+  // JSBSim's normalised pilot commands (the Catalina's yokes, pedals and throttles follow them).
+  [/^(fdm\/jsbsim\/)?fcs\/(elevator|aileron|rudder)-cmd-norm$/, p => `controls/flight/${/(elevator|aileron|rudder)/.exec(p)[1]}`],
+  [/^(fdm\/jsbsim\/)?fcs\/throttle-cmd-norm(\[\d+\])?$/, p => `controls/engines/engine${/\[\d+\]/.exec(p)?.[0] ?? '[0]'}/throttle`],
   [/^fdm\/jsbsim\/fcs\//, p => p.replace(/^fdm\/jsbsim\//, '')],
 ];
 const canonical = p => {

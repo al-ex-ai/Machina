@@ -1,0 +1,8035 @@
+{
+  "id": "pby",
+  "name": "Consolidated PBY Catalina",
+  "category": "aviation",
+  "class": "seaplanes",
+  "builder": "asset",
+  "summary": "The most produced flying boat in history, about 3,300 built from 1936. Its wing sits on a pylon above the hull, and the wingtip floats fold up to become the wingtips in flight. This is the PBY-6A amphibian, with wheels that swing up into the hull sides, flown for decades after the war as a water bomber.",
+  "specs": {
+    "manufacturer": "Consolidated Aircraft",
+    "country": [
+      "United States"
+    ],
+    "role": "Patrol and rescue amphibian",
+    "first_flight": 1935,
+    "length_m": 19.46,
+    "wingspan_m": 31.7,
+    "height_m": 6.15,
+    "mtow_kg": 16066,
+    "range_km": 4030,
+    "engine_count": 2,
+    "engine_type": "Pratt & Whitney R-1830-92 Twin Wasp, 1,200 hp",
+    "crew": 8
+  },
+  "takeoff": {
+    "vr_kt": 65,
+    "roll_m": 1000,
+    "flaps": 0,
+    "pitch_deg": 6,
+    "climb_deg": 4,
+    "rpm": 2700,
+    "note": "Approximate",
+    "water": {
+      "draft_m": 0.9,
+      "hump_deg": 6,
+      "step_deg": 3,
+      "wet": [
+        "hull",
+        "floats",
+        "doors",
+        "landing-gear"
+      ]
+    }
+  },
+  "landing": {
+    "vapp_kt": 75,
+    "roll_m": 500,
+    "flaps": 0,
+    "note": "Approximate"
+  },
+  "sources": [
+    {
+      "label": "Wikipedia: Consolidated PBY Catalina",
+      "url": "https://en.wikipedia.org/wiki/Consolidated_PBY_Catalina"
+    }
+  ],
+  "asset": {
+    "path": "assets/aircraft/pby",
+    "license": "GPL-2.0",
+    "author": "Gerard Robin and Ron Jensen, updated by the grtux hangar team",
+    "source": "https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2020/PBY-Catalina.zip",
+    "fallback": {
+      "id": "cockpit",
+      "label": "Cockpit and cabin",
+      "system": "interior"
+    },
+    "matchGroups": true,
+    "hide": [
+      "amarre",
+      "GPropDisk",
+      "gabarit-position-capot",
+      "glass_light"
+    ],
+    "parts": [
+      {
+        "id": "hull",
+        "label": "Hull",
+        "system": "hull",
+        "match": [
+          "AVFuselage",
+          "CTFuselage",
+          "ARFuselage",
+          "AVNFuselage",
+          "HullBottom",
+          "Ecope",
+          "Moustache",
+          "/^[GD]Eau-Porte/"
+        ]
+      },
+      {
+        "id": "floats",
+        "label": "Retracting wingtip floats",
+        "system": "hull",
+        "match": [
+          "/^[GD]Flot/",
+          "FloatStrut"
+        ]
+      },
+      {
+        "id": "wings",
+        "label": "Wing",
+        "system": "surfaces",
+        "match": [
+          "GAile",
+          "DAile"
+        ]
+      },
+      {
+        "id": "ailerons",
+        "label": "Ailerons",
+        "system": "controls",
+        "match": [
+          "GAileron",
+          "DAileron"
+        ],
+        "split": 2,
+        "sides": true
+      },
+      {
+        "id": "pylon",
+        "label": "Wing pylon and struts",
+        "system": "structure",
+        "match": [
+          "Poutre",
+          "Hauban"
+        ]
+      },
+      {
+        "id": "tail",
+        "label": "Fin and stabilizer",
+        "system": "surfaces",
+        "match": [
+          "FVGouv",
+          "FHGouuv"
+        ]
+      },
+      {
+        "id": "elevators",
+        "label": "Elevators",
+        "system": "controls",
+        "match": [
+          "HGouv"
+        ]
+      },
+      {
+        "id": "rudder",
+        "label": "Rudder",
+        "system": "controls",
+        "match": [
+          "VGouv",
+          "ARFRouge"
+        ]
+      },
+      {
+        "id": "landing-gear",
+        "label": "Retracted landing gear",
+        "system": "gear",
+        "match": [
+          "/^AVTrain(?!-[DG]Porte)/",
+          "/^[GD]Train/",
+          "/^GDTrain/",
+          "MainGearStrut",
+          "NoseGearStrut"
+        ]
+      },
+      {
+        "id": "doors",
+        "label": "Doors and gear doors",
+        "system": "structure",
+        "match": [
+          "AVGPorte",
+          "/^AVTrain-[DG]Porte/"
+        ]
+      },
+      {
+        "id": "blisters",
+        "label": "Waist blisters and canopy frames",
+        "system": "structure",
+        "match": [
+          "/Blister-Struct/",
+          "Verriere-Struct",
+          "AR-Verriere-Struct"
+        ]
+      },
+      {
+        "id": "windows",
+        "label": "Windshield, blisters and windows",
+        "system": "glazing",
+        "match": [
+          "Vitrage",
+          "Vitre-Phare",
+          "/Blister-[vV]erriere/",
+          "Poutre-Vitre"
+        ]
+      },
+      {
+        "id": "lights",
+        "label": "Lights",
+        "system": "lights",
+        "match": [
+          "TailBeacon",
+          "TailLight",
+          "WingLights",
+          "NavLight"
+        ]
+      }
+    ],
+    "machina": {
+      "parts": [
+        "hull",
+        "doors"
+      ],
+      "tail": [
+        "tail",
+        "rudder"
+      ],
+      "light": [
+        0.2,
+        0.5
+      ],
+      "plain": [
+        "wings",
+        "left-ailerons",
+        "right-ailerons",
+        "floats",
+        "elevators",
+        "pylon",
+        "left-cowling",
+        "right-cowling"
+      ]
+    },
+    "verify": {
+      "tolerance": {
+        "width": 0.035,
+        "height": 0.05
+      },
+      "note": "The FlightGear model measures 19.70 m long and 6.43 m from keel to rudder tip against the published 19.46 and 6.15 m. With the wingtip floats down for the water the wing spans 30.71 m; folded up in flight they form the wingtips and complete the published 31.70 m."
+    },
+    "files": [
+      {
+        "file": "Models/pby6Ssnmp.ac",
+        "pose": [
+          {
+            "type": "rotate",
+            "objects": [
+              "AVTrain"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": -90,
+            "origin": [
+              -4.5956,
+              -1.11,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain",
+              "GTrain-Roue",
+              "GTrain-BielleB",
+              "GTrain-BielleH",
+              "GTrain-BrasBase",
+              "GTrain-VerinB",
+              "GTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": 127.5,
+            "origin": [
+              0,
+              -0.7888,
+              0.9779
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain",
+              "GTrain-Roue",
+              "GTrain-BrasBase",
+              "GTrain-VerinB",
+              "GTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": -112.5,
+            "origin": [
+              0,
+              -0.963,
+              1.9308
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain-BielleB",
+              "GTrain-BielleH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": -112.5,
+            "origin": [
+              0,
+              -0.963,
+              1.9308
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain-BielleH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": 113,
+            "origin": [
+              0,
+              -0.963,
+              1.9308
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain-BielleB"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": 119,
+            "origin": [
+              0,
+              -1.2862,
+              2.0116
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain-BrasBase",
+              "GTrain-VerinB",
+              "GTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": 210,
+            "origin": [
+              0,
+              -0.963,
+              1.9308
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain-VerinB",
+              "GTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": -75,
+            "origin": [
+              0,
+              -0.8584,
+              1.845
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": -180,
+            "origin": [
+              0,
+              -0.3729,
+              1.3638
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain",
+              "DTrain-Roue",
+              "DTrain-BielleB",
+              "DTrain-BielleH",
+              "DTrain-BrasBase",
+              "DTrain-VerinB",
+              "DTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": 127.5,
+            "origin": [
+              0,
+              -0.7888,
+              -0.9779
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain",
+              "DTrain-Roue",
+              "DTrain-BielleB",
+              "DTrain-BrasBase",
+              "DTrain-VerinB",
+              "DTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": -112.5,
+            "origin": [
+              0,
+              -0.963,
+              -1.9308
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain-BielleB",
+              "DTrain-BielleH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": -112.5,
+            "origin": [
+              0,
+              -0.963,
+              -1.9308
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain-BielleH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": 113,
+            "origin": [
+              0,
+              -0.963,
+              -1.9308
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain-BielleB"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": 119,
+            "origin": [
+              0,
+              -1.2862,
+              -2.0116
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain-BrasBase",
+              "DTrain-VerinB",
+              "DTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": 210,
+            "origin": [
+              0,
+              -0.963,
+              -1.9308
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain-VerinB",
+              "DTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": -75,
+            "origin": [
+              0,
+              -0.8584,
+              -1.8449
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "value": -180,
+            "origin": [
+              0,
+              -0.3729,
+              -1.3638
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GFlot",
+              "GFlotJambe"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "value": 85,
+            "origin": [
+              -0.5944,
+              2.0945,
+              13.1946
+            ],
+            "axis": [
+              0.997581,
+              -0.069511,
+              -0.000269
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GFlot-BielleB",
+              "GFlot-BielleH"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "value": -48,
+            "origin": [
+              -0.5944,
+              2.2202,
+              15.2639
+            ],
+            "axis": [
+              0.997581,
+              -0.069517,
+              -0.000269
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GFlot-BielleH"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "value": 180,
+            "origin": [
+              -0.5944,
+              2.1352,
+              13.8926
+            ],
+            "axis": [
+              0.997581,
+              -0.069511,
+              -0.000269
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DFlot",
+              "DFlotJambe"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "value": -85,
+            "origin": [
+              -0.5944,
+              2.0945,
+              -13.1946
+            ],
+            "axis": [
+              0.997581,
+              -0.069511,
+              0.000269
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DFlot-BielleB",
+              "DFlot-BielleH"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "value": 48,
+            "origin": [
+              -0.5944,
+              2.2202,
+              -15.2639
+            ],
+            "axis": [
+              0.997581,
+              -0.069517,
+              0.000269
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DFlot-BielleH"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "value": -180,
+            "origin": [
+              -0.5944,
+              2.1352,
+              -13.8926
+            ],
+            "axis": [
+              0.997581,
+              -0.069511,
+              0.000269
+            ]
+          }
+        ],
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Console-Manche",
+              "GVolant",
+              "DVolant",
+              "Ignition",
+              "Block-Contacteur"
+            ],
+            "prop": "controls/flight/elevator",
+            "factor": -8,
+            "origin": [
+              -4.2165,
+              -0.4137,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GVolant"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": -10,
+            "origin": [
+              0,
+              0.1343,
+              0.4846
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DVolant"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": -10,
+            "origin": [
+              0,
+              0.1343,
+              -0.4846
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Pilote-GPalon"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 10,
+            "origin": [
+              -4.4989,
+              -0.6177,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Pilote-DPalon"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -10,
+            "origin": [
+              -4.4989,
+              -0.6177,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "CoPilote-GPalon"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 10,
+            "origin": [
+              -4.4989,
+              -0.6177,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "CoPilote-DPalon"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -10,
+            "origin": [
+              -4.4989,
+              -0.6177,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Throttle0"
+            ],
+            "prop": "controls/engines/engine[0]/throttle",
+            "factor": 20,
+            "origin": [
+              -3.9267,
+              0.6074,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Throttle1"
+            ],
+            "prop": "controls/engines/engine[1]/throttle",
+            "factor": 20,
+            "origin": [
+              -3.9267,
+              0.6074,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Cde-Train"
+            ],
+            "prop": "controls/gear/gear-down",
+            "table": [
+              [
+                0,
+                -45
+              ],
+              [
+                1,
+                45
+              ]
+            ],
+            "origin": [
+              0,
+              -0.1731,
+              0.1696
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Helice0-Pas"
+            ],
+            "prop": "controls/engines/engine[0]/propeller-pitch",
+            "factor": 20,
+            "origin": [
+              -3.9267,
+              0.6074,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Helice1-Pas"
+            ],
+            "prop": "controls/engines/engine[1]/propeller-pitch",
+            "factor": 20,
+            "origin": [
+              -3.9267,
+              0.6074,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AVTrain"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": -90,
+            "origin": [
+              -4.5956,
+              -1.11,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain",
+              "GTrain-Roue",
+              "GTrain-BielleB",
+              "GTrain-BielleH",
+              "GTrain-BrasBase",
+              "GTrain-VerinB",
+              "GTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": 127.5,
+            "origin": [
+              0,
+              -0.7888,
+              0.9779
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain",
+              "GTrain-Roue",
+              "GTrain-BrasBase",
+              "GTrain-VerinB",
+              "GTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": -112.5,
+            "origin": [
+              0,
+              -0.963,
+              1.9308
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain-BielleB",
+              "GTrain-BielleH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": -112.5,
+            "origin": [
+              0,
+              -0.963,
+              1.9308
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain-BielleH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": 113,
+            "origin": [
+              0,
+              -0.963,
+              1.9308
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain-BielleB"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": 119,
+            "origin": [
+              0,
+              -1.2862,
+              2.0116
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain-BrasBase",
+              "GTrain-VerinB",
+              "GTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": 210,
+            "origin": [
+              0,
+              -0.963,
+              1.9308
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain-VerinB",
+              "GTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": -75,
+            "origin": [
+              0,
+              -0.8584,
+              1.845
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": -180,
+            "origin": [
+              0,
+              -0.3729,
+              1.3638
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain",
+              "DTrain-Roue",
+              "DTrain-BielleB",
+              "DTrain-BielleH",
+              "DTrain-BrasBase",
+              "DTrain-VerinB",
+              "DTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": 127.5,
+            "origin": [
+              0,
+              -0.7888,
+              -0.9779
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain",
+              "DTrain-Roue",
+              "DTrain-BielleB",
+              "DTrain-BrasBase",
+              "DTrain-VerinB",
+              "DTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": -112.5,
+            "origin": [
+              0,
+              -0.963,
+              -1.9308
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain-BielleB",
+              "DTrain-BielleH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": -112.5,
+            "origin": [
+              0,
+              -0.963,
+              -1.9308
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain-BielleH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": 113,
+            "origin": [
+              0,
+              -0.963,
+              -1.9308
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain-BielleB"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": 119,
+            "origin": [
+              0,
+              -1.2862,
+              -2.0116
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain-BrasBase",
+              "DTrain-VerinB",
+              "DTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": 210,
+            "origin": [
+              0,
+              -0.963,
+              -1.9308
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain-VerinB",
+              "DTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": -75,
+            "origin": [
+              0,
+              -0.8584,
+              -1.8449
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DTrain-VerinH"
+            ],
+            "prop": "sim/multiplay/generic/float[0]",
+            "fixed": -180,
+            "origin": [
+              0,
+              -0.3729,
+              -1.3638
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "VGouv",
+              "ARFRouge"
+            ],
+            "prop": "surface-positions/rudder-pos-norm",
+            "factor": 20,
+            "origin": [
+              11.8901,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "HGouv"
+            ],
+            "prop": "surface-positions/elevator-pos-norm",
+            "table": [
+              [
+                -1,
+                -28
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                23
+              ]
+            ],
+            "origin": [
+              11.6225,
+              1.9287,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GFlot",
+              "GFlotJambe"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "factor": 85,
+            "origin": [
+              -0.5944,
+              2.0945,
+              13.1946
+            ],
+            "axis": [
+              0.997581,
+              -0.069511,
+              -0.000269
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GFlot-BielleB",
+              "GFlot-BielleH"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                -20
+              ],
+              [
+                1,
+                -48
+              ]
+            ],
+            "origin": [
+              -0.5944,
+              2.2202,
+              15.2639
+            ],
+            "axis": [
+              0.997581,
+              -0.069517,
+              -0.000269
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "GFlot-BielleH"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                70
+              ],
+              [
+                1,
+                180
+              ]
+            ],
+            "origin": [
+              -0.5944,
+              2.1352,
+              13.8926
+            ],
+            "axis": [
+              0.997581,
+              -0.069511,
+              -0.000269
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DFlot",
+              "DFlotJambe"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "factor": -85,
+            "origin": [
+              -0.5944,
+              2.0945,
+              -13.1946
+            ],
+            "axis": [
+              0.997581,
+              -0.069511,
+              0.000269
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DFlot-BielleB",
+              "DFlot-BielleH"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                20
+              ],
+              [
+                1,
+                48
+              ]
+            ],
+            "origin": [
+              -0.5944,
+              2.2202,
+              -15.2639
+            ],
+            "axis": [
+              0.997581,
+              -0.069517,
+              0.000269
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DFlot-BielleH"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                -70
+              ],
+              [
+                1,
+                -180
+              ]
+            ],
+            "origin": [
+              -0.5944,
+              2.1352,
+              -13.8926
+            ],
+            "axis": [
+              0.997581,
+              -0.069511,
+              0.000269
+            ]
+          }
+        ],
+        "poseState": {
+          "sim/multiplay/generic/float[0]": 0
+        }
+      },
+      {
+        "file": "Instruments/Models/mag-compass.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.56506,
+              "y": 0,
+              "z": 0.485442
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Cadran"
+            ],
+            "prop": "instrumentation/magnetic-compass/indicated-heading-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/catalina-capot-moteurV2.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -1.39752,
+              "y": -2.07943,
+              "z": 1.9975
+            },
+            "rotation": {
+              "pitch": 3,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "left-cowling",
+          "label": "Left cowling and cowl flaps",
+          "system": "propulsion"
+        }
+      },
+      {
+        "file": "Models/catalina-capot-moteurV2.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -1.39752,
+              "y": 2.07943,
+              "z": 1.9975
+            },
+            "rotation": {
+              "pitch": 3,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "right-cowling",
+          "label": "Right cowling and cowl flaps",
+          "system": "propulsion"
+        }
+      },
+      {
+        "file": "Panels/pby-panel.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.463595,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/hi-pby.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00446975,
+              "y": -0.361547,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Bug"
+            ],
+            "prop": "instrumentation/heading-indicator/heading-marker",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bouton_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00446975,
+              "y": -0.361547,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.016,
+              "y": -0.030431,
+              "z": -0.030431
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.361547,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.361547,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/rpm-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.0028908,
+              "y": -0.259828,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Aiguille0"
+            ],
+            "prop": "engines/engine[0]/rpm",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                4500,
+                330
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Aiguille1"
+            ],
+            "prop": "engines/engine[1]/rpm",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                4500,
+                330
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.259828,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.259828,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/asi2-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.0028908,
+              "y": -0.565641,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Aiguille"
+            ],
+            "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                15
+              ],
+              [
+                20,
+                43
+              ],
+              [
+                50,
+                97
+              ],
+              [
+                100,
+                190
+              ],
+              [
+                150,
+                240
+              ],
+              [
+                200,
+                270
+              ],
+              [
+                350,
+                347
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.565641,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.565641,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/ai-pby.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0336868,
+              "y": -0.463595,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Boule"
+            ],
+            "prop": "orientation/roll-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Boule"
+            ],
+            "prop": "orientation/pitch-deg",
+            "origin": [
+              -0.0021,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Fleche",
+              "Fleche-Fond"
+            ],
+            "prop": "orientation/roll-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bouton_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0336868,
+              "y": -0.463595,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.0423624,
+              "y": -0.030431,
+              "z": -0.030431
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bouton_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0336868,
+              "y": -0.463595,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.0423624,
+              "y": 0.030431,
+              "z": -0.030431
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.463595,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.463595,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/alt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0045323,
+              "y": -0.361727,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Aiguille"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": -0.36,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Bouton"
+            ],
+            "prop": "instrumentation/altimeter/setting-inhg",
+            "factor": 1000,
+            "origin": [
+              0,
+              -0.0304,
+              0.0304
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Tambour"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.36,
+            "origin": [
+              -0.0007,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "Ft-m"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": 0.0001,
+                "offset": 0,
+                "step": 1000,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "Ft-dm"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": 0.00001,
+                "offset": 0,
+                "step": 10000,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "PA-cc"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 10,
+                "offset": 0,
+                "step": 0.01,
+                "scroll": 0.000001,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "PA-dc"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 1,
+                "offset": 0,
+                "step": 0.1,
+                "scroll": 0.00001,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "PA-un"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "scroll": 0.0001,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "PA-di"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "scroll": 0.001,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bouton_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0045323,
+              "y": -0.361727,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.016,
+              "y": -0.030431,
+              "z": -0.030431
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.361727,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.361727,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/mp_osi-pby.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.260008,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Aiguille0"
+            ],
+            "prop": "engines/engine[0]/mp-osi",
+            "table": [
+              [
+                10,
+                0
+              ],
+              [
+                75,
+                343.85
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Aiguille1"
+            ],
+            "prop": "engines/engine[1]/mp-osi",
+            "table": [
+              [
+                10,
+                0
+              ],
+              [
+                75,
+                343.85
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.260008,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.260008,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/turn-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00369317,
+              "y": -0.565641,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Bille"
+            ],
+            "prop": "instrumentation/slip-skid-ball/indicated-slip-skid",
+            "table": [
+              [
+                -1.1,
+                -6.3019
+              ],
+              [
+                1.1,
+                6.3019
+              ]
+            ],
+            "origin": [
+              0,
+              0.1525,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.565641,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.565641,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/dummy-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.463595,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.463595,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.463595,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/ivsi-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00435654,
+              "y": -0.361727,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Aiguille"
+            ],
+            "prop": "instrumentation/vertical-speed-indicator/indicated-speed-fpm",
+            "table": [
+              [
+                -6000,
+                -165
+              ],
+              [
+                -5000,
+                -145
+              ],
+              [
+                -4000,
+                -125
+              ],
+              [
+                -3000,
+                -105
+              ],
+              [
+                -2000,
+                -80
+              ],
+              [
+                -1000,
+                -45
+              ],
+              [
+                -500,
+                -22.5
+              ],
+              [
+                500,
+                22.5
+              ],
+              [
+                1000,
+                45
+              ],
+              [
+                2000,
+                80
+              ],
+              [
+                3000,
+                105
+              ],
+              [
+                4000,
+                125
+              ],
+              [
+                5000,
+                145
+              ],
+              [
+                6000,
+                165
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.361727,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.361727,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/dummy-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.260008,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.260008,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.260008,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/dummy-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.463595,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.463595,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.463595,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/ctrl_oil_fuel-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00435654,
+              "y": 0.361547,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "AiguilleOilTemp"
+            ],
+            "prop": "engines/engine[1]/oil-temperature-degf",
+            "table": [
+              [
+                -58,
+                8
+              ],
+              [
+                302,
+                118
+              ]
+            ],
+            "origin": [
+              0,
+              0.0065,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AiguilleOilPress"
+            ],
+            "prop": "engines/engine[1]/oil-pressure-psi",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                200,
+                180
+              ]
+            ],
+            "origin": [
+              0,
+              -0.012,
+              0.0087
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AiguilleFuel"
+            ],
+            "prop": "engines/engine[1]/fuel-flow-gph",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                300,
+                180
+              ]
+            ],
+            "origin": [
+              0,
+              -0.012,
+              -0.0087
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.361547,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.361547,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/ctrl_oil_fuel-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00435654,
+              "y": 0.259828,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "AiguilleOilTemp"
+            ],
+            "prop": "engines/engine[0]/oil-temperature-degf",
+            "table": [
+              [
+                -58,
+                8
+              ],
+              [
+                302,
+                118
+              ]
+            ],
+            "origin": [
+              0,
+              0.0065,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AiguilleOilPress"
+            ],
+            "prop": "engines/engine[0]/oil-pressure-psi",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                200,
+                180
+              ]
+            ],
+            "origin": [
+              0,
+              -0.012,
+              0.0087
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AiguilleFuel"
+            ],
+            "prop": "engines/engine/fuel-flow-gph",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                300,
+                180
+              ]
+            ],
+            "origin": [
+              0,
+              -0.012,
+              -0.0087
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.259828,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.259828,
+              "z": 0.179002
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/alt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0045323,
+              "y": 0.565641,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Aiguille"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": -0.36,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Bouton"
+            ],
+            "prop": "instrumentation/altimeter/setting-inhg",
+            "factor": 1000,
+            "origin": [
+              0,
+              -0.0304,
+              0.0304
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Tambour"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.36,
+            "origin": [
+              -0.0007,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "Ft-m"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": 0.0001,
+                "offset": 0,
+                "step": 1000,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "Ft-dm"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": 0.00001,
+                "offset": 0,
+                "step": 10000,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "PA-cc"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 10,
+                "offset": 0,
+                "step": 0.01,
+                "scroll": 0.000001,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "PA-dc"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 1,
+                "offset": 0,
+                "step": 0.1,
+                "scroll": 0.00001,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "PA-un"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "scroll": 0.0001,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "PA-di"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "scroll": 0.001,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bouton_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0045323,
+              "y": 0.565641,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.016,
+              "y": -0.030431,
+              "z": -0.030431
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.565641,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.565641,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/ai-pby.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0336868,
+              "y": 0.463595,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Boule"
+            ],
+            "prop": "orientation/roll-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Boule"
+            ],
+            "prop": "orientation/pitch-deg",
+            "origin": [
+              -0.0021,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Fleche",
+              "Fleche-Fond"
+            ],
+            "prop": "orientation/roll-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bouton_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0336868,
+              "y": 0.463595,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.0423624,
+              "y": -0.030431,
+              "z": -0.030431
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bouton_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0336868,
+              "y": 0.463595,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.0423624,
+              "y": 0.030431,
+              "z": -0.030431
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.463595,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.463595,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/dummy-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00446975,
+              "y": 0.361727,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.361727,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.361727,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/asi2-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.0028908,
+              "y": 0.260008,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Aiguille"
+            ],
+            "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                15
+              ],
+              [
+                20,
+                43
+              ],
+              [
+                50,
+                97
+              ],
+              [
+                100,
+                190
+              ],
+              [
+                150,
+                240
+              ],
+              [
+                200,
+                270
+              ],
+              [
+                350,
+                347
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.260008,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.260008,
+              "z": 0.0887738
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/ivsi-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00435654,
+              "y": 0.565641,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Aiguille"
+            ],
+            "prop": "instrumentation/vertical-speed-indicator/indicated-speed-fpm",
+            "table": [
+              [
+                -6000,
+                -165
+              ],
+              [
+                -5000,
+                -145
+              ],
+              [
+                -4000,
+                -125
+              ],
+              [
+                -3000,
+                -105
+              ],
+              [
+                -2000,
+                -80
+              ],
+              [
+                -1000,
+                -45
+              ],
+              [
+                -500,
+                -22.5
+              ],
+              [
+                500,
+                22.5
+              ],
+              [
+                1000,
+                45
+              ],
+              [
+                2000,
+                80
+              ],
+              [
+                3000,
+                105
+              ],
+              [
+                4000,
+                125
+              ],
+              [
+                5000,
+                145
+              ],
+              [
+                6000,
+                165
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.565641,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.565641,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/hi-pby.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00446975,
+              "y": 0.463595,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Bug"
+            ],
+            "prop": "instrumentation/heading-indicator/heading-marker",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bouton_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00446975,
+              "y": 0.463595,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.016,
+              "y": -0.030431,
+              "z": -0.030431
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.463595,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.463595,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/turn-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00369317,
+              "y": 0.361727,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Bille"
+            ],
+            "prop": "instrumentation/slip-skid-ball/indicated-slip-skid",
+            "table": [
+              [
+                -1.1,
+                -6.3019
+              ],
+              [
+                1.1,
+                6.3019
+              ]
+            ],
+            "origin": [
+              0,
+              0.1525,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.361727,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.361727,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/tank-pby.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.260008,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.260008,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Instruments/Models/light-bezel_pt-nord.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.36035,
+              "y": 0,
+              "z": 0.12
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0.260008,
+              "z": -0.00184315
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/cde-ignition-pby.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -4.18364,
+              "y": -0.124959,
+              "z": 0.0303573
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ]
+      },
+      {
+        "file": "Models/catalina-pilote-et-co.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Engines/catalina-moteur.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -2.58343,
+              "y": 2.0818,
+              "z": 2.04891
+            },
+            "rotation": {
+              "pitch": 3,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "right-engine",
+          "label": "Right engine",
+          "system": "propulsion"
+        }
+      },
+      {
+        "file": "Models/Engines/catalina-moteur.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -2.58343,
+              "y": -2.0818,
+              "z": 2.04891
+            },
+            "rotation": {
+              "pitch": 3,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "left-engine",
+          "label": "Left engine",
+          "system": "propulsion"
+        }
+      },
+      {
+        "file": "Models/Engines/catalina-helice.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -3.21038,
+              "y": 2.07945,
+              "z": 2.09119
+            },
+            "rotation": {
+              "pitch": 3,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 40
+            }
+          }
+        ],
+        "fallback": {
+          "id": "right-propeller",
+          "label": "Right propeller",
+          "system": "propulsion"
+        },
+        "anim": [
+          {
+            "type": "spin",
+            "objects": [
+              "cylinder",
+              "sphere"
+            ],
+            "prop": "engines/engine[1]/rpm",
+            "factor": -0.5,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {},
+        "parentAnim": [
+          {
+            "type": "spin",
+            "objects": [
+              "@file"
+            ],
+            "prop": "engines/engine[1]/rpm",
+            "factor": -0.5,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "file": "Models/Engines/catalina-spin.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -3.21038,
+              "y": 2.07945,
+              "z": 2.09119
+            },
+            "rotation": {
+              "pitch": 3,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "right-propeller",
+          "label": "Right propeller",
+          "system": "propulsion"
+        },
+        "anim": [
+          {
+            "type": "spin",
+            "objects": [
+              "Helice-Spin",
+              "Spinner-Axe"
+            ],
+            "prop": "engines/engine[1]/rpm",
+            "factor": -0.5,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Engines/catalina-propdisk.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -3.21038,
+              "y": 2.07945,
+              "z": 2.09119
+            },
+            "rotation": {
+              "pitch": 3,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 40
+            }
+          }
+        ],
+        "fallback": {
+          "id": "right-propeller",
+          "label": "Right propeller",
+          "system": "propulsion"
+        },
+        "parentAnim": [
+          {
+            "type": "spin",
+            "objects": [
+              "@file"
+            ],
+            "prop": "engines/engine[0]/rpm",
+            "factor": -1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "file": "Models/Engines/catalina-helice.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -3.21038,
+              "y": -2.07945,
+              "z": 2.09119
+            },
+            "rotation": {
+              "pitch": 3,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "left-propeller",
+          "label": "Left propeller",
+          "system": "propulsion"
+        },
+        "anim": [
+          {
+            "type": "spin",
+            "objects": [
+              "cylinder",
+              "sphere"
+            ],
+            "prop": "engines/engine[0]/rpm",
+            "factor": -0.5,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Engines/catalina-spin.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -3.21038,
+              "y": -2.07945,
+              "z": 2.09119
+            },
+            "rotation": {
+              "pitch": 3,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "left-propeller",
+          "label": "Left propeller",
+          "system": "propulsion"
+        },
+        "anim": [
+          {
+            "type": "spin",
+            "objects": [
+              "Helice-Spin",
+              "Spinner-Axe"
+            ],
+            "prop": "engines/engine[0]/rpm",
+            "factor": -0.5,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Engines/catalina-propdisk.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": -0.05
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0.05
+            },
+            "rotation": {
+              "pitch": -0.6,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -3.21038,
+              "y": -2.07945,
+              "z": 2.09119
+            },
+            "rotation": {
+              "pitch": 3,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "left-propeller",
+          "label": "Left propeller",
+          "system": "propulsion"
+        }
+      }
+    ]
+  }
+}

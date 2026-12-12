@@ -48,7 +48,7 @@ for (const m of listed) {
     assert.ok(r.jump <= JUMP, `${r.jumpMesh} jumps ${r.jump.toFixed(2)} m when the takeoff starts`);
     for (const [id, y] of Object.entries(r.ground)) {
       assert.ok(y >= BELOW, `${id} is ${(-y).toFixed(2)} m below the ground at the start`);
-      if (isWheel(id) && !(t.offGround ?? []).includes(id)) assert.ok(y <= ABOVE, `${id} floats ${y.toFixed(2)} m above the ground at the start`);
+      if (isWheel(id) && !t.water && !(t.offGround ?? []).includes(id)) assert.ok(y <= ABOVE, `${id} floats ${y.toFixed(2)} m above the ground at the start`);
     }
     for (const [id, y] of Object.entries(r.retracted ?? {})) {
       if (!isWheel(id) || (t.exposed ?? []).includes(id)) continue;
@@ -110,7 +110,7 @@ for (const m of listed) {
   });
   test(`${m.id}: pilots aboard`, () => {
     const files = (m.asset.files ?? [{ file: m.asset.file }]).map(f => f.file);
-    const crew = files.filter(f => /(^|\/)(pilots?|pilot-[a-z]|copilot|general_(co)?pilot|liner_pilot|pilotWWII|ww[12]_pilot(_old)?|fighter_default)\.ac$/i.test(f));
+    const crew = files.filter(f => /(^|\/)(pilots?|pilot-[a-z]|copilot|general_(co)?pilot|liner_pilot|pilotWWII|ww[12]_pilot(_old)?|fighter_default|[a-z]+-pilote(-et-co)?)\.ac$/i.test(f));
     assert.ok(crew.length || m.asset.noCrew, 'no pilot figure and no asset.noCrew reason');
   });
   const animated = (m.asset.files ?? []).filter(f => f.anim?.length);
