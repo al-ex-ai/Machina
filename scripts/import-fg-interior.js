@@ -49,7 +49,8 @@ function walk(xmlPath, chain, inside) {
   const blocks = [...text.matchAll(/<model>([\s\S]*?)<\/model>/g)].map(m => m[1]);
   // The file's own placement: its top-level offsets, not those of animations, text labels,
   // lights or effects, which carry offsets of their own.
-  const own = text.replace(/<(model|animation|text|light|effect|particlesystem|params)>[\s\S]*?<\/\1>/g, '');
+  // Leaf values with attributes go first: a label's <text type="string"> would end its <text> block early.
+  const own = text.replace(/<([\w-]+)\s[^>]*>[^<]*<\/\1>/g, '').replace(/<(model|animation|text|light|effect|particlesystem|params)>[\s\S]*?<\/\1>/g, '');
   const ownPath = /<path>\s*([^<]+?)\s*<\/path>/.exec(own)?.[1];
   const ownPlace = placement(own);
   const here = ownPlace ? [...chain, ownPlace] : chain;

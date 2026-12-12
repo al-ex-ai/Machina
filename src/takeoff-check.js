@@ -110,7 +110,9 @@ export function measureTakeoffRun(root, model, { every = 0.1, kind = 'takeoff', 
       if (!visible(o)) continue;
       const a = o.geometry.attributes.position, M = o.matrixWorld;
       // On the water the hull, floats and the cabin inside them float below the surface; the rest stays out.
-      const inWet = wet(o), w = inWet ? hull : worst;
+      // The draft bound is the hull's: a water rudder or keel light may dip deeper when the stern squats.
+      const inWet = wet(o), w = !inWet ? worst : systemOf(o) === 'hull' || systemOf(o) === 'interior' ? hull : null;
+      if (!w) continue;
       for (let i = 0; i < a.count; i++) {
         const y = v.fromBufferAttribute(a, i).applyMatrix4(M).y;
         if (-y > w.depth) Object.assign(w, { depth: -y, mesh: o.userData.source ?? o.name, part: partOf(o), t: Math.round(sim.s.t * 10) / 10, phase: phase(sim.s) });

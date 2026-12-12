@@ -612,7 +612,7 @@ export function createTakeoffSim(root, model, opts = {}) {
   }
 }
 
-const PILOT = /(^|\/)(pilots?|pilot-[a-z]|copilot|general_(co)?pilot|liner_pilot|pilotWWII|ww2_pilot(_old)?|fighter_default)\.ac$/i;
+const PILOT = /(^|\/)(pilots?|pilot-[a-z]|copilot|general_(co)?pilot|liner_pilot|pilotWWII|ww[12]_pilot(_old)?|fighter_default)\.ac$/i;
 
 /**
  * Where the captain looks from: the head of the left-hand pilot figure in the front row, in root space

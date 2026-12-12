@@ -423,7 +423,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
   const fmt = n => Math.round(n).toLocaleString('en');
   const note = () => {
     const anim = sims.takeoff.anim, gear = sims.takeoff.gearProps.length;
-    const moved = !anim ? '' : `${gear ? 'Gear, flaps' : 'Flaps'} and elevator move by the model's own animations.`;
+    const moved = !anim ? '' : `${water ? 'Rudder' : gear ? 'Gear, flaps' : 'Flaps'} and elevator move by the model's own animations.`;
     const ias = kt => fmt(kt * cx.iasK);
     const plain = isDefault(cond);
     const what = plain ? 'Scripted from published' : `Published figures scaled to ${cx.airportNote}, ${CONDITIONS.load[cond.load].toLowerCase()} load${cx.wet ? ', wet runway' : ''}${cx.wind.kt ? `, ${cx.wind.kt} kt crosswind${cx.wind.gust ? ` gusting ${cx.wind.kt + cx.wind.gust}` : ''}` : ''}`;

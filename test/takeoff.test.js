@@ -110,7 +110,7 @@ for (const m of listed) {
   });
   test(`${m.id}: pilots aboard`, () => {
     const files = (m.asset.files ?? [{ file: m.asset.file }]).map(f => f.file);
-    const crew = files.filter(f => /(^|\/)(pilots?|pilot-[a-z]|copilot|general_(co)?pilot|liner_pilot|pilotWWII|ww2_pilot(_old)?|fighter_default)\.ac$/i.test(f));
+    const crew = files.filter(f => /(^|\/)(pilots?|pilot-[a-z]|copilot|general_(co)?pilot|liner_pilot|pilotWWII|ww[12]_pilot(_old)?|fighter_default)\.ac$/i.test(f));
     assert.ok(crew.length || m.asset.noCrew, 'no pilot figure and no asset.noCrew reason');
   });
   const animated = (m.asset.files ?? []).filter(f => f.anim?.length);
