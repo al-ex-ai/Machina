@@ -95,6 +95,9 @@ export function measureTakeoffRun(root, model, { every = 0.1, kind = 'takeoff', 
   let worst = { depth: -Infinity, mesh: '', part: '', t: 0, phase: '' };
   const phase = kind === 'landing' ? s => (s.tD === null ? (s.tF === null ? 'approach' : 'flare') : s.tN === null ? 'touchdown' : 'rollout') : s => (s.tR === null ? 'roll' : s.tL === null ? 'rotation' : 'climb');
   const end = kind === 'landing' ? () => sim.s.done : () => sim.s.tL !== null && sim.s.t > sim.s.tL + 3 + sim.gearTime + 1;
+  const hull = { depth: -Infinity, mesh: '', part: '', t: 0, phase: '' };
+  const systemOf = o => { let p = o; while (p && !p.userData.part) p = p.parent; return p?.userData.system ?? ''; };
+  const wet = o => Boolean(sim.water) && (sim.water.wet.includes(partOf(o)) || systemOf(o) === 'hull' || systemOf(o) === 'interior');
   let next = 0;
   sim.place();
   for (let guard = 0; guard < 200000 && !end(); guard++) {
@@ -106,15 +109,17 @@ export function measureTakeoffRun(root, model, { every = 0.1, kind = 'takeoff', 
     for (const o of meshes) {
       if (!visible(o)) continue;
       const a = o.geometry.attributes.position, M = o.matrixWorld;
+      // On the water the hull, floats and the cabin inside them float below the surface; the rest stays out.
+      const inWet = wet(o), w = inWet ? hull : worst;
       for (let i = 0; i < a.count; i++) {
         const y = v.fromBufferAttribute(a, i).applyMatrix4(M).y;
-        if (-y > worst.depth) worst = { depth: -y, mesh: o.userData.source ?? o.name, part: partOf(o), t: Math.round(sim.s.t * 10) / 10, phase: phase(sim.s) };
+        if (-y > w.depth) Object.assign(w, { depth: -y, mesh: o.userData.source ?? o.name, part: partOf(o), t: Math.round(sim.s.t * 10) / 10, phase: phase(sim.s) });
       }
     }
   }
   sim.anim?.reset();
   root.matrixAutoUpdate = true; root.matrix.identity(); root.updateMatrixWorld(true);
-  return worst;
+  return sim.water ? { ...worst, hull } : worst;
 }
 
 /**

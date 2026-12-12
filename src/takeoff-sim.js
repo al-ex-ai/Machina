@@ -54,8 +54,22 @@ export function createTakeoffSim(root, model, opts = {}) {
   const box = new THREE.Box3().setFromObject(root);
   const size = box.getSize(new THREE.Vector3());
   const L = Math.max(size.x, size.z);
-  let mains = contactPoints(root, cfg.mains ? new RegExp(cfg.mains) : /main-gear|body-gear|wing-gear/);
-  if (!mains.length) {
+  // A flying boat (takeoff.water) runs on its hull: it floats draft_m deep at rest, comes up over the hump with
+  // the bow raised (hump_deg) as it gathers speed, planes on the step (step_deg) and is lifted off it. The
+  // parts named in water.wet (hull, floats, the fuselage the hull is drawn in) may go below the surface.
+  const water = cfg.water ? { draft: cfg.water.draft_m ?? 1, hump: cfg.water.hump_deg ?? 7, step: cfg.water.step_deg ?? 3, wet: cfg.water.wet ?? ['hull'] } : null;
+  const hullMeshes = [];
+  if (water) root.traverse(o => { if (o.isMesh) { let p = o; while (p && !p.userData.part) p = p.parent; if (p?.userData.system === 'hull' && !/float/.test(p.userData.id)) hullMeshes.push(o); } });
+  let mains = water ? [] : contactPoints(root, cfg.mains ? new RegExp(cfg.mains) : /main-gear|body-gear|wing-gear/);
+  if (water) {
+    // The step: the aft end of the keel's lowest run, which the boat pivots on as the bow comes up.
+    const inv = root.matrixWorld.clone().invert(), w = new THREE.Vector3(), keel = [];
+    let lo = Infinity;
+    for (const o of hullMeshes) { const M = inv.clone().multiply(o.matrixWorld), a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) lo = Math.min(lo, w.fromBufferAttribute(a, i).applyMatrix4(M).y); }
+    for (const o of hullMeshes) { const M = inv.clone().multiply(o.matrixWorld), a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) if (w.fromBufferAttribute(a, i).applyMatrix4(M).y < lo + 0.04) keel.push(w.clone()); }
+    const step = keel.reduce((a, q) => (q.x > a.x ? q : a), keel[0] ?? new THREE.Vector3());
+    mains = [[null, step.setZ(0)]];
+  } else if (!mains.length) {
     // One part holds every wheel (or skid): keep the rearmost contacts for a nose-wheel airplane,
     // the foremost for a tailwheel one.
     mains = contactPoints(root, /gear|skid/);
@@ -65,7 +79,7 @@ export function createTakeoffSim(root, model, opts = {}) {
   }
   const pivot = new THREE.Vector3();
   const tmp = new THREE.Vector3();
-  for (const [c, p] of mains) pivot.add(inRoot(root, c, p, tmp));
+  for (const [c, p] of mains) pivot.add(c ? inRoot(root, c, p, tmp) : tmp.copy(p));
   pivot.divideScalar(mains.length || 1);
   // On the ground the lowest of every gear contact sits on the runway, not only the mains: a nose oleo
   // extending as it unloads must lift the airplane, never sink into the ground.
@@ -73,6 +87,7 @@ export function createTakeoffSim(root, model, opts = {}) {
   // with a spinning tyre and would sink the airplane into the ground as the wheels turn.
   const gearMeshes = [];
   root.traverse(o => { if (o.isMesh) { let p = o; while (p && !p.userData.part) p = p.parent; if (p && /gear|skid/.test(p.userData.id)) gearMeshes.push(o); } });
+  if (water) gearMeshes.splice(0, gearMeshes.length, ...hullMeshes);
   if (!gearMeshes.length) root.traverse(o => { if (o.isMesh) gearMeshes.push(o); });
   const toRoot = new THREE.Matrix4(), gv = new THREE.Vector3();
   // Lowest point with the model pitched as it will be placed (rear wheels swing down as the nose comes up).
@@ -104,6 +119,13 @@ export function createTakeoffSim(root, model, opts = {}) {
   const rpmProps = anim ? anim.props.filter(p => /engines\/engine\[\d+\]\/(rpm|n1|n2)$/.test(p)) : [];
   // Tailwheel airplanes run with the tail raised once the elevator bites, then fly off near level.
   const tail = cfg.tailwheel ? (cfg.tail_deg ?? 10) : 0;
+  // On the water, by speed: the bow rises over the hump (the hull pushing its bow wave, a third of the way to
+  // rotation speed), drops onto the step as the boat starts to plane, and the hull lifts out of the water as
+  // the wings take the weight, clear of it at liftoff. Landing runs the same curve the other way.
+  const waterPitch = v => water ? water.hump * smooth(0.05 * vr, 0.33 * vr, v) * (1 - smooth(0.38 * vr, 0.6 * vr, v)) + water.step * smooth(0.42 * vr, 0.6 * vr, v) : 0;
+  const immersion = v => water ? water.draft * (1 - 0.7 * smooth(0.15 * vr, 0.6 * vr, v)) * (1 - smooth(0.6 * vr, vlof, v)) : 0;
+  // Rocking on the swell while slow, fading out as the hull gets onto the step.
+  const swell = (t, v) => water ? (1 - smooth(0, 0.4 * vr, v)) : 0;
   const comp0 = anim ? Object.fromEntries([...mainComp, ...noseComp].map(p => [p, anim.values[p]])) : {};
   // Surfaces rest where the model was drawn (poseState), and move from there.
   const rest = anim ? { ...anim.values } : {};
@@ -195,7 +217,7 @@ export function createTakeoffSim(root, model, opts = {}) {
   };
   let s; // simulation state
   const reset = () => {
-    s = { t: 0, x: 0, v: 0, h: 0, gamma: 0, pitch: 0, yaw: 0, roll: 0, bump: 0, tR: null, tL: null, yLift: 0, wheel: 0, prop: 0, power: 0, reheat: 0, done: false };
+    s = { t: 0, x: 0, v: 0, h: 0, gamma: 0, pitch: waterPitch(0), yaw: 0, roll: 0, bump: 0, tR: null, tL: null, yLift: 0, wheel: 0, prop: 0, power: 0, reheat: 0, done: false, dip: immersion(0), bob: 0, wet: Boolean(water) };
     anim?.reset();
     blur.set(0);
   };
@@ -233,6 +255,12 @@ export function createTakeoffSim(root, model, opts = {}) {
     }
     if (s.tR === null && s.v >= vr) s.tR = t;
     if (tail && s.tR === null) s.pitch = -tail * smooth(0.35 * vr, 0.8 * vr, s.v);
+    if (water && s.tL === null) {
+      const k = swell(t, s.v);
+      s.dip = immersion(s.v);
+      s.bob = 0.06 * water.draft * Math.sin(t * 1.3) * k;
+      if (s.tR === null) s.pitch = waterPitch(s.v) + 0.5 * Math.sin(t * 0.9 + 0.7) * k;
+    } else s.dip = s.bob = 0;
     if (s.tR !== null) {
       // The nose comes up as a pilot raises it: the pitch rate builds over the first half second, eases off
       // as the attitude nears its target, and the tail-strike limit near the runway gives way as the airplane
@@ -275,7 +303,8 @@ export function createTakeoffSim(root, model, opts = {}) {
       for (const p of mainComp) anim.values[p] = comp0[p] * (1 - (tL !== null ? 1 : smooth(tR, tR + (vlof - vr) / accel, t)));
       for (const p of noseComp) anim.values[p] = comp0[p] * (1 - smooth(tR, tR + 1.2, t));
       // Tailwheel: stick back to hold the tail down, forward to raise it, then back to fly off.
-      const pre = tail ? (s.v < 0.35 * vr ? -0.35 : 0.3 * (1 - smooth(0.8 * vr, vr, s.v))) : 0;
+      // Flying boat: yoke back to hold the bow up over the hump, eased forward once it is planing on the step.
+      const pre = tail ? (s.v < 0.35 * vr ? -0.35 : 0.3 * (1 - smooth(0.8 * vr, vr, s.v))) : water ? lerp(-0.45, -0.1, smooth(0.35 * vr, 0.6 * vr, s.v)) : 0;
       const ele = t < tR - 0.4 ? pre : tL === null ? lerp(pre, -0.55, smooth(tR - 0.4, tR + 0.6, t)) : lerp(-0.55, -0.12, smooth(tL, tL + 8, t));
       for (const p of anim.props) {
         if (/elevator-pos-norm$/.test(p)) anim.values[p] = rest[p] + ele;
@@ -292,7 +321,7 @@ export function createTakeoffSim(root, model, opts = {}) {
         ele, ail: 0.06 * wob * Math.sin(t * 1.1 + 0.6) + (wind && tL === null ? Math.min(0.6, wk / 30) * lerp(1, 0.3, smooth(0, vr, s.v)) : 0) + gusty * 0.15 * noise(t, 4),
         rud: (tL === null ? 0.1 : 0.03) * Math.sin(t * 0.8) - (wind && tL === null ? Math.min(0.4, wk / 40) * smooth(0.3 * vr, vr, s.v) : 0),
         throttle: tL !== null && after > 20 ? lerp(1, 0.88, smooth(20, 23, after)) : smooth(1.2, 3, t),
-        reverse: 0, brake: t < RUNUP ? 1 : 0, speedbrake: 0,
+        reverse: 0, brake: t < RUNUP && !water ? 1 : 0, speedbrake: 0,
         gearLever: after < 2.5 ? 1 : 0, flapLever: flaps * (after < 13 ? 1 : 0),
       });
       anim.apply();
@@ -305,7 +334,7 @@ export function createTakeoffSim(root, model, opts = {}) {
   const place = () => {
     // After liftoff the climb carries the model, but the nose keeps coming up: wheels aft of the pivot (the
     // 747's body gear) must not swing into the runway while it is still close.
-    const y = s.tL === null ? -lowestMain() : Math.max(s.yLift + s.h, s.h < 20 ? -lowestMain() : -Infinity);
+    const y = s.tL === null ? -lowestMain() - s.dip + s.bob : Math.max(s.yLift + s.h, s.h < 20 ? -lowestMain() : -Infinity);
     root.matrixAutoUpdate = false;
     pose(-s.x, y + s.bump, s.pitch, s.yaw, s.roll);
   };
@@ -325,7 +354,7 @@ export function createTakeoffSim(root, model, opts = {}) {
   if (opts.kind === 'landing') return landing();
   if (opts.kind === 'circuit') return circuit();
   return {
-    anim, cfg, pivot, lowestMain, tailClear, place, step, vr, RUNUP, gearTime, gearProps, tail, readout, iasK,
+    anim, cfg, water, pivot, lowestMain, tailClear, place, step, vr, RUNUP, gearTime, gearProps, tail, readout, iasK,
     get s() { return s; }, get crew() { return crew; },
     reset: () => { reset(); },
   };
@@ -356,7 +385,7 @@ export function createTakeoffSim(root, model, opts = {}) {
       if (!from) anim?.reset();
       // In the air the oleos hang extended: compression 0, from the first frame.
       if (anim) { for (const p of [...mainComp, ...noseComp]) anim.values[p] = 0; anim.apply(); }
-      L = { t: from?.t ?? 0, x: TD - 100 - toTouchdown, v: vapp, h: H0, pitch: appPitch, yaw: 0, roll: 0, bump: 0, tF: null, tD: null, tN: null, wheel: from?.wheel ?? 0, prop: from?.prop ?? 0, done: false, sink: vapp * Math.sin(glide) };
+      L = { t: from?.t ?? 0, x: TD - 100 - toTouchdown, v: vapp, h: H0, pitch: appPitch, yaw: 0, roll: 0, bump: 0, tF: null, tD: null, tN: null, wheel: from?.wheel ?? 0, prop: from?.prop ?? 0, done: false, sink: vapp * Math.sin(glide), dip: 0, bob: 0, wet: Boolean(water) };
       blur.set(1);
     };
     resetL();
@@ -371,7 +400,17 @@ export function createTakeoffSim(root, model, opts = {}) {
           L.v = vapp * lerp(1, 0.97, f);
         }
         L.h -= L.sink * dt;
-        if (L.h <= 0) { L.h = 0; L.tD = L.t; }
+        if (L.h <= 0) { L.h = 0; L.tD = L.t; L.pitchTD = L.pitch; }
+      } else if (water) {
+        // On the step: the attitude eases from the flare to the planing angle, the bow comes up as the hull
+        // drops off the step and pushes its bow wave, and it settles to float at its draft, rocking.
+        const after = L.t - L.tD, k = swell(L.t, L.v);
+        L.v = Math.max(0, L.v - decel * dt);
+        L.dip = immersion(L.v);
+        L.bob = 0.06 * water.draft * Math.sin(L.t * 1.3) * k;
+        L.pitch = lerp(L.pitchTD, waterPitch(L.v) + 0.5 * Math.sin(L.t * 0.9 + 0.7) * k, smooth(0.3, 3, after));
+        if (L.tN === null && L.v < 0.42 * vr) L.tN = L.t;
+        if (L.v === 0 && after > 8) L.done = true;
       } else {
         // Mains down: hold the attitude a moment, then lower the nose; brakes and reversers to a stop.
         const after = L.t - L.tD;
@@ -405,7 +444,7 @@ export function createTakeoffSim(root, model, opts = {}) {
         const tD = L.tD ?? Infinity, tN = L.tN ?? Infinity;
         for (const p of mainComp) anim.values[p] = comp0[p] * smooth(tD, tD + 0.5, L.t);
         for (const p of noseComp) anim.values[p] = comp0[p] * smooth(tN, tN + 0.5, L.t);
-        const ele = L.tF === null ? -0.1 : L.tD === null ? lerp(-0.1, -0.55, smooth(L.tF, L.tF + 2, L.t)) : lerp(-0.55, 0, smooth(tD + 1.5, tD + 4, L.t));
+        const ele = L.tF === null ? -0.1 : L.tD === null ? lerp(-0.1, -0.55, smooth(L.tF, L.tF + 2, L.t)) : (water ? lerp(-0.55, -0.35, smooth(tD, tD + 4, L.t)) : lerp(-0.55, 0, smooth(tD + 1.5, tD + 4, L.t)));
         for (const p of anim.props) {
           if (/elevator-pos-norm$/.test(p)) anim.values[p] = rest[p] + ele;
           else if (/(flap|slat)(-inner|-outer)?-pos-norm$/.test(p)) anim.values[p] = rest[p] + (lc.flaps ?? 1);
@@ -422,7 +461,7 @@ export function createTakeoffSim(root, model, opts = {}) {
           ele, ail: (L.tD === null ? 0.07 * Math.sin(L.t * 0.9) : wind ? Math.min(0.6, wk / 30) * lerp(1, 0.3, L.v / vapp) : 0) + (wind && L.tD === null ? -L.roll / 12 : 0),
           rud: (L.tD === null ? 0.05 * Math.sin(L.t * 0.6 + 1) : 0.06 * Math.sin(L.t * 1.2) * (L.v > 5 ? 1 : 0)) + (wind && L.tF !== null && L.tD === null ? -Math.min(0.5, wk / 30) : 0),
           throttle: L.tD === null ? (L.tF === null ? 0.35 : 0.35 * (1 - smooth(L.tF, L.tF + 2, L.t))) : 0,
-          reverse: rev > 0.5 ? 1 : 0, brake: L.tN !== null && L.v > 0 ? 0.8 : 0, speedbrake: jet && L.tD !== null ? smooth(tD, tD + 1, L.t) : 0,
+          reverse: rev > 0.5 ? 1 : 0, brake: !water && L.tN !== null && L.v > 0 ? 0.8 : 0, speedbrake: jet && L.tD !== null ? smooth(tD, tD + 1, L.t) : 0,
           gearLever: 1, flapLever: lc.flaps ?? 1,
         });
         anim.apply();
@@ -430,13 +469,13 @@ export function createTakeoffSim(root, model, opts = {}) {
     };
     const placeL = () => {
       // In the air the lowest point of the gear (pitched) is L.h above the runway; on it, on the runway.
-      const y = -lowestMain() + (L.tD === null ? L.h + L.bump : 0);
+      const y = -lowestMain() + (L.tD === null ? L.h + L.bump : L.bob - L.dip);
       pose(-L.x, y, L.pitch, L.yaw, L.roll);
     };
     // lowestMain reads s.pitch: point it at the landing state.
     s = new Proxy({}, { get: (_, k) => L[k] });
     return {
-      anim, cfg, landing: lc, pivot, lowestMain, tailClear, place: placeL, step: stepL, vapp, gearProps, tail, readout, iasK,
+      anim, cfg, water, landing: lc, pivot, lowestMain, tailClear, place: placeL, step: stepL, vapp, gearProps, tail, readout, iasK,
       get s() { return L; }, get crew() { return crew; },
       reset: () => { resetL(); }, begin: from => resetL(from),
       start: { x: TD - 100 - toTouchdown, h: H0, pitch: appPitch, glide, flaps: lc.flaps ?? 1 },
@@ -559,7 +598,7 @@ export function createTakeoffSim(root, model, opts = {}) {
       pose(P.X, y + P.h + P.bump, P.pitch, P.track * R2D + P.yaw, P.roll, P.Z);
     };
     return {
-      anim, cfg, pivot, lowestMain, tailClear, vr, RUNUP, gearTime, gearProps, tail, readout, iasK, vapp, landing: model.landing,
+      anim, cfg, water, pivot, lowestMain, tailClear, vr, RUNUP, gearTime, gearProps, tail, readout, iasK, vapp, landing: model.landing,
       get part() { return part; }, get plan() { return plan; },
       step: dt => {
         if (part === 'takeoff') { step(dt); if (s.tL !== null && s.t - s.tL >= 22) beginPattern(); }

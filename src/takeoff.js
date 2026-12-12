@@ -7,6 +7,7 @@ import { createTakeoffSim, captainEye } from './takeoff-sim.js';
 import { CONDITIONS, DEFAULT_CONDITIONS, applyConditions, isDefault, windAt } from './conditions.js';
 import { createAircraftLights } from './aircraft-lights.js';
 import { createEngineGlow } from './engine-glow.js';
+import { buildWaterScenery } from './water.js';
 
 const KT = 0.514444, FT = 3.28084, UP = new THREE.Vector3(0, 1, 0);
 const RUNWAY = { length: 3000, width: 45, start: 100 }; // the model starts 100 m past the threshold, facing -x
@@ -268,6 +269,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
   const L = Math.max(size.x, size.z);
   const cam = viewer.camera, controls = viewer.controls;
   const pilot = captainEye(root, model.takeoff.cockpit);
+  const water = Boolean(model.takeoff.water);
 
   // Everything the conditions change is built by build() and taken down by teardown(): the scenery (runway
   // length, lights, wet surface), the simulations (figures, wind), the airplane's lights and the sky.
@@ -281,13 +283,16 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     cx = applyConditions(model, cond);
     cfg = cx.takeoff;
     const m = { ...model, takeoff: cx.takeoff, landing: cx.landing };
-    scenery = buildScenery(width, cx.runway_m, { time: cond.time, wet: cx.wet, wind: cx.wind });
-    viewer.scene.add(scenery.group);
-    viewer.setOutdoor(true, cond.time);
     // Takeoff, and landing where the model has landing figures: one simulation each, on the same model; only
     // the one shown moves it (switching resets the other's animations first).
     const opts = { blur: a => blur?.set(a), wind: cx.wind, iasK: cx.iasK };
     sims = { takeoff: createTakeoffSim(root, m, opts) };
+    // A flying boat runs on a sea lane in a harbour instead of a runway.
+    scenery = water
+      ? buildWaterScenery(root, sims.takeoff.pivot, { width, length: cx.runway_m, start: RUNWAY.start, time: cond.time, L })
+      : buildScenery(width, cx.runway_m, { time: cond.time, wet: cx.wet, wind: cx.wind });
+    viewer.scene.add(scenery.group);
+    viewer.setOutdoor(true, cond.time);
     if (model.landing) sims.landing = createTakeoffSim(root, m, { ...opts, kind: 'landing' });
     if (circuitOk) sims.circuit = createTakeoffSim(root, m, { ...opts, kind: 'circuit' });
     if (!sims[kind]) kind = 'takeoff';
@@ -308,6 +313,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
   const teardown = () => {
     sim.anim?.reset();
     viewer.scene.remove(scenery.group);
+    scenery.dispose?.();
     scenery.group.traverse(o => { if (o.isMesh || o.isPoints) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } });
     blur.dispose();
     lights.dispose();
@@ -316,7 +322,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
   };
   build();
   const step = dt => sim.step(dt), place = () => sim.place();
-  const reset = () => { sim.reset(); blur.set(0); };
+  const reset = () => { sim.reset(); blur.set(0); scenery.reset?.(); };
 
   // Cameras: follow (orbit freely while it tracks the model), runway (a spectator beside the runway
   // near the liftoff point), chase (behind and above) and cockpit (from the captain's eyes, the captain
@@ -393,7 +399,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
 
   let speed = 2;
   const runupLabel = model.takeoff.jet ? 'Spool up' : 'Engine run-up';
-  const label = s => s[0].toUpperCase() + s.slice(1);
+  const label = s => (water && s === 'runway' ? 'Boat' : s[0].toUpperCase() + s.slice(1));
   hud.hidden = false;
   hud.classList.remove('cond-open');
   hud.innerHTML = `
@@ -410,7 +416,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
       <button type="button" class="tool" data-to="exit">Exit</button>
     </div>
     <div class="to-bar to-cond" id="to-cond" role="group" aria-label="Conditions" hidden>
-      ${Object.entries(CONDITIONS).map(([k, opts]) => `<span class="to-group" aria-label="${label(k)}"><span class="to-k">${label(k)}</span>${Object.entries(opts).map(([v, name]) => `<button type="button" class="tool" data-cond="${k}" data-v="${v}" aria-pressed="${cond[k] === v}">${name}</button>`).join('')}</span>`).join('')}
+      ${Object.entries(CONDITIONS).filter(([k]) => !(water && k === 'runway')).map(([k, opts]) => `<span class="to-group" aria-label="${label(k)}"><span class="to-k">${label(k)}</span>${Object.entries(opts).map(([v, name]) => `<button type="button" class="tool" data-cond="${k}" data-v="${v}" aria-pressed="${cond[k] === v}">${name}</button>`).join('')}</span>`).join('')}
     </div>
     <p class="to-note" id="to-note"></p>`;
   const $ = sel => hud.querySelector(sel);
@@ -424,8 +430,8 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     $('#to-note').innerHTML = kind === 'circuit'
       ? `${what}${plain ? ' takeoff and landing figures' : ''} (V<sub>R</sub> ${ias(cfg.vr_kt)} kt, V<sub>APP</sub> ${ias(cx.landing.vapp_kt)} kt), round a left-hand circuit at 500 ft (higher for an airplane that has climbed past it before turning), with turns at 25 degrees of bank. ${moved}`
       : kind === 'landing'
-      ? `${what}${plain ? ' landing figures' : ''} (V<sub>APP</sub> ${ias(cx.landing.vapp_kt)} kt, ${fmt(cx.landing.roll_m)} m roll). ${moved}`
-      : `${what}${plain ? ' takeoff figures' : ''} (V<sub>R</sub> ${ias(cfg.vr_kt)} kt, ${fmt(cfg.roll_m)} m roll${cx.runway_m > RUNWAY.length ? ` on a ${fmt(cx.runway_m)} m runway` : ''}). ${moved}`;
+      ? `${what}${plain ? ' landing figures' : ''} (V<sub>APP</sub> ${ias(cx.landing.vapp_kt)} kt, ${fmt(cx.landing.roll_m)} m ${water ? 'run on the water' : 'roll'}). ${moved}`
+      : `${what}${plain ? ' takeoff figures' : ''} (V<sub>R</sub> ${ias(cfg.vr_kt)} kt, ${fmt(cfg.roll_m)} m ${water ? 'run on the water' : 'roll'}${!water && cx.runway_m > RUNWAY.length ? ` on a ${fmt(cx.runway_m)} m runway` : ''}). ${moved}`;
   };
   hud.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.cam)));
   hud.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
@@ -520,10 +526,12 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     if (kind === 'circuit' && sim.part === 'pattern') return sim.s.leg;
     if (kind === 'landing' || (kind === 'circuit' && sim.part === 'landing')) {
       const l = sim.s;
+      if (water && l.tD !== null) return l.tN === null ? 'On the step' : l.v > 0 ? 'Off the step' : 'Afloat';
       return l.tD === null ? (l.tF === null ? (kind === 'circuit' ? 'Final' : 'Approach') : 'Flare') : l.tN === null ? 'Touchdown' : l.v > 0 ? 'Rollout' : 'Stopped';
     }
     const { vr, RUNUP, gearTime, gearProps, tail } = sims.takeoff;
     if (sim.s.t < RUNUP) return runupLabel;
+    if (water && sim.s.tR === null) return sim.s.v < 0.2 * vr ? 'Displacement' : sim.s.v < 0.45 * vr ? 'Over the hump' : 'On the step';
     if (sim.s.tR === null) return tail && sim.s.v > 0.5 * vr ? 'Tail up' : 'Takeoff roll';
     if (sim.s.tL === null) return 'Rotate';
     const a = sim.s.t - sim.s.tL;
@@ -539,7 +547,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
       place();
     }
     aim();
-    scenery.update(sim.s.t);
+    scenery.update(sim.s.t, { s: sim.s, vr: sims.takeoff.vr });
     lights.update(now / 1000, { done: sim.s.done });
     exhaust.update(now / 1000, sim.s);
     if (mode === 'cockpit') screens?.update(sim);

@@ -44,10 +44,17 @@ for (const m of models) {
   const noseOrTail = legs.filter(p => /nose/.test(p.userData.id) || (!hasNose && /tail-wheel/.test(p.userData.id)));
   const mains = legs.filter(p => /main|wing-gear|body-gear|landing-gear|skid/.test(p.userData.id));
   const single = legs.some(p => /landing-gear/.test(p.userData.id)); // one part holding all legs
-  if (!heli && !single && !noseOrTail.length && !m.id.includes('wright')) fails.push('no nose or tail wheel part');
-  if (!mains.length && !m.id.includes('wright')) fails.push('no main gear part');
+  // A flying boat stands on its hull: the hull part reaches the ground, and its wingtip floats hang clear of it.
+  const boat = Boolean(m.takeoff?.water);
+  if (boat) {
+    const hull = parts.filter(p => p.userData.system === 'hull' && !/float/.test(p.userData.id));
+    if (!hull.length) fails.push('no hull part');
+    for (const p of hull) { const lo = lowest(p); if (lo > 0.25) fails.push(`${p.userData.id} does not reach the ground (lowest point ${lo.toFixed(2)} m up)`); }
+  }
+  if (!boat && !heli && !single && !noseOrTail.length && !m.id.includes('wright')) fails.push('no nose or tail wheel part');
+  if (!boat && !mains.length && !m.id.includes('wright')) fails.push('no main gear part');
   // Helicopter skids are often merged into the fuselage mesh; the skid part is only the cross-tubes.
-  for (const p of heli ? [] : [...noseOrTail, ...mains]) {
+  for (const p of heli || boat ? [] : [...noseOrTail, ...mains]) {
     const lo = lowest(p);
     if (lo > 0.25) fails.push(`${p.userData.id} does not reach the ground (lowest point ${lo.toFixed(2)} m up)`);
   }

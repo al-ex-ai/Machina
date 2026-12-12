@@ -20,6 +20,17 @@ const listed = models.filter(m => m.asset && m.category === 'aviation' && m.list
 // held only to the retraction rule when they carry wheels.
 const JUMP = 0.03, BELOW = -0.03, ABOVE = 0.05, UNDER_BELLY = 0.1;
 const isWheel = id => !/door|well|structure|bumper/.test(id);
+// A run is clean when nothing goes under the runway; a flying boat's hull, floats and cabin (takeoff.water.wet)
+// float below the water no deeper than its draft and the swell, and nothing else gets wet.
+const clean = (m, r, kind) => {
+  const where = m.takeoff?.water ? 'into the water' : 'under the runway';
+  assert.ok(r.depth <= 0.02, `${kind ? kind + ': ' : ''}${r.part} ${r.mesh} is ${r.depth.toFixed(2)} m ${where} during the ${r.phase} (t ${r.t} s)`);
+  if (m.takeoff?.water) {
+    const max = m.takeoff.water.draft_m * 1.1 + 0.05;
+    assert.ok(r.hull.depth <= max, `${kind ? kind + ': ' : ''}${r.hull.part} ${r.hull.mesh} sinks ${r.hull.depth.toFixed(2)} m, deeper than the ${m.takeoff.water.draft_m} m draft, during the ${r.hull.phase} (t ${r.hull.t} s)`);
+    assert.ok(r.hull.depth >= m.takeoff.water.draft_m * 0.8, `the hull floats only ${r.hull.depth.toFixed(2)} m deep`);
+  }
+};
 
 for (const m of listed) {
   test(`${m.id}: takeoff figures`, () => {
@@ -45,20 +56,17 @@ for (const m of listed) {
     }
   });
   test(`${m.id}: nothing goes through the runway at any moment of the takeoff`, () => {
-    const r = measureTakeoffRun(loadAssetNode(m), m);
-    assert.ok(r.depth <= 0.02, `${r.part} ${r.mesh} is ${r.depth.toFixed(2)} m under the runway during the ${r.phase} (t ${r.t} s)`);
+    clean(m, measureTakeoffRun(loadAssetNode(m), m));
   });
   if (m.landing) test(`${m.id}: lands on its wheels and nothing goes through the runway`, () => {
-    const r = measureTakeoffRun(loadAssetNode(m), m, { kind: 'landing' });
-    assert.ok(r.depth <= 0.02, `${r.part} ${r.mesh} is ${r.depth.toFixed(2)} m under the runway during the ${r.phase} (t ${r.t} s)`);
+    clean(m, measureTakeoffRun(loadAssetNode(m), m, { kind: 'landing' }));
     const l = m.landing;
     assert.ok(l.vapp_kt > 20 && l.vapp_kt < 200 && l.roll_m > 20 && l.roll_m < 3000, 'landing figures out of range');
   });
   test(`${m.id}: gusty crosswind, heavy, high and hot: nothing goes through the runway, and the lights sit on the airframe`, () => {
     const root = loadAssetNode(m), conditions = { wind: 'gusty', load: 'heavy', airport: 'high' };
     for (const kind of m.landing ? ['takeoff', 'landing'] : ['takeoff']) {
-      const r = measureTakeoffRun(root, m, { kind, conditions, every: 0.25 });
-      assert.ok(r.depth <= 0.02, `${kind}: ${r.part} ${r.mesh} is ${r.depth.toFixed(2)} m under the runway during the ${r.phase} (t ${r.t} s)`);
+      clean(m, measureTakeoffRun(root, m, { kind, conditions, every: 0.25 }), kind);
     }
     const p = lightPoints(root), size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
     assert.ok(p, 'no light positions');
@@ -146,8 +154,8 @@ test('lights by era: none on the Wright Flyer, no strobes before the jet age, a 
 
 // The circuit: takeoff, a 500 ft left-hand circuit and the landing as one flight. One of each kind of airplane
 // is flown frame by frame (a light airplane, a taildragger, an airliner, the droop-nose Tu-144D, a fixed-gear
-// dive bomber); every one flies the same code.
-for (const id of ['cessna-172s', 'spitfire-ix', 'b747-400', 'tu144d', 'ju87']) {
+// dive bomber, a flying boat); every one flies the same code.
+for (const id of ['cessna-172s', 'spitfire-ix', 'b747-400', 'tu144d', 'ju87', 'h4']) {
   const m = listed.find(x => x.id === id);
   if (!m) continue;
   test(`${id}: flies a circuit without a jump at either handover, and lands where the landing does`, () => {
