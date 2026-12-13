@@ -287,18 +287,33 @@ export function createTakeoffSim(root, model, opts = {}) {
       if (!o.isMesh) return;
       let p = o; while (p && !p.userData.part) p = p.parent;
       // A drive shaft filed with the rotors (the EC130's tail drive) does not turn about a rotor axis.
-      if (p?.userData.system !== 'rotor' || /drive|shaft/.test(p.userData.id)) return;
+      if (p?.userData.system !== 'rotor' || /drive|shaft/.test(p.userData.id) || /protec|guard/i.test(o.userData.source ?? o.name)) return;
       const c = b.setFromObject(o).applyMatrix4(inv).getCenter(new THREE.Vector3());
-      if (/tail/.test(p.userData.id)) tails.push({ o, c });
+      // A tail rotor hub filed with the main rotor head (the S-64's) turns with the tail rotor.
+      if (/tail/.test(p.userData.id) || /tail/i.test(o.userData.source ?? o.name)) tails.push({ o, c });
       else { if (!main.has(p.userData.id)) main.set(p.userData.id, { items: [], box: new THREE.Box3() }); const g = main.get(p.userData.id); g.items.push({ o, c }); g.box.expandByPoint(c); }
     });
+    // The hub: the middle of the rotor's vertices (blades lie evenly round it, so do the pieces of its head;
+    // the middle of the pieces' boxes would lean toward a head drawn in many small parts, like the Alouette's).
+    const v = new THREE.Vector3();
+    const centroid = items => {
+      const c = new THREE.Vector3(); let n = 0;
+      for (const { o } of items) { const M = inv.clone().multiply(o.matrixWorld), a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { c.add(v.fromBufferAttribute(a, i).applyMatrix4(M)); n++; } }
+      return n ? c.divideScalar(n) : c;
+    };
     // One group per rotor part, its hub the middle of the part (blades lie evenly round it); a rotor head filed
     // apart from its blades (the Ka-50, the Black Hawk) joins the blades whose hub it sits on.
     const groups = [];
     for (const g of main.values()) {
-      const h = g.items.reduce((acc, i) => acc.add(i.c), new THREE.Vector3()).divideScalar(g.items.length), same = groups.find(q => Math.hypot(q.x - h.x, q.z - h.z) < 1.5);
+      const h = centroid(g.items), same = groups.find(q => Math.hypot(q.x - h.x, q.z - h.z) < 1.5);
       if (same) same.items.push(...g.items); else groups.push({ items: [...g.items], x: h.x, z: h.z });
     }
+    // A merged group (head and blades) takes the middle of all its vertices.
+    for (const g of groups) { const h = centroid(g.items); g.x = h.x; g.z = h.z; }
+    // Turning direction seen from above: counterclockwise (American rotors), or clockwise (takeoff.rotor_cw: Russian
+    // and French ones). Tandem rotors: the front one as given, the rear one the other way.
+    const dir0 = cfg.rotor_cw ? -1 : 1;
+    groups.sort((p, q) => p.x - q.x);
     const spins = [];
     groups.forEach((g, k) => {
       // Coaxial: a gap of more than 0.4 m in height splits upper from lower. A blade drawn in several pieces
@@ -311,11 +326,11 @@ export function createTakeoffSim(root, model, opts = {}) {
       let cut = Infinity;
       for (let i = 1; i < ys.length; i++) if (ys[i] - ys[i - 1] > 0.4 && ys[ys.length - 1] - ys[0] > 0.8) { cut = (ys[i] + ys[i - 1]) / 2; break; }
       const c = new THREE.Vector3(g.x, 0, g.z);
-      // Tandem rotors turn opposite ways too (the Chinook's front one counterclockwise seen from above).
-      for (const i of g.items) spins.push({ o: i.o, c, axis: new THREE.Vector3(0, 1, 0), dir: (yOf(i) > cut ? -1 : 1) * (k % 2 ? -1 : 1), rate: 1 });
+      // Coaxial: the upper rotor turns the other way from the lower one.
+      for (const i of g.items) spins.push({ o: i.o, c, axis: new THREE.Vector3(0, 1, 0), dir: dir0 * (yOf(i) > cut ? -1 : 1) * (k % 2 ? -1 : 1), rate: 1 });
     });
     if (tails.length) {
-      const c = tails.reduce((a, i) => a.add(i.c), new THREE.Vector3()).divideScalar(tails.length);
+      const c = centroid(tails);
       for (const i of tails) spins.push({ o: i.o, c, axis: new THREE.Vector3(0, 0, 1), dir: 1, rate: 4.5 });
     }
     for (const sp of spins) {
