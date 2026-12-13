@@ -337,7 +337,15 @@ export function createTakeoffSim(root, model, opts = {}) {
     // and French ones). Tandem rotors: the front one as given, the rear one the other way.
     const dir0 = cfg.rotor_cw ? -1 : 1;
     groups.sort((p, q) => p.x - q.x);
-    const spins = [];
+    const spins = [], discs = [];
+    // A rotor's disc for the blur (src/takeoff.js): hub, shaft, radius, and the blades (pieces reaching past
+    // half of it; the head stays solid).
+    const discOf = (items, c, axis) => {
+      const w = new THREE.Vector3(), reach = new Map();
+      let R = 0;
+      for (const { o } of items) { const M = inv.clone().multiply(o.matrixWorld), a = o.geometry.attributes.position; let r0 = 0; for (let i = 0; i < a.count; i += 2) { w.fromBufferAttribute(a, i).applyMatrix4(M).sub(c); r0 = Math.max(r0, w.addScaledVector(axis, -w.dot(axis)).length()); } reach.set(o, r0); R = Math.max(R, r0); }
+      discs.push({ c: c.clone(), axis: axis.clone(), R, blades: items.map(i => i.o).filter(o => reach.get(o) > 0.45 * R) });
+    };
     groups.forEach((g, k) => {
       // Coaxial: a gap of more than 0.4 m in height splits upper from lower. A blade drawn in several pieces
       // (one file placed per blade) is judged as a whole, by the middle height of its file.
@@ -349,11 +357,13 @@ export function createTakeoffSim(root, model, opts = {}) {
       let cut = Infinity;
       for (let i = 1; i < ys.length; i++) if (ys[i] - ys[i - 1] > 0.4 && ys[ys.length - 1] - ys[0] > 0.8) { cut = (ys[i] + ys[i - 1]) / 2; break; }
       const c = centroid(g.items), axis = shaftOf(g.items, c, new THREE.Vector3(0, 1, 0));
+      discOf(g.items, c, axis);
       // Coaxial: the upper rotor turns the other way from the lower one.
       for (const i of g.items) spins.push({ o: i.o, c, axis, dir: dir0 * (yOf(i) > cut ? -1 : 1) * (k % 2 ? -1 : 1), rate: 1 });
     });
     if (tails.length) {
       const c = centroid(tails), axis = shaftOf(tails, c, new THREE.Vector3(0, 0, 1));
+      discOf(tails, c, axis);
       for (const i of tails) spins.push({ o: i.o, c, axis, dir: 1, rate: 2.5 });
     }
     for (const sp of spins) {
@@ -364,10 +374,10 @@ export function createTakeoffSim(root, model, opts = {}) {
     const R = new THREE.Matrix4(), T = new THREE.Matrix4(), B = new THREE.Matrix4();
     let angle = 0;
     return {
-      count: spins.length,
-      // speed: 0 stopped .. 1 flight rpm, shown at three turns a second for the main rotor (a real one turns
+      count: spins.length, discs,
+      // speed: 0 stopped .. 1 flight rpm, shown at two turns a second for the main rotor, blurred (a real one turns
       // about five, which a screen's frame rate would freeze or run backwards).
-      turn: (dt, speed) => { angle += 1080 * speed * dt; },
+      turn: (dt, speed) => { angle += 720 * speed * dt; },
       apply: () => {
         for (const sp of spins) {
           R.makeRotationAxis(sp.axis, THREE.MathUtils.degToRad(angle * sp.rate * sp.dir));

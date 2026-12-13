@@ -3,7 +3,7 @@
 // A scripted profile from the model's published takeoff figures, not a flight model.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { createTakeoffSim, captainEye } from './takeoff-sim.js';
+import { createTakeoffSim, captainEye, smooth } from './takeoff-sim.js';
 import { CONDITIONS, DEFAULT_CONDITIONS, applyConditions, isDefault, windAt } from './conditions.js';
 import { createAircraftLights } from './aircraft-lights.js';
 import { createEngineGlow } from './engine-glow.js';
@@ -174,6 +174,46 @@ function stars() {
 }
 
 /**
+ * Rotor blur: a turning rotor is seen as a soft disc with the blades faint in it, as in a film of one; drawn
+ * blade by blade at a screen's frame rate it would seem to judder. One disc per rotor (sim.rotors.discs), on
+ * its shaft; set(k) fades the blades and brings the disc in as the rotor comes up to speed (0..1).
+ */
+function rotorBlur(root, rotors) {
+  const discs = [], saved = new Map(), blades = (rotors?.discs ?? []).flatMap(d => d.blades);
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+  r.addColorStop(0, 'rgba(255,255,255,0)'); r.addColorStop(0.15, 'rgba(255,255,255,0.3)');
+  r.addColorStop(0.9, 'rgba(255,255,255,0.65)'); r.addColorStop(0.98, 'rgba(255,255,255,0.2)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  const ring = new THREE.CanvasTexture(c);
+  for (const d of rotors?.discs ?? []) {
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(d.R, 64), new THREE.MeshBasicMaterial({ color: '#6d747c', alphaMap: ring, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+    disc.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.axis);
+    disc.position.copy(d.c);
+    disc.visible = false;
+    disc.name = 'rotor-blur';
+    root.add(disc);
+    discs.push(disc);
+  }
+  return {
+    set(k) {
+      for (const o of blades) {
+        if (!saved.has(o)) { saved.set(o, o.material); o.material = [o.material].flat().map(m => m.clone()); if (!Array.isArray(saved.get(o))) o.material = o.material[0]; }
+        for (const m of [o.material].flat()) { m.transparent = k > 0; m.opacity = 1 - 0.85 * k; m.depthWrite = k < 0.5; }
+      }
+      for (const disc of discs) { disc.visible = k > 0.02; disc.material.opacity = 0.3 * k; }
+    },
+    dispose() {
+      for (const [o, m] of saved) { [o.material].flat().forEach(x => x.dispose()); o.material = m; }
+      saved.clear();
+      for (const disc of discs) { root.remove(disc); disc.geometry.dispose(); disc.material.dispose(); }
+      ring.dispose();
+    },
+  };
+}
+
+/**
  * Propeller blur. Each propeller (meshes spun by an engine's rpm, grouped by their spin axis) gets a faint
  * disc the size of its blades; set(k) fades the blades out and the disc in (0 standing, 1 at power).
  * Hubs and spinners, close to the axis, stay solid.
@@ -273,7 +313,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
 
   // Everything the conditions change is built by build() and taken down by teardown(): the scenery (runway
   // length, lights, wet surface), the simulations (figures, wind), the airplane's lights and the sky.
-  let cond = { ...chosen }, cx, scenery, sims, sim, blur = null, lights, exhaust, flood = null, screens = null, cfg;
+  let cond = { ...chosen }, cx, scenery, sims, sim, blur = null, rotorFade = null, lights, exhaust, flood = null, screens = null, cfg;
   // The circuit flies the takeoff, a 500 ft circuit and the landing in one go; not for the 1903 Flyer, which
   // only flew straight.
   const circuitOk = Boolean(model.landing) && model.landing.circuit !== false;
@@ -298,6 +338,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     if (!sims[kind]) kind = 'takeoff';
     sim = sims[kind];
     blur = propellerBlur(root, sims.takeoff.anim);
+    rotorFade = rotorBlur(root, sims.takeoff.rotors);
     lights = createAircraftLights(root, model, cond.time);
     exhaust = createEngineGlow(root, model, cond.time);
     // After dark a dim flood light over the instrument panel, as crews fly with at night.
@@ -317,13 +358,14 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     scenery.dispose?.();
     scenery.group.traverse(o => { if (o.isMesh || o.isPoints) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } });
     blur.dispose();
+    rotorFade.dispose();
     lights.dispose();
     exhaust.dispose();
     if (flood) { root.remove(flood); flood.dispose(); flood = null; }
   };
   build();
   const step = dt => sim.step(dt), place = () => sim.place();
-  const reset = () => { sim.reset(); blur.set(0); scenery.reset?.(); };
+  const reset = () => { sim.reset(); blur.set(0); rotorFade.set(0); scenery.reset?.(); };
 
   // Cameras: follow (orbit freely while it tracks the model), runway (a spectator beside the runway
   // near the liftoff point), chase (behind and above) and cockpit (from the captain's eyes, the captain
@@ -430,7 +472,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     const plain = isDefault(cond);
     const what = plain ? 'Scripted from published' : `Published figures scaled to ${cx.airportNote}, ${CONDITIONS.load[cond.load].toLowerCase()} load${cx.wet ? ', wet runway' : ''}${cx.wind.kt ? `, ${cx.wind.kt} kt crosswind${cx.wind.gust ? ` gusting ${cx.wind.kt + cx.wind.gust}` : ''}` : ''}`;
     if (heli) {
-      const turning = 'The rotors turn at a rate the eye can follow.';
+      const turning = 'The rotors are drawn blurred as they turn, as a camera sees them.';
       $('#to-note').innerHTML = kind === 'circuit'
         ? `${what}${plain ? ' figures' : ''} (climb speed ${ias(cfg.vr_kt)} kt, approach ${ias(cx.landing.vapp_kt)} kt), round a left-hand circuit at 500 ft. ${turning}`
         : kind === 'landing'
@@ -564,6 +606,8 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     scenery.update(sim.s.t, { s: sim.s, vr: sims.takeoff.vr });
     lights.update(now / 1000, { done: sim.s.done });
     exhaust.update(now / 1000, sim.s);
+    // The rotors blur as they come up to speed (the circuit's pattern leg has them at full rpm).
+    if (sims.takeoff.heli) rotorFade.set(smooth(0.3, 0.9, sim.s.rotor ?? 1));
     if (mode === 'cockpit') screens?.update(sim);
     $('#to-phase').textContent = phase();
     $('#to-kt').textContent = Math.round((sim.s.v / KT) * cx.iasK);
