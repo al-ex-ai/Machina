@@ -871,9 +871,11 @@ function sizeBadge(m) {
   const size = viewer?.modelSize();
   if (!size) return '';
   // A figure the sources do not publish (the M.C.72's height) is not compared.
-  const want = [['length', m.specs.length_m, size.x], [widthLabel(m) === 'span' ? 'span' : widthLabel(m), widthOf(m), size.z], ['height', m.specs.height_m, size.y]].filter(([, w]) => w);
+  // A rotor is measured as the disc its blades sweep, not the box round them where they happen to be parked.
+  const across = widthLabel(m) === 'rotor' ? viewer.rotorDiameter() ?? size.z : size.z;
+  const want = [['length', m.specs.length_m, size.x], [widthLabel(m), widthOf(m), across], ['height', m.specs.height_m, size.y]].filter(([, w]) => w);
   const off = want.map(([k, w, got]) => [k, (got - w) / w]).filter(([, e]) => Math.abs(e) > 0.02);
-  const measured = `Measured ${size.x.toFixed(2)} × ${size.z.toFixed(2)} × ${size.y.toFixed(2)} m`;
+  const measured = `Measured ${size.x.toFixed(2)} × ${across.toFixed(2)} × ${size.y.toFixed(2)} m`;
   if (!off.length) return `<span class="verified" title="${measured}">● Size matches published specs</span>`;
   const txt = off.map(([k, e]) => `${k} ${Math.abs(e * 100).toFixed(0)}% ${e > 0 ? 'over' : 'under'}`).join(', ');
   return `<span class="verified warn" title="${measured}">● Differs from published specs: ${txt}</span>`;

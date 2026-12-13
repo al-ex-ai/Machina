@@ -38,7 +38,7 @@ export function assembleParts(loaded, model) {
 
   const meshes = [];
   let entry = -1;
-  for (const { file, group, fallback, offset, rotation, chain, pose, anim, groups: fgGroups, select: fgSelect, parentPose, parentAnim, parts: fileParts, places, texanim } of sources) {
+  for (const { file, group, fallback, offset, rotation, chain, pose, anim, groups: fgGroups, select: fgSelect, parentPose, parentAnim, parts: fileParts, places, texanim, span } of sources) {
     entry++;
     // parentPose and parentAnim: transforms the including XML gives this whole file (named "@file").
     const allPose = [...(pose ?? []), ...(parentPose ?? [])], allAnim = [...(anim ?? []), ...(parentAnim ?? [])];
@@ -50,6 +50,29 @@ export function assembleParts(loaded, model) {
       m.decompose(group.position, group.quaternion, group.scale);
     } else if (offset || rotation) applyFgPlacement(group, offset, rotation);
     group.updateMatrixWorld(true);
+    // span: a rotor blade the package draws short of the published disc, stretched out from its hub, square to
+    // the shaft (the file's own up, so a tilted mast stays tilted) and never along it.
+    if (span && span !== 1) {
+      const hub = new THREE.Vector3().setFromMatrixPosition(group.matrixWorld);
+      const axis = new THREE.Vector3(0, 1, 0).transformDirection(group.matrixWorld);
+      const v = new THREE.Vector3(), d = new THREE.Vector3();
+      group.traverse(o => {
+        if (!o.isMesh) return;
+        const M = o.matrixWorld, inv = M.clone().invert();
+        o.geometry = o.geometry.clone();
+        const pos = o.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(M).sub(hub);
+          const a = v.dot(axis);
+          d.copy(axis).multiplyScalar(a);
+          v.sub(d).multiplyScalar(span).add(d).add(hub).applyMatrix4(inv);
+          pos.setXYZ(i, v.x, v.y, v.z);
+        }
+        pos.needsUpdate = true;
+        o.geometry.computeBoundingBox();
+        o.geometry.computeBoundingSphere();
+      });
+    }
     // places: the same file at many FlightGear offsets inside its placement (a cabin of seats), merged into
     // one mesh per object so hundreds of copies cost a handful of draw calls.
     if (places?.length) {

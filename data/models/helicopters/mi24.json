@@ -173,11 +173,11 @@
     },
     "verify": {
       "tolerance": {
-        "length": 0.08,
-        "width": 0.2,
+        "length": 0.1,
+        "width": 0.06,
         "height": 0.08
       },
-      "note": "The published 17.5 m is the fuselage; the model measures 18.73 m with the parked blades. The five-blade rotor is parked so the bounding box is 13.95 m across against a 17.3 m disc, and the rotor head stands 6.03 m tall against the published 6.5 m."
+      "note": "The package draws the main rotor blades 14.6 m across against the published 17.3 m disc, so the blade files are stretched out from the hub (span 1.185) to sweep 17.3 m. The published 17.5 m is the fuselage; the model measures 19.11 m with the parked blades past the nose and tail. The five blades are parked so the bounding box is 16.53 m across, and the rotor head stands 6.03 m tall against the published 6.5 m."
     },
     "files": [
       {
@@ -7225,7 +7225,8 @@
           "id": "main-rotor",
           "label": "Main rotor",
           "system": "rotor"
-        }
+        },
+        "span": 1.185
       },
       {
         "file": "Models/Externals/MainRotor/blade.ac",
@@ -7259,7 +7260,8 @@
           "id": "main-rotor",
           "label": "Main rotor",
           "system": "rotor"
-        }
+        },
+        "span": 1.185
       },
       {
         "file": "Models/Externals/MainRotor/blade.ac",
@@ -7293,7 +7295,8 @@
           "id": "main-rotor",
           "label": "Main rotor",
           "system": "rotor"
-        }
+        },
+        "span": 1.185
       },
       {
         "file": "Models/Externals/MainRotor/blade.ac",
@@ -7327,7 +7330,8 @@
           "id": "main-rotor",
           "label": "Main rotor",
           "system": "rotor"
-        }
+        },
+        "span": 1.185
       },
       {
         "file": "Models/Externals/MainRotor/blade.ac",
@@ -7361,7 +7365,8 @@
           "id": "main-rotor",
           "label": "Main rotor",
           "system": "rotor"
-        }
+        },
+        "span": 1.185
       },
       {
         "file": "Models/Externals/TailRotor/tailrotor.ac",

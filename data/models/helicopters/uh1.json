@@ -159,7 +159,7 @@
         "width": 0.85,
         "height": 0.15
       },
-      "note": "The two-blade main rotor is parked along the fuselage, so the model measures 16.60 m long and only 2.70 m across in the bounding box; the blades sweep a 14.6 m disc. The rotor head stands 3.81 m tall against the published 4.39 m, which is taken to the top of the tail rotor in flight."
+      "note": "The package draws the main rotor blades 12.6 m across against the published 14.63 m disc, so the blade files are stretched out from the hub (span 1.162) to sweep 14.63 m. The two blades are parked along the fuselage, so the model measures 17.62 m long and only 2.70 m across in the bounding box. The rotor head stands 3.81 m tall against the published 4.39 m, which is taken to the top of the tail rotor in flight."
     },
     "files": [
       {
@@ -253,7 +253,8 @@
           "id": "main-rotor",
           "label": "Main rotor",
           "system": "rotor"
-        }
+        },
+        "span": 1.162
       },
       {
         "file": "Models/Externals/MainRotor/blade1.ac",
@@ -287,7 +288,8 @@
           "id": "main-rotor",
           "label": "Main rotor",
           "system": "rotor"
-        }
+        },
+        "span": 1.162
       },
       {
         "file": "Models/Externals/TailRotor/tailrotor.ac",

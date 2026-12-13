@@ -199,10 +199,10 @@
     "verify": {
       "tolerance": {
         "length": 0.07,
-        "width": 0.25,
+        "width": 0.15,
         "height": 0.11
       },
-      "note": "The three-blade coaxial rotors are parked, so the model measures 14.94 m long and 10.92 m across against a 14.5 m disc and 16.0 m with the rotors turning. The upper rotor head stands 5.43 m tall against the published 4.93 m."
+      "note": "The package draws the rotor blades 12.5 m across against the published 14.5 m disc, so the blade files are stretched out from the hubs (span 1.158) to sweep 14.5 m. The three-blade coaxial rotors are parked, so the model measures 15.42 m long and 12.64 m across against 16.0 m with the rotors turning. The upper rotor head stands 5.43 m tall against the published 4.93 m."
     },
     "files": [
       {
@@ -2734,7 +2734,8 @@
           "id": "main-rotors",
           "label": "Rotor blades",
           "system": "rotor"
-        }
+        },
+        "span": 1.158
       },
       {
         "file": "Models/Externals/MainRotor/blade.ac",
@@ -2768,7 +2769,8 @@
           "id": "main-rotors",
           "label": "Rotor blades",
           "system": "rotor"
-        }
+        },
+        "span": 1.158
       },
       {
         "file": "Models/Externals/MainRotor/blade.ac",
@@ -2802,7 +2804,8 @@
           "id": "main-rotors",
           "label": "Rotor blades",
           "system": "rotor"
-        }
+        },
+        "span": 1.158
       },
       {
         "file": "Models/Externals/MainRotor/blade.ac",
@@ -2836,7 +2839,8 @@
           "id": "main-rotors",
           "label": "Rotor blades",
           "system": "rotor"
-        }
+        },
+        "span": 1.158
       },
       {
         "file": "Models/Externals/MainRotor/blade.ac",
@@ -2870,7 +2874,8 @@
           "id": "main-rotors",
           "label": "Rotor blades",
           "system": "rotor"
-        }
+        },
+        "span": 1.158
       },
       {
         "file": "Models/Externals/MainRotor/blade.ac",
@@ -2904,7 +2909,8 @@
           "id": "main-rotors",
           "label": "Rotor blades",
           "system": "rotor"
-        }
+        },
+        "span": 1.158
       },
       {
         "file": "../crew/seat_wwii.ac",

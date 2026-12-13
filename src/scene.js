@@ -122,6 +122,31 @@ export function disposeObject(root, { textures = true, skip } = {}) {
 // precision, which painted the whole model black once the camera came to rest), smaller shadow map.
 const MOBILE = typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
 
+const _v = new THREE.Vector3();
+/** Radius of the smallest circle round 2D points (Welzl's algorithm, iterative). */
+function enclosingCircle(pts) {
+  const p = pts.slice();
+  for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+  const inside = (c, q) => Math.hypot(q[0] - c[0], q[1] - c[1]) <= c[2] + 1e-7;
+  const two = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.hypot(a[0] - b[0], a[1] - b[1]) / 2];
+  const three = (a, b, c) => {
+    const d = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1]));
+    if (Math.abs(d) < 1e-12) return null;
+    const A = a[0] ** 2 + a[1] ** 2, B = b[0] ** 2 + b[1] ** 2, C = c[0] ** 2 + c[1] ** 2;
+    const x = (A * (b[1] - c[1]) + B * (c[1] - a[1]) + C * (a[1] - b[1])) / d, y = (A * (c[0] - b[0]) + B * (a[0] - c[0]) + C * (b[0] - a[0])) / d;
+    return [x, y, Math.hypot(a[0] - x, a[1] - y)];
+  };
+  let c = [p[0][0], p[0][1], 0];
+  for (let i = 1; i < p.length; i++) if (!inside(c, p[i])) {
+    c = [p[i][0], p[i][1], 0];
+    for (let j = 0; j < i; j++) if (!inside(c, p[j])) {
+      c = two(p[i], p[j]);
+      for (let k = 0; k < j; k++) if (!inside(c, p[k])) c = three(p[i], p[j], p[k]) ?? c;
+    }
+  }
+  return c[2];
+}
+
 export function createViewer(container) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, MOBILE ? 1.25 : 1.5));
@@ -698,6 +723,22 @@ export function createViewer(container) {
     /** Draw again after a change the viewer does not know about (a material tint). */
     redraw: () => invalidate(true),
     modelSize: () => (model ? new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()) : null),
+    /** The largest main rotor's disc: the smallest circle round its blades seen from above, whichever way they are parked. */
+    rotorDiameter() {
+      let d = 0;
+      for (const p of parts) {
+        if (p.userData.system !== 'rotor' || /tail|head|drive|hub/.test(p.userData.id)) continue;
+        const pts = [];
+        p.updateMatrixWorld(true);
+        p.traverse(o => {
+          if (!o.isMesh) return;
+          const pos = o.geometry.attributes.position;
+          for (let i = 0; i < pos.count; i++) { _v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); pts.push([_v.x, _v.z]); }
+        });
+        if (pts.length) d = Math.max(d, 2 * enclosingCircle(pts));
+      }
+      return d || null;
+    },
     on(event, fn) { listeners[event].push(fn); },
   };
 }
