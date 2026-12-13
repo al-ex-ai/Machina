@@ -304,6 +304,58 @@ export function createTakeoffSim(root, model, opts = {}) {
     // The shaft: the normal of the plane the blades sweep (a mast is often tilted, the S-64's forward and its tail
     // rotor canted), from the spread of the rotor's vertices about its hub. A two-blade rotor spans only a line,
     // which leaves its plane open: it keeps the given axis.
+    // The exact shaft, where a rotor places one blade file once per blade (most packages): the copies are the same
+    // blade turned about the shaft, so the gap between a vertex in one copy and the same vertex in another lies
+    // square to the shaft, and the middle of a vertex's copies lies on it. Returns null without two copies.
+    const fromCopies = (items, given) => {
+      // Copies by name first (a blade file placed once per blade); only a rotor without any (the EC135's blade1
+      // to blade4, the Chinook's Blade.11 to .13, all in one file) pairs numbered names, which elsewhere (blade1 to
+      // blade4 as the segments of one blade) would pair pieces that are not copies.
+      const group = norm => { const m = new Map(); for (const { o } of items) { const k = `${o.userData.file}|${norm(o.userData.source ?? o.name)}|${o.geometry.attributes.position.count}`; if (!m.has(k)) m.set(k, []); m.get(k).push(o); } return m; };
+      let sets = group(n => n), numbered = false;
+      if (![...sets.values()].some(c => c.length > 1)) { sets = group(n => n.replace(/\d+/g, '#')); numbered = true; }
+      // Blades drawn one by one do not share a vertex order: each copy then stands for its middle, and the middles
+      // of evenly spaced blades lie on a circle round the shaft.
+      if (numbered) for (const [k, copies] of sets) sets.set(k, copies.map(o => ({ middle: centroid([{ o }]) })));
+      const C = [0, 0, 0, 0, 0, 0], mid = new THREE.Vector3(), p0 = new THREE.Vector3(), w = new THREE.Vector3(), m = new THREE.Vector3();
+      let n = 0, nm = 0;
+      for (const copies of sets.values()) {
+        if (copies.length < 2) continue;
+        const at = (o, i, out) => (o.middle ? out.copy(o.middle) : out.fromBufferAttribute(o.geometry.attributes.position, i).applyMatrix4(o.M));
+        if (!copies[0].middle) for (const o of copies) o.M = inv.clone().multiply(o.matrixWorld);
+        const count = copies[0].middle ? 1 : copies[0].geometry.attributes.position.count;
+        for (let i = 0; i < count; i += 3) {
+          at(copies[0], i, p0);
+          m.copy(p0);
+          for (let k = 1; k < copies.length; k++) {
+            at(copies[k], i, w);
+            m.add(w);
+            w.sub(p0);
+            C[0] += w.x * w.x; C[1] += w.y * w.y; C[2] += w.z * w.z; C[3] += w.x * w.y; C[4] += w.x * w.z; C[5] += w.y * w.z; n++;
+          }
+          mid.add(m.divideScalar(copies.length)); nm++;
+        }
+      }
+      if (n < 3) return null;
+      // A two-blade rotor spans little more than a strip (blade length by chord), which is still clear of its thickness.
+      const d = smallestAxis(C, 0.002);
+      if (!d || Math.abs(d.dot(given)) < Math.cos(THREE.MathUtils.degToRad(25))) return null;
+      return { axis: d.dot(given) < 0 ? d.negate() : d, c: mid.divideScalar(nm) };
+    };
+    // The eigenvector of the smallest spread of a covariance (xx yy zz xy xz yz), by Jacobi rotations; null when
+    // the two largest spreads are not both clear of it.
+    function smallestAxis(Cv, flat = 0.15) {
+      const A = [[Cv[0], Cv[3], Cv[4]], [Cv[3], Cv[1], Cv[5]], [Cv[4], Cv[5], Cv[2]]], V = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+      for (let sweep = 0; sweep < 30; sweep++) for (const [p, q] of [[0, 1], [0, 2], [1, 2]]) {
+        if (Math.abs(A[p][q]) < 1e-12) continue;
+        const th = 0.5 * Math.atan2(2 * A[p][q], A[q][q] - A[p][p]), cs = Math.cos(th), sn = Math.sin(th);
+        for (let k = 0; k < 3; k++) { const akp = A[k][p], akq = A[k][q]; A[k][p] = cs * akp - sn * akq; A[k][q] = sn * akp + cs * akq; }
+        for (let k = 0; k < 3; k++) { const apk = A[p][k], aqk = A[q][k]; A[p][k] = cs * apk - sn * aqk; A[q][k] = sn * apk + cs * aqk; }
+        for (let k = 0; k < 3; k++) { const vkp = V[k][p], vkq = V[k][q]; V[k][p] = cs * vkp - sn * vkq; V[k][q] = sn * vkp + cs * vkq; }
+      }
+      const ev = [0, 1, 2].map(k => ({ l: A[k][k], d: new THREE.Vector3(V[0][k], V[1][k], V[2][k]) })).sort((p, q) => q.l - p.l);
+      return ev[1].l < flat * ev[0].l || ev[2].l > 0.5 * ev[1].l ? null : ev[2].d.normalize();
+    }
     const shaftOf = (items, hub, given) => {
       const C = [0, 0, 0, 0, 0, 0]; let n = 0; // xx yy zz xy xz yz
       for (const { o } of items) { const M = inv.clone().multiply(o.matrixWorld), a = o.geometry.attributes.position; for (let i = 0; i < a.count; i += 2) { v.fromBufferAttribute(a, i).applyMatrix4(M).sub(hub); C[0] += v.x * v.x; C[1] += v.y * v.y; C[2] += v.z * v.z; C[3] += v.x * v.y; C[4] += v.x * v.z; C[5] += v.y * v.z; n++; } }
@@ -356,13 +408,20 @@ export function createTakeoffSim(root, model, opts = {}) {
       const ys = g.items.map(yOf).sort((a, c) => a - c);
       let cut = Infinity;
       for (let i = 1; i < ys.length; i++) if (ys[i] - ys[i - 1] > 0.4 && ys[ys.length - 1] - ys[0] > 0.8) { cut = (ys[i] + ys[i - 1]) / 2; break; }
-      const c = centroid(g.items), axis = shaftOf(g.items, c, new THREE.Vector3(0, 1, 0));
-      discOf(g.items, c, axis);
+      // Each rotor of a coaxial pair is fitted on its own copies.
+      const up = new THREE.Vector3(0, 1, 0), levels = cut === Infinity ? [g.items] : [g.items.filter(i => yOf(i) <= cut), g.items.filter(i => yOf(i) > cut)];
+      const fit = new Map();
+      for (const items of levels) {
+        const cp = fromCopies(items, up), c = cp?.c ?? centroid(items), axis = cp?.axis ?? shaftOf(items, c, up);
+        discOf(items, c, axis);
+        for (const i of items) fit.set(i, { c, axis });
+      }
       // Coaxial: the upper rotor turns the other way from the lower one.
-      for (const i of g.items) spins.push({ o: i.o, c, axis, dir: dir0 * (yOf(i) > cut ? -1 : 1) * (k % 2 ? -1 : 1), rate: 1 });
+      for (const i of g.items) spins.push({ o: i.o, c: fit.get(i).c, axis: fit.get(i).axis, dir: dir0 * (yOf(i) > cut ? -1 : 1) * (k % 2 ? -1 : 1), rate: 1 });
     });
     if (tails.length) {
-      const c = centroid(tails), axis = shaftOf(tails, c, new THREE.Vector3(0, 0, 1));
+      const side = new THREE.Vector3(0, 0, 1), cp = fromCopies(tails, side);
+      const c = cp?.c ?? centroid(tails), axis = cp?.axis ?? shaftOf(tails, c, side);
       discOf(tails, c, axis);
       for (const i of tails) spins.push({ o: i.o, c, axis, dir: 1, rate: 2 });
     }
