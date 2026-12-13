@@ -1,3 +1,5 @@
+// Shared by the takeoff-NN.test.js shards: each runs every Nth model in its own process, so the
+// suite spreads over the cores (one file took 45 minutes on one core). MODELS=id,id limits it to those models.
 // Every listed fixed-wing asset model has a takeoff scene, with figures the scripted profile can fly
 // and animations that only name objects present in the asset file.
 import { test } from 'node:test';
@@ -33,7 +35,12 @@ const clean = (m, r, kind) => {
   }
 };
 
-for (const m of listed) {
+const only = process.env.MODELS ? new Set(process.env.MODELS.split(',')) : null;
+
+/** Register this shard's tests: every model whose index is shard modulo of, and the general ones on shard 0. */
+export function suite(shard, of) {
+const mine = (_, i) => i % of === shard;
+for (const m of listed.filter(m => !only || only.has(m.id)).filter(mine)) {
   test(`${m.id}: takeoff figures`, () => {
     const t = m.takeoff;
     assert.ok(t, 'no takeoff block');
@@ -129,6 +136,7 @@ for (const m of listed) {
   });
 }
 
+if (shard === 0 && !only) {
 test('conditions: the published case leaves the figures alone, and harder conditions need more runway', () => {
   const m = listed.find(x => x.id === 'b737-300');
   const d = applyConditions(m, DEFAULT_CONDITIONS);
@@ -153,11 +161,12 @@ test('lights by era: none on the Wright Flyer, no strobes before the jet age, a 
   if (by('a320neo')) assert.equal(lightSet(by('a320neo')).strobe, 2);
   if (by('b737-300')) assert.equal(lightSet(by('b737-300')).strobe, 1);
 });
+}
 
 // The circuit: takeoff, a 500 ft left-hand circuit and the landing as one flight. One of each kind of airplane
 // is flown frame by frame (a light airplane, a taildragger, an airliner, the droop-nose Tu-144D, a fixed-gear
 // dive bomber, a flying boat); every one flies the same code.
-for (const id of ['cessna-172s', 'spitfire-ix', 'b747-400', 'tu144d', 'ju87', 'h4']) {
+for (const id of ['cessna-172s', 'spitfire-ix', 'b747-400', 'tu144d', 'ju87', 'h4'].filter(id => !only || only.has(id)).filter(mine)) {
   const m = listed.find(x => x.id === id);
   if (!m) continue;
   test(`${id}: flies a circuit without a jump at either handover, and lands where the landing does`, () => {
@@ -189,4 +198,5 @@ for (const id of ['cessna-172s', 'spitfire-ix', 'b747-400', 'tu144d', 'ju87', 'h
     assert.ok(Math.abs(p.z) < 0.01, 'lands on the centreline');
     assert.ok(D < 40000, `circuit ${(D / 1000).toFixed(1)} km long`);
   });
+}
 }
