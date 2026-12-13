@@ -790,11 +790,12 @@ export function createTakeoffSim(root, model, opts = {}) {
         if (a >= 6.5) { L.tD = L.tN = t; L.h = 0; }
       } else {
         L.pitch = lerp(hoverPitch, 0, smooth(L.tD, L.tD + 1.5, t));
-        if (t - L.tD > 5) L.done = true;
+        if (t - L.tD > 16) L.done = true;
       }
       L.sink = (h0 - L.h) / dt;
       L.x = -L.r;
-      L.rotor = L.tD === null ? 1 : 1 - 0.15 * smooth(L.tD + 1, L.tD + 4, t);
+      // Down and settled, the engines are brought back and the rotor coasts to a stop.
+      L.rotor = L.tD === null ? 1 : 1 - smooth(L.tD + 3, L.tD + 15, t);
       rotors?.turn(dt, L.rotor);
       const wk = windAt(wind, t), wv = wk * KT, air = smooth(8, 20, L.v), clear = L.tD === null ? Math.min(1, L.h / 2) : 0;
       if (wind) {

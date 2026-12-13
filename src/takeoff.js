@@ -179,7 +179,7 @@ function stars() {
  * its shaft; set(k) fades the blades and brings the disc in as the rotor comes up to speed (0..1).
  */
 function rotorBlur(root, rotors) {
-  const discs = [], saved = new Map(), blades = (rotors?.discs ?? []).flatMap(d => d.blades);
+  const discs = [], saved = new Map(), shadow = new Map(), blades = (rotors?.discs ?? []).flatMap(d => d.blades);
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 4, 64, 64, 64);
@@ -201,12 +201,16 @@ function rotorBlur(root, rotors) {
       for (const o of blades) {
         if (!saved.has(o)) { saved.set(o, o.material); o.material = [o.material].flat().map(m => m.clone()); if (!Array.isArray(saved.get(o))) o.material = o.material[0]; }
         for (const m of [o.material].flat()) { m.transparent = k > 0; m.opacity = 1 - 0.92 * k; m.depthWrite = k < 0.5; }
+        // A blurred rotor casts no blade shadows, only the faint shade of its disc (none here).
+        if (!shadow.has(o)) shadow.set(o, o.castShadow);
+        o.castShadow = shadow.get(o) && k < 0.3;
       }
       for (const disc of discs) { disc.visible = k > 0.02; disc.material.opacity = 0.3 * k; }
     },
     dispose() {
       for (const [o, m] of saved) { [o.material].flat().forEach(x => x.dispose()); o.material = m; }
-      saved.clear();
+      for (const [o, c] of shadow) o.castShadow = c;
+      saved.clear(); shadow.clear();
       for (const disc of discs) { root.remove(disc); disc.geometry.dispose(); disc.material.dispose(); }
       ring.dispose();
     },
@@ -580,7 +584,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     if (kind === 'circuit' && sim.part === 'pattern') return sim.s.leg;
     if (kind === 'landing' || (kind === 'circuit' && sim.part === 'landing')) {
       const l = sim.s;
-      if (heli) return l.tD !== null ? (l.t - l.tD < 2 ? 'Touchdown' : 'Landed') : l.tH !== null ? (l.t - l.tH < 3 ? 'Hover' : 'Set down') : l.tF !== null ? 'Slowing to the hover' : kind === 'circuit' ? 'Final' : 'Approach';
+      if (heli) return l.tD !== null ? (l.t - l.tD < 2 ? 'Touchdown' : l.t - l.tD < 3 ? 'Landed' : l.rotor > 0.01 ? 'Rotor run-down' : 'Stopped') : l.tH !== null ? (l.t - l.tH < 3 ? 'Hover' : 'Set down') : l.tF !== null ? 'Slowing to the hover' : kind === 'circuit' ? 'Final' : 'Approach';
       if (water && l.tD !== null) return l.tN === null ? 'On the step' : l.v > 0 ? 'Off the step' : 'Afloat';
       return l.tD === null ? (l.tF === null ? (kind === 'circuit' ? 'Final' : 'Approach') : 'Flare') : l.tN === null ? 'Touchdown' : l.v > 0 ? 'Rollout' : 'Stopped';
     }
