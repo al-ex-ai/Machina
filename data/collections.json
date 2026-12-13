@@ -62,13 +62,15 @@
   {
     "id": "soviet",
     "label": "Soviet designs",
-    "description": "Tupolev, Ilyushin and Antonov.",
+    "description": "Tupolev, Ilyushin, Antonov, Mil and Kamov.",
     "ids": [
       "tu134",
       "il76",
       "an225",
       "tu154b",
-      "tu144d"
+      "tu144d",
+      "mi24",
+      "ka50"
     ]
   },
   {
@@ -109,6 +111,20 @@
       "ju52",
       "l1049h",
       "dc3"
+    ]
+  },
+  {
+    "id": "seaplanes",
+    "label": "Flying boats and floatplanes",
+    "description": "From the Schneider Trophy racers to the H-4, every machine here takes off from the water.",
+    "ids": [
+      "s6b",
+      "mc72",
+      "pby",
+      "hu16",
+      "b314",
+      "dox",
+      "h4"
     ]
   }
 ]

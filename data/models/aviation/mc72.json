@@ -1,0 +1,1204 @@
+{
+  "id": "mc72",
+  "name": "Macchi-Castoldi M.C.72",
+  "category": "aviation",
+  "class": "seaplanes",
+  "builder": "asset",
+  "summary": "Built to win the 1931 Schneider Trophy, it missed the race but went on to set a speed record that still stands for piston-engined seaplanes: 709 km/h on 23 October 1934. Two V-12s coupled nose to tail drove a pair of contra-rotating propellers, which cancelled the torque that would otherwise dig one float into the water.",
+  "specs": {
+    "manufacturer": "Macchi",
+    "country": [
+      "Italy"
+    ],
+    "role": "Racing seaplane",
+    "first_flight": 1931,
+    "length_m": 8.32,
+    "wingspan_m": 9.48,
+    "mtow_kg": 3031,
+    "max_speed_kmh": 709.2,
+    "engine_count": 1,
+    "engine_type": "Fiat AS.6 24-cylinder coupled V-12, 2,851 hp",
+    "crew": 1
+  },
+  "takeoff": {
+    "vr_kt": 100,
+    "roll_m": 1800,
+    "flaps": 0,
+    "pitch_deg": 6,
+    "climb_deg": 4,
+    "rpm": 3300,
+    "note": "Approximate",
+    "cockpit": {
+      "still": {
+        "throttle": "the package draws no throttle lever in the cockpit, so there is nothing to move"
+      }
+    },
+    "water": {
+      "draft_m": 0.5,
+      "hump_deg": 7,
+      "step_deg": 3,
+      "wet": [
+        "pontoons",
+        "struts"
+      ]
+    }
+  },
+  "landing": {
+    "vapp_kt": 110,
+    "roll_m": 800,
+    "flaps": 0,
+    "note": "Approximate"
+  },
+  "sources": [
+    {
+      "label": "Wikipedia: Macchi M.C.72",
+      "url": "https://en.wikipedia.org/wiki/Macchi_M.C.72"
+    }
+  ],
+  "asset": {
+    "path": "assets/aircraft/mc72",
+    "license": "GPL-2.0",
+    "author": "Vespasiano, Emmanuel Baranger and Patrizio Mellis",
+    "source": "https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2020/Macchi-Castoldi-MC72.zip",
+    "fallback": {
+      "id": "fuselage",
+      "label": "Fuselage",
+      "system": "structure"
+    },
+    "hide": [
+      "/^HDR/",
+      "/^prop(blur|disc)/"
+    ],
+    "parts": [
+      {
+        "id": "pontoons",
+        "label": "Floats",
+        "system": "hull",
+        "match": [
+          "floteurs",
+          "sousfloteurs"
+        ]
+      },
+      {
+        "id": "struts",
+        "label": "Float struts and bracing wires",
+        "system": "structure",
+        "match": [
+          "poteau",
+          "cables",
+          "appuis"
+        ]
+      },
+      {
+        "id": "wings",
+        "label": "Wing",
+        "system": "surfaces",
+        "match": [
+          "aile"
+        ]
+      },
+      {
+        "id": "ailerons",
+        "label": "Ailerons",
+        "system": "controls",
+        "match": [
+          "aileronG",
+          "aileronD"
+        ],
+        "split": 2,
+        "sides": true
+      },
+      {
+        "id": "tail",
+        "label": "Stabilizer",
+        "system": "surfaces",
+        "match": [
+          "aile2"
+        ]
+      },
+      {
+        "id": "elevators",
+        "label": "Elevators",
+        "system": "controls",
+        "match": [
+          "profondeur"
+        ]
+      },
+      {
+        "id": "rudder",
+        "label": "Rudder",
+        "system": "controls",
+        "match": [
+          "direction"
+        ]
+      },
+      {
+        "id": "propellers",
+        "label": "Contra-rotating propellers",
+        "system": "propulsion",
+        "match": [
+          "helice1",
+          "helice2",
+          "bol1",
+          "bol2"
+        ]
+      },
+      {
+        "id": "radiators",
+        "label": "Exhausts and surface radiators",
+        "system": "propulsion",
+        "match": [
+          "echappe"
+        ]
+      },
+      {
+        "id": "windows",
+        "label": "Windscreen",
+        "system": "glazing",
+        "match": [
+          "vitres",
+          "tourvitre"
+        ]
+      }
+    ],
+    "files": [
+      {
+        "file": "Models/mc72.ac",
+        "groups": {
+          "HeliceComplete1": [
+            "propdisc1",
+            "propblur1",
+            "helice1",
+            "bol1"
+          ],
+          "HeliceComplete2": [
+            "propdisc2",
+            "propblur2",
+            "helice2",
+            "bol2"
+          ]
+        },
+        "anim": [
+          {
+            "type": "spin",
+            "objects": [
+              "HeliceComplete1"
+            ],
+            "prop": "engines/engine[0]/rpm",
+            "factor": 1,
+            "origin": [
+              -3.285,
+              0.53,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "spin",
+            "objects": [
+              "HeliceComplete2"
+            ],
+            "prop": "engines/engine[1]/rpm",
+            "factor": 1,
+            "origin": [
+              -3.583,
+              0.53,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "profondeur"
+            ],
+            "prop": "surface-positions/elevator-pos-norm",
+            "factor": 15,
+            "origin": [
+              3.696,
+              0.539,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "direction"
+            ],
+            "prop": "surface-positions/rudder-pos-norm",
+            "factor": -15,
+            "origin": [
+              3.626,
+              0.811,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Interior/interior.ac",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "translate",
+            "objects": [
+              "pedaleG"
+            ],
+            "prop": "surface-positions/rudder-pos-norm",
+            "factor": 0.04,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "pedaleD"
+            ],
+            "prop": "surface-positions/rudder-pos-norm",
+            "factor": -0.04,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Interior/Panel/panel.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0.296,
+              "y": 0,
+              "z": 0.703
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/alt/alt.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0.296,
+              "y": 0,
+              "z": 0.703
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.003,
+              "y": -0.076,
+              "z": 0.076
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "alt-Needle1"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.36,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "alt-Needle2"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.036,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "alt-Needle3"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.0036,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/Speed/airspeed.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0.296,
+              "y": 0,
+              "z": 0.703
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.005,
+              "y": 0,
+              "z": 0.007
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                53.99,
+                25
+              ],
+              [
+                107.99,
+                77
+              ],
+              [
+                161.98,
+                155
+              ],
+              [
+                215.98,
+                205
+              ],
+              [
+                269.97,
+                257
+              ],
+              [
+                323.97,
+                283
+              ],
+              [
+                377.97,
+                335
+              ],
+              [
+                404.96,
+                360
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/Rpm/tachimeter.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0.296,
+              "y": 0,
+              "z": 0.703
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.004,
+              "y": -0.082,
+              "z": 0.006
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "engines/engine[0]/rpm",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                40
+              ],
+              [
+                1000,
+                80
+              ],
+              [
+                1500,
+                118
+              ],
+              [
+                2000,
+                155
+              ],
+              [
+                2500,
+                192
+              ],
+              [
+                3000,
+                229
+              ],
+              [
+                3500,
+                268
+              ],
+              [
+                4000,
+                310
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/Rpm/tachimeter.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0.296,
+              "y": 0,
+              "z": 0.703
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.004,
+              "y": 0.082,
+              "z": 0.006
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "engines/engine[1]/rpm",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                40
+              ],
+              [
+                1000,
+                80
+              ],
+              [
+                1500,
+                118
+              ],
+              [
+                2000,
+                155
+              ],
+              [
+                2500,
+                192
+              ],
+              [
+                3000,
+                229
+              ],
+              [
+                3500,
+                268
+              ],
+              [
+                4000,
+                310
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/Turn/turn.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0.296,
+              "y": 0,
+              "z": 0.703
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.001,
+              "y": 0,
+              "z": 0.072
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "ball"
+            ],
+            "prop": "instrumentation/slip-skid-ball/indicated-slip-skid",
+            "table": [
+              [
+                -1.1,
+                22
+              ],
+              [
+                1.1,
+                -22
+              ]
+            ],
+            "origin": [
+              0.0004,
+              -0.1081,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/fuel/fuel.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0.296,
+              "y": 0,
+              "z": 0.703
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.0013,
+              "y": 0.158,
+              "z": -0.03237
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/psi/oil/oil.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0.296,
+              "y": 0,
+              "z": 0.703
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00344,
+              "y": 0.149,
+              "z": 0.0136
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "engines/engine[0]/oil-pressure-psi",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                20,
+                46
+              ],
+              [
+                40,
+                91
+              ],
+              [
+                60,
+                136
+              ],
+              [
+                80,
+                182
+              ],
+              [
+                100,
+                226
+              ],
+              [
+                120,
+                272
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/temp/oil/oil.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0.296,
+              "y": 0,
+              "z": 0.703
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.0036,
+              "y": -0.13125,
+              "z": -0.0285
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "engines/engine/oil-temperature-degf",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                50,
+                29
+              ],
+              [
+                68,
+                56
+              ],
+              [
+                86,
+                84
+              ],
+              [
+                104,
+                111
+              ],
+              [
+                122,
+                136
+              ],
+              [
+                140,
+                161
+              ],
+              [
+                158,
+                187
+              ],
+              [
+                176,
+                214
+              ],
+              [
+                194,
+                241
+              ],
+              [
+                212,
+                268
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/temp/water/water.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0.296,
+              "y": 0,
+              "z": 0.703
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00341,
+              "y": -0.16436,
+              "z": 0.00548
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "engines/engine[0]/egt-degf",
+            "table": [
+              [
+                -122,
+                -34
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                122,
+                19
+              ],
+              [
+                212,
+                41
+              ],
+              [
+                302,
+                67
+              ]
+            ],
+            "origin": [
+              0.0016,
+              -0.0125,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/voltmeter/voltmeter.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0.296,
+              "y": 0,
+              "z": 0.703
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": -0.13156,
+              "z": 0.04534
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Pilot/ww1_pilot_old.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 0.519,
+              "y": 0.022,
+              "z": 0.056
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        },
+        "groups": {
+          "AnimeTete": [
+            "lunettes",
+            "lunettesTr",
+            "tete"
+          ],
+          "AnimeLunettes": [
+            "lunettes",
+            "lunettesTr"
+          ]
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeLunettes"
+            ],
+            "prop": "instrumentation/doors/crew/position-norm",
+            "factor": 45,
+            "origin": [
+              0.251,
+              0.816,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/elevator",
+            "factor": -15,
+            "origin": [
+              0.295,
+              0.625,
+              0.019
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -25,
+            "origin": [
+              0.295,
+              0.625,
+              0.019
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "surface-positions/left-aileron-pos-norm",
+            "factor": -10,
+            "origin": [
+              0.295,
+              0.625,
+              0.019
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
+      }
+    ],
+    "recolor": {
+      "textures": [
+        "Models/texture.webp"
+      ],
+      "hue": [
+        345,
+        15
+      ]
+    }
+  }
+}

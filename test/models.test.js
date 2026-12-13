@@ -89,7 +89,8 @@ for (const m of models.filter(x => x.asset)) {
     const size = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3());
     const exp = expectedSize(m);
     const tol = a.verify?.tolerance ?? {};
-    for (const [axis, got, want] of [['length', size.x, exp.length], ['width', size.z, exp.width], ['height', size.y, exp.height]]) {
+    // A figure the sources do not publish (the M.C.72's height) is not compared.
+    for (const [axis, got, want] of [['length', size.x, exp.length], ['width', size.z, exp.width], ['height', size.y, exp.height]].filter(([, , w]) => w)) {
       const limit = tol[axis] ?? TOLERANCE;
       const err = Math.abs(got - want) / want;
       assert.ok(err <= limit, `${axis} ${got.toFixed(2)} m vs ${want} m (${(err * 100).toFixed(1)}% off, limit ${limit * 100}%)`);

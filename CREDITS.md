@@ -53,6 +53,9 @@ Machina's own code is MIT licensed (see `LICENSE`). Third-party files keep their
 | Dornier Do X model and textures (author line painted out) | `assets/aircraft/dox/` | Emmanuel Baranger and Marc Kraus | GPL-2.0 |
 | Boeing 314 Clipper model and textures (airline titles, flags, registration and logos painted out) | `assets/aircraft/b314/` | FlightGear Boeing 314 contributors | GPL-2.0 |
 | Consolidated PBY Catalina model and textures (civil-protection titles, emblem, registration and flags painted out) | `assets/aircraft/pby/` | Gerard Robin, Ron Jensen and the grtux hangar team | GPL-2.0 |
+| Grumman HU-16 Albatross model and textures (airline titles, registrations and flags painted out) | `assets/aircraft/hu16/` | ePilot | GPL-2.0 |
+| Supermarine S.6B model and textures (racing numbers and serials painted out) | `assets/aircraft/s6b/` | Laurent Hayvel, Emmanuel Baranger and Pierre Geoffroy | GPL-2.0 |
+| Macchi-Castoldi M.C.72 model and textures (serials and national markings painted out) | `assets/aircraft/mc72/` | Vespasiano, Emmanuel Baranger and Patrizio Mellis | GPL-2.0 |
 | Bell UH-1H Iroquois model and textures (nose art painted out) | `assets/aircraft/uh1/` | Emmanuel Baranger, Simon Lister, Maik Justus and StuartC | GPL-2.0 |
 | Sikorsky UH-60 Black Hawk model and textures | `assets/aircraft/uh60/` | Emmanuel Baranger and Detlef Faber | GPL-2.0 |
 | Mil Mi-24V Hind model and textures (national markings painted out) | `assets/aircraft/mi24/` | Emmanuel Baranger and Sergei Solyshko | GPL-2.0 |

@@ -533,7 +533,7 @@ function renderModel(id, partId) {
         </aside>
         <section class="stage" id="stage" aria-label="3D view of ${esc(m.name)}. Select parts from the part tree, or turn on the Select tool and click them in the view.">
           <div class="hud-top">
-            <div class="readout"><span>${esc(code(m))}</span><span>L <b>${m.specs.length_m}</b> m</span><span>${widthLabel(m) === 'span' ? 'S' : 'W'} <b>${widthOf(m)}</b> m</span><span>H <b>${m.specs.height_m}</b> m</span></div>
+            <div class="readout"><span>${esc(code(m))}</span><span>L <b>${m.specs.length_m}</b> m</span><span>${widthLabel(m) === 'span' ? 'S' : 'W'} <b>${widthOf(m)}</b> m</span>${m.specs.height_m ? `<span>H <b>${m.specs.height_m}</b> m</span>` : ''}</div>
             <div class="stepper">
               <a class="icon-btn" href="#/compare/${esc(m.id)}" title="Compare with other models" aria-label="Compare ${esc(m.name)} with other models">${icon('compare', 16)}</a>
               <a class="icon-btn" href="#/m/${esc(prev.id)}" title="Previous:${esc(prev.name)}" aria-label="Previous model"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></a>
@@ -801,9 +801,9 @@ function specRows(m) {
 function sizeBadge(m) {
   const size = viewer?.modelSize();
   if (!size) return '';
-  const want = { length: m.specs.length_m, [widthLabel(m) === 'span' ? 'span' : widthLabel(m)]: widthOf(m), height: m.specs.height_m };
-  const got = [size.x, size.z, size.y];
-  const off = Object.entries(want).map(([k, w], i) => [k, (got[i] - w) / w]).filter(([, e]) => Math.abs(e) > 0.02);
+  // A figure the sources do not publish (the M.C.72's height) is not compared.
+  const want = [['length', m.specs.length_m, size.x], [widthLabel(m) === 'span' ? 'span' : widthLabel(m), widthOf(m), size.z], ['height', m.specs.height_m, size.y]].filter(([, w]) => w);
+  const off = want.map(([k, w, got]) => [k, (got - w) / w]).filter(([, e]) => Math.abs(e) > 0.02);
   const measured = `Measured ${size.x.toFixed(2)} × ${size.z.toFixed(2)} × ${size.y.toFixed(2)} m`;
   if (!off.length) return `<span class="verified" title="${measured}">● Size matches published specs</span>`;
   const txt = off.map(([k, e]) => `${k} ${Math.abs(e * 100).toFixed(0)}% ${e > 0 ? 'over' : 'under'}`).join(', ');
@@ -843,7 +843,7 @@ const statTiles = m => {
   return `<div class="tiles">
     <div class="tile"><span>Length</span><b>${m.specs.length_m}<i>m</i></b></div>
     <div class="tile"><span>${wl === 'span' ? 'Span' : wl === 'rotor' ? 'Rotor' : 'Width'}</span><b>${w}<i>m</i></b></div>
-    <div class="tile"><span>Height</span><b>${m.specs.height_m}<i>m</i></b></div>
+    ${m.specs.height_m ? `<div class="tile"><span>Height</span><b>${m.specs.height_m}<i>m</i></b></div>` : ''}
   </div>`;
 };
 

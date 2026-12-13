@@ -52,15 +52,23 @@ function dot() {
  */
 export function hullOf(root) {
   root.updateMatrixWorld(true);
-  const inv = root.matrixWorld.clone().invert(), box = new THREE.Box3(), floats = new THREE.Box3(), v = new THREE.Vector3();
+  const inv = root.matrixWorld.clone().invert(), box = new THREE.Box3(), floats = new THREE.Box3(), v = new THREE.Vector3(), low = [];
   root.traverse(o => {
     if (!o.isMesh) return;
     let p = o; while (p && !p.userData.part) p = p.parent;
     if (p?.userData.system !== 'hull') return;
     const M = inv.clone().multiply(o.matrixWorld), a = o.geometry.attributes.position;
-    for (let i = 0; i < a.count; i++) (/float/.test(p.userData.id) ? floats : box).expandByPoint(v.fromBufferAttribute(a, i).applyMatrix4(M));
+    const isFloat = /float/.test(p.userData.id);
+    for (let i = 0; i < a.count; i++) {
+      v.fromBufferAttribute(a, i).applyMatrix4(M);
+      (isFloat ? floats : box).expandByPoint(v);
+      if (!isFloat) low.push(v.y, v.z);
+    }
   });
-  return { box, floats: floats.isEmpty() ? null : floats, beam: box.isEmpty() ? 3 : box.max.z - box.min.z };
+  // The beam is taken where the hull meets the water: a package may draw the wing in the same mesh (the Albatross).
+  let zMin = Infinity, zMax = -Infinity;
+  for (let i = 0; i < low.length; i += 2) if (low[i] < box.min.y + 1.2) { zMin = Math.min(zMin, low[i + 1]); zMax = Math.max(zMax, low[i + 1]); }
+  return { box, floats: floats.isEmpty() ? null : floats, beam: box.isEmpty() ? 3 : zMax - zMin };
 }
 
 /**
