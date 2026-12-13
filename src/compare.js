@@ -478,13 +478,17 @@ export function createCompare(ctx) {
   function headerHTML() {
     const listed = ctx.models();
     const chosen = new Set(current.sel.map(m => m.id));
-    const byClass = [...listed].sort((a, b) => ctx.classRank(a) - ctx.classRank(b) || a.name.localeCompare(b.name));
+    // The class of the first model picked leads the list, open; every other class folds to a header with a count.
+    const lead = current.sel[0] && ctx.classLabel(current.sel[0]);
+    const rank = m => (lead && ctx.classLabel(m) === lead ? -1 : ctx.classRank(m));
+    const byClass = [...listed].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
     const suggested = presets();
     const chips = current.all ? `<span class="cmp-chip"><span class="dot" style="background:var(--ink)"></span>All ${listed.length} models<a class="x" href="${hrefFor([], { tab: 'lineup' })}" aria-label="Clear the line-up">×</a></span>`
       : current.sel.map(m => `<span class="cmp-chip"><button type="button" class="cmp-chip-name" data-cmp-select="${esc(m.id)}" aria-pressed="false" title="Select in the view"><span class="dot" style="background:${colorOf(m)}"></span>${esc(m.name)}</button><a class="x" href="${hrefFor(current.sel.filter(x => x !== m).map(x => x.id))}" aria-label="Remove ${esc(m.name)}">×</a></span>`).join('');
     const add = !current.all && current.sel.length < MAX ? pickerHTML({
       name: 'cmp-add', action: true, label: 'Add a model to compare', placeholder: current.sel.length ? 'Add a model' : 'Pick a model',
       options: byClass.filter(m => !chosen.has(m.id)).map(m => ({ value: m.id, label: m.name, group: ctx.classLabel(m) })),
+      fold: true, open: lead ? [lead] : [],
     }) : '';
     const sets = pickerHTML({
       name: 'cmp-sets', action: true, label: 'Suggested sets', placeholder: 'Suggested sets', align: 'end',

@@ -446,26 +446,95 @@ async function renderHistory() {
   document.title = 'History · Machina';
   const h = state.history ??= await fetch('./data/history.json').then(r => r.json());
   if (parseRoute().name !== 'history') return;
-  // Compact by design: newest first, one line per entry, only the latest open, so the
-  // page stays about one screen long however many milestones are added.
+  // Built to stay easy to read as it grows: newest first, grouped by month with only the latest month and
+  // its latest entry open, a strip to jump between months, and a search over every change that opens and
+  // marks what it finds.
   const entries = [...h.entries].reverse();
+  const months = [];
+  for (const e of entries) {
+    const key = e.date.slice(0, 7);
+    if (months.at(-1)?.key !== key) months.push({ key, label: new Date(`${key}-15T12:00:00Z`).toLocaleDateString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }), entries: [] });
+    months.at(-1).entries.push(e);
+  }
+  const day = d => new Date(`${d}T12:00:00Z`).toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const changes = es => es.reduce((n, e) => n + e.items.length, 0);
+  const total = changes(entries);
   $('#page').innerHTML = `<div class="page history">
     <div class="hist-top">
       <div><span class="label">Project</span><h1>History</h1><p class="sub">${esc(h.intro)}</p></div>
       <aside class="hist-next"><span class="label">Next</span><ul>${h.next.map(i => `<li>${esc(i)}</li>`).join('')}</ul></aside>
     </div>
-    <div class="hist-list">${entries.map((e, k) => `
-      <details class="hist-item"${k === 0 ? ' open' : ''}>
-        <summary>
-          <time datetime="${esc(e.date)}">${esc(e.date.slice(5))}</time>
-          <span class="hist-title">${esc(e.title)}</span>
-          ${e.tag ? `<span class="tl-tag">${esc(e.tag)}</span>` : ''}
-          <span class="hist-n">${e.items.length}</span>
-        </summary>
-        <ul>${e.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-      </details>`).join('')}
+    <div class="hist-tools">
+      <input class="search" id="hist-q" type="search" placeholder="Search ${total} changes" aria-label="Search the history" autocomplete="off">
+      <nav class="hist-months" aria-label="Months">${months.map(m => `<button type="button" class="hist-jump" data-hist-jump="${m.key}">${esc(m.label)}<span>${m.entries.length}</span></button>`).join('')}</nav>
+      <button type="button" class="pick-btn" id="hist-all">Expand all</button>
     </div>
+    <p class="hist-status label" id="hist-status" aria-live="polite" hidden></p>
+    ${months.map((m, mi) => `
+    <details class="hist-month" id="hist-${m.key}"${mi === 0 ? ' open' : ''}>
+      <summary><h2>${esc(m.label)}</h2><span class="hist-n">${m.entries.length} milestone${m.entries.length === 1 ? '' : 's'} · ${changes(m.entries)} changes</span></summary>
+      <div class="hist-list">${m.entries.map((e, k) => `
+        <details class="hist-item"${mi === 0 && k === 0 ? ' open' : ''}>
+          <summary>
+            <time datetime="${esc(e.date)}">${esc(day(e.date))}</time>
+            <span class="hist-title">${esc(e.title)}</span>
+            ${e.tag ? `<span class="tl-tag">${esc(e.tag)}</span>` : ''}
+            <span class="hist-n">${e.items.length}</span>
+          </summary>
+          <ul>${e.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+        </details>`).join('')}
+      </div>
+    </details>`).join('')}
   </div>`;
+
+  const page = $('#page'), monthEls = [...page.querySelectorAll('.hist-month')], itemEls = [...page.querySelectorAll('.hist-item')];
+  const status = $('#hist-status'), allBtn = $('#hist-all');
+  const initial = new Map([...monthEls, ...itemEls].map(d => [d, d.open]));
+  const setAll = open => { for (const d of [...monthEls, ...itemEls]) d.open = open; };
+  allBtn.addEventListener('click', () => {
+    const open = allBtn.textContent === 'Expand all';
+    setAll(open);
+    allBtn.textContent = open ? 'Collapse all' : 'Expand all';
+  });
+  for (const b of page.querySelectorAll('[data-hist-jump]')) b.addEventListener('click', () => {
+    const d = $(`#hist-${b.dataset.histJump}`);
+    d.open = true;
+    d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  const mark = (text, q) => {
+    if (!q) return esc(text);
+    const lo = text.toLowerCase(); let out = '', i = 0, j;
+    while ((j = lo.indexOf(q, i)) >= 0) { out += `${esc(text.slice(i, j))}<mark>${esc(text.slice(j, j + q.length))}</mark>`; i = j + q.length; }
+    return out + esc(text.slice(i));
+  };
+  $('#hist-q').addEventListener('input', ev => {
+    const q = ev.target.value.trim().toLowerCase();
+    let hits = 0, shown = 0;
+    itemEls.forEach((d, n) => {
+      const e = entries[n], titleHit = !!q && e.title.toLowerCase().includes(q);
+      d.querySelector('.hist-title').innerHTML = mark(e.title, q);
+      const lis = d.querySelectorAll('li');
+      let any = titleHit;
+      e.items.forEach((t, k) => {
+        const hit = !q || titleHit || t.toLowerCase().includes(q);
+        lis[k].hidden = !hit;
+        lis[k].innerHTML = mark(t, q);
+        if (q && t.toLowerCase().includes(q)) hits++;
+        any ||= hit && !!q;
+      });
+      d.hidden = !!q && !any;
+      if (q) { d.open = any; if (any) shown++; }
+    });
+    for (const m of monthEls) {
+      const vis = [...m.querySelectorAll('.hist-item')].some(d => !d.hidden);
+      m.hidden = !vis;
+      if (q) m.open = vis;
+    }
+    for (const b of page.querySelectorAll('[data-hist-jump]')) b.hidden = $(`#hist-${b.dataset.histJump}`).hidden;
+    if (!q) { for (const [d, o] of initial) d.open = o; allBtn.textContent = 'Expand all'; }
+    status.hidden = !q;
+    status.textContent = shown ? `${hits} change${hits === 1 ? '' : 's'} in ${shown} milestone${shown === 1 ? '' : 's'}` : 'Nothing matches';
+  });
 }
 
 /** A category page is Browse with the category fixed. */

@@ -4,6 +4,8 @@
 //
 // Keyboard: Enter, Space or the arrow keys open it; arrows, Home and End move; Enter or Space
 // choose; Escape closes and returns focus to the button; Tab closes.
+// A folding picker (o.fold) shows its groups as headers that open and close (Enter, Space, or the
+// right and left arrows on a header); only the groups in o.open start open.
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const CHEVRON = '<svg class="pick-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -20,15 +22,26 @@ let uid = 0;
  * @param {boolean} [o.disabled]
  * @param {boolean} [o.action] an action menu: the button keeps its placeholder after a choice
  * @param {'start'|'end'} [o.align] which edge of the button the list lines up with
+ * @param {boolean} [o.fold] groups fold: a header with a count that opens and closes its options
+ * @param {string[]} [o.open] the groups a folding picker starts with open
  */
 export function pickerHTML(o) {
   const id = `pick-${++uid}`;
   const cur = o.options.find(x => x.value === o.value);
   const shown = o.action || !cur ? o.placeholder ?? '' : cur.label;
   let group = null;
+  const counts = new Map();
+  for (const x of o.options) if (x.group) counts.set(x.group, (counts.get(x.group) ?? 0) + 1);
+  const isOpen = g => !o.fold || !g || (o.open ?? []).includes(g);
   const items = o.options.map(x => {
-    const head = x.group && x.group !== group ? `<li class="pick-group" role="presentation">${esc((group = x.group))}</li>` : '';
-    return `${head}<li role="option" id="${id}-${esc(x.value)}" data-value="${esc(x.value)}" tabindex="-1" aria-selected="${!o.action && x.value === o.value}">${esc(x.label)}${x.hint ? `<span class="pick-hint">${esc(x.hint)}</span>` : ''}</li>`;
+    let head = '';
+    if (x.group && x.group !== group) {
+      group = x.group;
+      head = o.fold
+        ? `<li class="pick-group pick-fold" role="option" data-group="${esc(group)}" tabindex="-1" aria-expanded="${isOpen(group)}" aria-selected="false"><span>${esc(group)}</span><span class="pick-hint">${counts.get(group)}</span></li>`
+        : `<li class="pick-group" role="presentation">${esc(group)}</li>`;
+    }
+    return `${head}<li role="option" id="${id}-${esc(x.value)}" data-value="${esc(x.value)}"${o.fold && x.group ? ` data-in="${esc(x.group)}"` : ''} tabindex="-1" aria-selected="${!o.action && x.value === o.value}"${isOpen(x.group) ? '' : ' hidden'}>${esc(x.label)}${x.hint ? `<span class="pick-hint">${esc(x.hint)}</span>` : ''}</li>`;
   }).join('');
   return `<div class="pick${o.action ? ' pick-action' : ''}" data-pick="${esc(o.name)}" data-value="${esc(o.value ?? '')}">
     <button type="button" class="pick-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}" aria-label="${esc(o.label)}"${o.disabled ? ' disabled' : ''}>
@@ -38,7 +51,14 @@ export function pickerHTML(o) {
   </div>`;
 }
 
-const options = pick => [...pick.querySelectorAll('[role="option"]')];
+const options = pick => [...pick.querySelectorAll('[role="option"]:not([hidden])')];
+
+/** Open or close one group of a folding picker, keeping focus on its header. */
+function fold(pick, head, show = head.getAttribute('aria-expanded') !== 'true') {
+  head.setAttribute('aria-expanded', String(show));
+  for (const x of pick.querySelectorAll('[data-in]')) if (x.dataset.in === head.dataset.group) x.hidden = !show;
+  head.focus({ preventScroll: true });
+}
 
 function open(pick) {
   closeAll(pick);
@@ -49,7 +69,7 @@ function open(pick) {
   // Open upward when there is no room below.
   const r = pick.getBoundingClientRect();
   list.classList.toggle('pick-up', innerHeight - r.bottom < Math.min(list.scrollHeight, 320) + 12 && r.top > innerHeight - r.bottom);
-  const sel = options(pick).find(x => x.getAttribute('aria-selected') === 'true') ?? options(pick)[0];
+  const sel = options(pick).find(x => x.getAttribute('aria-selected') === 'true') ?? options(pick).find(x => !x.dataset.group) ?? options(pick)[0];
   sel?.focus({ preventScroll: true });
   sel?.scrollIntoView({ block: 'nearest' });
 }
@@ -66,6 +86,7 @@ function closeAll(except) {
 }
 
 function choose(pick, opt) {
+  if (opt.dataset.group != null) { fold(pick, opt); return; }
   const value = opt.dataset.value;
   if (!pick.classList.contains('pick-action')) {
     pick.dataset.value = value;
@@ -108,6 +129,7 @@ export function installPickers() {
     else if (e.key === 'Home') move(0);
     else if (e.key === 'End') move(list.length - 1);
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i >= 0) choose(pick, list[i]); }
+    else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.dataset.group != null) { e.preventDefault(); fold(pick, e.target, e.key === 'ArrowRight'); }
     else if (e.key === 'Escape') { e.preventDefault(); close(pick, true); }
     else if (e.key === 'Tab') close(pick);
   });
