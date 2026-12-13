@@ -301,6 +301,29 @@ export function createTakeoffSim(root, model, opts = {}) {
       for (const { o } of items) { const M = inv.clone().multiply(o.matrixWorld), a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { c.add(v.fromBufferAttribute(a, i).applyMatrix4(M)); n++; } }
       return n ? c.divideScalar(n) : c;
     };
+    // The shaft: the normal of the plane the blades sweep (a mast is often tilted, the S-64's forward and its tail
+    // rotor canted), from the spread of the rotor's vertices about its hub. A two-blade rotor spans only a line,
+    // which leaves its plane open: it keeps the given axis.
+    const shaftOf = (items, hub, given) => {
+      const C = [0, 0, 0, 0, 0, 0]; let n = 0; // xx yy zz xy xz yz
+      for (const { o } of items) { const M = inv.clone().multiply(o.matrixWorld), a = o.geometry.attributes.position; for (let i = 0; i < a.count; i += 2) { v.fromBufferAttribute(a, i).applyMatrix4(M).sub(hub); C[0] += v.x * v.x; C[1] += v.y * v.y; C[2] += v.z * v.z; C[3] += v.x * v.y; C[4] += v.x * v.z; C[5] += v.y * v.z; n++; } }
+      if (!n) return given.clone();
+      const A = [[C[0], C[3], C[4]], [C[3], C[1], C[5]], [C[4], C[5], C[2]]], V = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+      // Jacobi rotations: A becomes diagonal (the eigenvalues), V holds the eigenvectors in its columns.
+      for (let sweep = 0; sweep < 30; sweep++) for (const [p, q] of [[0, 1], [0, 2], [1, 2]]) {
+        if (Math.abs(A[p][q]) < 1e-12) continue;
+        const th = 0.5 * Math.atan2(2 * A[p][q], A[q][q] - A[p][p]), cs = Math.cos(th), sn = Math.sin(th);
+        for (let k = 0; k < 3; k++) { const akp = A[k][p], akq = A[k][q]; A[k][p] = cs * akp - sn * akq; A[k][q] = sn * akp + cs * akq; }
+        for (let k = 0; k < 3; k++) { const apk = A[p][k], aqk = A[q][k]; A[p][k] = cs * apk - sn * aqk; A[q][k] = sn * apk + cs * aqk; }
+        for (let k = 0; k < 3; k++) { const vkp = V[k][p], vkq = V[k][q]; V[k][p] = cs * vkp - sn * vkq; V[k][q] = sn * vkp + cs * vkq; }
+      }
+      const ev = [0, 1, 2].map(k => ({ l: A[k][k], d: new THREE.Vector3(V[0][k], V[1][k], V[2][k]) })).sort((p, q) => q.l - p.l);
+      if (ev[1].l < 0.15 * ev[0].l) return given.clone();
+      const d = ev[2].d.normalize();
+      // Within 25 degrees of the given axis, or it is not the shaft this rotor turns on.
+      if (Math.abs(d.dot(given)) < Math.cos(THREE.MathUtils.degToRad(25))) return given.clone();
+      return d.dot(given) < 0 ? d.negate() : d;
+    };
     // One group per rotor part, its hub the middle of the part (blades lie evenly round it); a rotor head filed
     // apart from its blades (the Ka-50, the Black Hawk) joins the blades whose hub it sits on.
     const groups = [];
@@ -325,13 +348,13 @@ export function createTakeoffSim(root, model, opts = {}) {
       const ys = g.items.map(yOf).sort((a, c) => a - c);
       let cut = Infinity;
       for (let i = 1; i < ys.length; i++) if (ys[i] - ys[i - 1] > 0.4 && ys[ys.length - 1] - ys[0] > 0.8) { cut = (ys[i] + ys[i - 1]) / 2; break; }
-      const c = new THREE.Vector3(g.x, 0, g.z);
+      const c = centroid(g.items), axis = shaftOf(g.items, c, new THREE.Vector3(0, 1, 0));
       // Coaxial: the upper rotor turns the other way from the lower one.
-      for (const i of g.items) spins.push({ o: i.o, c, axis: new THREE.Vector3(0, 1, 0), dir: dir0 * (yOf(i) > cut ? -1 : 1) * (k % 2 ? -1 : 1), rate: 1 });
+      for (const i of g.items) spins.push({ o: i.o, c, axis, dir: dir0 * (yOf(i) > cut ? -1 : 1) * (k % 2 ? -1 : 1), rate: 1 });
     });
     if (tails.length) {
-      const c = centroid(tails);
-      for (const i of tails) spins.push({ o: i.o, c, axis: new THREE.Vector3(0, 0, 1), dir: 1, rate: 4.5 });
+      const c = centroid(tails), axis = shaftOf(tails, c, new THREE.Vector3(0, 0, 1));
+      for (const i of tails) spins.push({ o: i.o, c, axis, dir: 1, rate: 2.5 });
     }
     for (const sp of spins) {
       sp.m0 = sp.o.matrix.clone();
@@ -342,8 +365,9 @@ export function createTakeoffSim(root, model, opts = {}) {
     let angle = 0;
     return {
       count: spins.length,
-      // speed: 0 stopped .. 1 flight rpm (shown at 420 degrees a second for the main rotor).
-      turn: (dt, speed) => { angle += 420 * speed * dt; },
+      // speed: 0 stopped .. 1 flight rpm, shown at three turns a second for the main rotor (a real one turns
+      // about five, which a screen's frame rate would freeze or run backwards).
+      turn: (dt, speed) => { angle += 1080 * speed * dt; },
       apply: () => {
         for (const sp of spins) {
           R.makeRotationAxis(sp.axis, THREE.MathUtils.degToRad(angle * sp.rate * sp.dir));
