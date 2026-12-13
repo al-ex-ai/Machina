@@ -19,7 +19,8 @@
     "classes": [
       { "id": "light", "label": "Light helicopters" },
       { "id": "medium", "label": "Medium helicopters" },
-      { "id": "heavy", "label": "Heavy lift" }
+      { "id": "heavy", "label": "Heavy lift" },
+      { "id": "attack", "label": "Attack helicopters" }
     ]
   },
   { "id": "space", "label": "Spacecraft", "description": "Rockets, capsules and space stations.", "planned": true },

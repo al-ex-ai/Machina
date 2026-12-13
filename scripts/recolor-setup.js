@@ -8,7 +8,8 @@ import { dirname, join, normalize } from 'node:path';
 import { readPNG } from './reference/png.js';
 
 for (const id of process.argv.slice(2)) {
-  const file = `data/models/aviation/${id}.json`;
+  // Helicopters live in their own folder.
+  const file = ['aviation', 'helicopters'].map(c => `data/models/${c}/${id}.json`).find(f => existsSync(f)) ?? `data/models/aviation/${id}.json`;
   const m = JSON.parse(readFileSync(file, 'utf8'));
   const a = m.asset;
   if (!a) { console.log(`${id}: not a detailed model`); continue; }

@@ -1,0 +1,4724 @@
+{
+  "id": "mi24",
+  "name": "Mil Mi-24V Hind",
+  "category": "helicopters",
+  "class": "attack",
+  "builder": "asset",
+  "summary": "The Soviet flying tank: a gunship with stub wings for rockets and missiles that can also carry eight troops in its cabin. Its two tandem bubble canopies earned it the nickname Krokodil. More than 2,600 have been built since 1969, and it still serves with dozens of air forces.",
+  "specs": {
+    "manufacturer": "Mil",
+    "country": [
+      "Soviet Union"
+    ],
+    "role": "Attack helicopter and troop transport",
+    "first_flight": 1969,
+    "length_m": 17.5,
+    "rotor_diameter_m": 17.3,
+    "height_m": 6.5,
+    "mtow_kg": 12000,
+    "max_speed_kmh": 335,
+    "range_km": 450,
+    "engine_count": 2,
+    "engine_type": "Isotov TV3-117 turboshaft, 2,200 shp",
+    "seats": "2 crew plus 8 troops"
+  },
+  "sources": [
+    {
+      "label": "Wikipedia: Mil Mi-24",
+      "url": "https://en.wikipedia.org/wiki/Mil_Mi-24"
+    }
+  ],
+  "asset": {
+    "path": "assets/aircraft/mi24",
+    "license": "GPL-2.0",
+    "author": "Emmanuel Baranger, with panels by Sergei Solyshko",
+    "source": "https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-2020/Mil-Mi-24.zip",
+    "fallback": {
+      "id": "fuselage",
+      "label": "Fuselage",
+      "system": "structure"
+    },
+    "hide": [
+      "/^HDR/",
+      "/^prop(blur|disc)/",
+      "lampes",
+      "supportslampes",
+      "gsh30",
+      "gsh30-cannon"
+    ],
+    "parts": [
+      {
+        "id": "wings",
+        "label": "Stub wings and pylons",
+        "system": "surfaces",
+        "match": [
+          "ailes",
+          "ailes2",
+          "supports",
+          "sousmissiles"
+        ]
+      },
+      {
+        "id": "doors",
+        "label": "Canopy doors and cabin doors",
+        "system": "structure",
+        "match": [
+          "/^porte[ADG]/",
+          "portepilote",
+          "poignees"
+        ]
+      },
+      {
+        "id": "windows",
+        "label": "Canopies and windows",
+        "system": "glazing",
+        "match": [
+          "vitres",
+          "vitresD",
+          "vitresG",
+          "vitrepilote",
+          "tourvitres"
+        ]
+      },
+      {
+        "id": "engines",
+        "label": "Engines, intakes and exhaust coolers",
+        "system": "propulsion",
+        "match": [
+          "air",
+          "entreecentrale",
+          "cachesentrees",
+          "sortiesair",
+          "/^IR-cooler/",
+          "nozeL",
+          "nozeR"
+        ]
+      },
+      {
+        "id": "gun-turret",
+        "label": "Nose gun turret",
+        "system": "armament",
+        "match": [
+          "tourelle",
+          "gun-base",
+          "gun-core",
+          "gun-barels"
+        ]
+      },
+      {
+        "id": "flares",
+        "label": "Flare dispensers",
+        "system": "armament",
+        "match": [
+          "flare-disp"
+        ]
+      },
+      {
+        "id": "landing-gear",
+        "label": "Landing gear",
+        "system": "gear",
+        "match": [
+          "roueA",
+          "roueD",
+          "roueG",
+          "/^axe[ADG]/",
+          "patte"
+        ]
+      },
+      {
+        "id": "lights",
+        "label": "Lights",
+        "system": "lights",
+        "match": [
+          "headlight",
+          "headlight.glass",
+          "lampeGreen",
+          "lampeRed"
+        ]
+      },
+      {
+        "id": "sensors",
+        "label": "Air data boom and antennas",
+        "system": "sensors",
+        "match": [
+          "perche",
+          "antennes"
+        ]
+      }
+    ],
+    "recolor": {
+      "textures": [
+        "Models/texture.webp"
+      ],
+      "hue": [
+        12,
+        56
+      ]
+    },
+    "verify": {
+      "tolerance": {
+        "length": 0.08,
+        "width": 0.2,
+        "height": 0.08
+      },
+      "note": "The published 17.5 m is the fuselage; the model measures 18.73 m with the parked blades. The five-blade rotor is parked so the bounding box is 13.95 m across against a 17.3 m disc, and the rotor head stands 6.03 m tall against the published 6.5 m."
+    },
+    "files": [
+      {
+        "file": "Models/mi24.ac"
+      },
+      {
+        "file": "Models/Interior/interior.ac",
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/panel.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/achs/achs.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.009587,
+              "y": 0.186212,
+              "z": 0.25881
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/ai/pkp-72m.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.047149,
+              "y": -0.061411,
+              "z": 0.09235
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/ai2/ai.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.008814,
+              "y": 0.060396,
+              "z": -0.0106
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/alt/alt.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.013096,
+              "y": -0.186003,
+              "z": -0.01134
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/asi/asi.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.013096,
+              "y": -0.186003,
+              "z": 0.093887
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/ci/ci.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.006085,
+              "y": -0.381295,
+              "z": 0.014038
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/compass/compass.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.167069,
+              "y": 0,
+              "z": 0.706154
+            },
+            "rotation": {
+              "pitch": 10,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/driftangle/driftangle.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.027459,
+              "y": 0.139765,
+              "z": -0.122791
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/fuel/fuel.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.013096,
+              "y": 0.257104,
+              "z": -0.116066
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/g/gmeter.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.008133,
+              "y": -0.220079,
+              "z": 0.273126
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/gsdi/gsdi.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.011706,
+              "y": -0.294214,
+              "z": 0.101212
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/gunsight/asp-17vp.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.202069,
+              "y": 0.00262,
+              "z": 0.363154
+            },
+            "rotation": {
+              "pitch": 2,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/gunsight/Optique/optique.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.202069,
+              "y": 0.00262,
+              "z": 0.363154
+            },
+            "rotation": {
+              "pitch": 2,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0877,
+              "y": 0,
+              "z": 0.02352
+            },
+            "rotation": {
+              "pitch": 20.44,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/map/map.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.014,
+              "y": 0.291,
+              "z": 0.064
+            },
+            "rotation": {
+              "pitch": 10,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/ptit/ptit.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.012508,
+              "y": 0.027363,
+              "z": -0.120237
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/rpm/rpm-e.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.012008,
+              "y": -0.172843,
+              "z": -0.120237
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/rpm/rpm-r.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.012008,
+              "y": -0.29026,
+              "z": -0.120237
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/rrc/rrc.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.001858,
+              "y": -0.061411,
+              "z": -0.044372
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/rv-5m/rv-5m.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.008767,
+              "y": -0.293448,
+              "z": -0.012621
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/rwr/rwr.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.006098,
+              "y": 0.274458,
+              "z": 0.239352
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/suo/suo.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00915,
+              "y": -0.01776,
+              "z": -0.31693
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/vsi/vsi.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.06052,
+              "y": 0,
+              "z": -1.0129
+            },
+            "rotation": {
+              "pitch": -10,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.006085,
+              "y": 0.060396,
+              "z": 0.093887
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/panel-cpg.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00373,
+              "y": -0.195,
+              "z": 0.07556
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00373,
+              "y": -0.28879,
+              "z": 0.01396
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00373,
+              "y": -0.30502,
+              "z": -0.09034
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00373,
+              "y": -0.0469,
+              "z": -0.09034
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00373,
+              "y": 0.04915,
+              "z": -0.09034
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00373,
+              "y": 0.33005,
+              "z": -0.09034
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00373,
+              "y": 0.31003,
+              "z": -0.01213
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00373,
+              "y": 0.19496,
+              "z": 0.07556
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Left/left.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00499,
+              "y": -0.2113,
+              "z": -0.02662
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/ai/pkp-72m.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00499,
+              "y": -0.2113,
+              "z": -0.02662
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.029141,
+              "y": 0,
+              "z": 0.03109
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/asi/asi.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00499,
+              "y": -0.2113,
+              "z": -0.02662
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.005654,
+              "y": -0.088406,
+              "z": 0.041888
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/alt/alt.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00499,
+              "y": -0.2113,
+              "z": -0.02662
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.005654,
+              "y": 0.088405,
+              "z": 0.041888
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/rrc/rrc.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00499,
+              "y": -0.2113,
+              "z": -0.02662
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.000735,
+              "y": 0,
+              "z": -0.051797
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/rpm/rpm-r.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00499,
+              "y": -0.2113,
+              "z": -0.02662
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.007435,
+              "y": -0.088406,
+              "z": -0.055797
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/rpm/rpm-e.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00499,
+              "y": -0.2113,
+              "z": -0.02662
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.007435,
+              "y": 0.088405,
+              "z": -0.055797
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Right/right.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.0054,
+              "y": 0.21597,
+              "z": -0.01866
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/ai/pkp-72m.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.029141,
+              "y": 0,
+              "z": 0.03109
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/asi/asi.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.005654,
+              "y": -0.088406,
+              "z": 0.041888
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/alt/alt.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.005654,
+              "y": 0.088405,
+              "z": 0.041888
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/rrc/rrc.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.000735,
+              "y": 0,
+              "z": -0.051797
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/rpm/rpm-r.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.007435,
+              "y": -0.088406,
+              "z": -0.055797
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/rpm/rpm-e.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.26879,
+              "y": 0,
+              "z": -1.542
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.007435,
+              "y": 0.088405,
+              "z": -0.055797
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/panel-pwr.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Pwr1/pwr1.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.01232,
+              "y": -0.08577,
+              "z": 0.0784
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Pwr2/pwr2.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00911,
+              "y": 0.00707,
+              "z": 0.0528
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Pwr3/pwr3.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.01232,
+              "y": -0.04633,
+              "z": -0.08977
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Pwr4/pwr4.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.01232,
+              "y": 0.11843,
+              "z": 0.09432
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Pwr5/pwr5.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.01202,
+              "y": 0.11427,
+              "z": -0.0867
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Unknow1/unknow1.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00929,
+              "y": -0.16457,
+              "z": 0.11686
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Unknow1/unknow1.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00929,
+              "y": -0.16457,
+              "z": 0.04862
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Unknow1/unknow1.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00929,
+              "y": -0.01559,
+              "z": 0.11704
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Unknow1/unknow1.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00929,
+              "y": 0.07827,
+              "z": 0.01127
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Unknow2/unknow2.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00929,
+              "y": -0.16457,
+              "z": -0.03391
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Unknow2/unknow2.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00929,
+              "y": -0.16457,
+              "z": -0.1192
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Unknow3/unknow3.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00929,
+              "y": 0.02791,
+              "z": 0.11704
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-pwr/Instruments/Unknow3/unknow3.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.174,
+              "y": 0.476589,
+              "z": -1.39388
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": -90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00929,
+              "y": 0.00498,
+              "z": -0.02901
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/panel-left1.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0023,
+              "y": -0.42143,
+              "z": 0.41128
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00864,
+              "y": -0.36879,
+              "z": 0.31768
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00735,
+              "y": -0.09762,
+              "z": 0.33552
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00864,
+              "y": -0.06049,
+              "z": 0.32614
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00298,
+              "y": -0.02266,
+              "z": 0.23778
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.0031,
+              "y": -0.02266,
+              "z": 0.21056
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00567,
+              "y": 0.05262,
+              "z": 0.16619
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00653,
+              "y": 0.08905,
+              "z": 0.16944
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.0091,
+              "y": 0.14958,
+              "z": 0.17108
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00988,
+              "y": 0.18439,
+              "z": 0.17108
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.02062,
+              "y": 0.26817,
+              "z": 0.23215
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.02185,
+              "y": 0.30529,
+              "z": 0.22081
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.02961,
+              "y": 0.51984,
+              "z": 0.15443
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.04838,
+              "y": 0.65631,
+              "z": 0.07298
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.01444,
+              "y": -0.05224,
+              "z": -0.15363
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.01469,
+              "y": -0.01874,
+              "z": -0.15363
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.0154,
+              "y": -0.05227,
+              "z": -0.18999
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.01565,
+              "y": -0.01877,
+              "z": -0.18999
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00597,
+              "y": 0.39497,
+              "z": -0.06816
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00133,
+              "y": 0.49236,
+              "z": -0.06816
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00132,
+              "y": 0.52134,
+              "z": -0.08775
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00834,
+              "y": -0.4401,
+              "z": -0.30343
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00923,
+              "y": -0.09926,
+              "z": -0.30332
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00974,
+              "y": -0.06045,
+              "z": -0.30329
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00035,
+              "y": 0.26666,
+              "z": -0.30297
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00255,
+              "y": 0.35002,
+              "z": -0.30316
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/Instruments/Instr1/instr1.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00095,
+              "y": -0.28714,
+              "z": 0.18264
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/Instruments/Instr2/instr2.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00886,
+              "y": 0.05879,
+              "z": 0.10331
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/Instruments/Instr3/instr3.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.01522,
+              "y": -0.15093,
+              "z": -0.06918
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/Instruments/Instr4/instr4.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00892,
+              "y": -0.16393,
+              "z": -0.23768
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/Instruments/Instr5/instr5.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00818,
+              "y": 0.01051,
+              "z": -0.07014
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/Instruments/Instr6/instr6.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00916,
+              "y": 0.18396,
+              "z": -0.08179
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": -1,
+              "roll": -2
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/Instruments/Instr7/instr7.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32073,
+              "y": -0.5517,
+              "z": -1.03069
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 88,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.02551,
+              "y": 0.44301,
+              "z": 0.04251
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": -14.7
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/panel-left2.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00419,
+              "y": -0.21596,
+              "z": 0.1853
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00419,
+              "y": -0.00109,
+              "z": 0.08307
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00419,
+              "y": 0.22035,
+              "z": -0.02305
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00789,
+              "y": -0.18754,
+              "z": 0.02391
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00789,
+              "y": -0.05749,
+              "z": 0.06838
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00789,
+              "y": -0.03509,
+              "z": 0.06838
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00789,
+              "y": -0.01227,
+              "z": 0.06838
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00789,
+              "y": -0.12564,
+              "z": 0.01352
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00789,
+              "y": -0.0737,
+              "z": 0.01352
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00789,
+              "y": -0.04439,
+              "z": 0.00351
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00789,
+              "y": 0.065,
+              "z": 0.00426
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00789,
+              "y": 0.00212,
+              "z": -0.07195
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00105,
+              "y": -0.21596,
+              "z": -0.11601
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00105,
+              "y": -0.0011,
+              "z": -0.11581
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-cpg/Instruments/Screws/screw.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": 0.00105,
+              "y": 0.21955,
+              "z": -0.11568
+            },
+            "rotation": {
+              "pitch": -90,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/Instruments/Instr8/instr8.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00155,
+              "y": -0.0045,
+              "z": -0.03529
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/Instruments/Instr9/instr9.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00155,
+              "y": -0.09954,
+              "z": 0.05461
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/Instruments/Instr10/instr10.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00155,
+              "y": -0.18597,
+              "z": 0.07859
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-left/Instruments/Instr11/instr11.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -7.00073,
+              "y": -0.37555,
+              "z": -1.51758
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 90,
+              "roll": 0
+            }
+          },
+          {
+            "offset": {
+              "x": -0.00155,
+              "y": -0.19376,
+              "z": -0.03583
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Additional/Panel-bus/panel-bus.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -4.82056,
+              "y": 0,
+              "z": -1.05965
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Pilot/pilot.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.32249,
+              "y": 0,
+              "z": -1.16469
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Pilot/pilot.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.71774,
+              "y": 0,
+              "z": -1.73936
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Seat/seat.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.31587,
+              "y": 0,
+              "z": -0.933551
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Seat/seat.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.69669,
+              "y": 0,
+              "z": -1.48828
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/gear/gear.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.99995,
+              "y": -0.478048,
+              "z": -1.16168
+            },
+            "rotation": {
+              "pitch": -39.5273,
+              "heading": 19.1971,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/raduga/raduga.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.88008,
+              "y": 0.4238,
+              "z": -1.5782
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/fan/fan.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.98553,
+              "y": 0.219759,
+              "z": -0.416591
+            },
+            "rotation": {
+              "pitch": 5,
+              "heading": -25,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/Cyclic/cyclic.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.87022,
+              "y": 0,
+              "z": -1.52399
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/autopilot/autopilot.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.95009,
+              "y": -0.464241,
+              "z": -1.37532
+            },
+            "rotation": {
+              "pitch": -11.1826,
+              "heading": 19.6347,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/Divers/engines-levers.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -4.88769,
+              "y": -0.44545,
+              "z": -1.48379
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/Divers/medipack.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.67059,
+              "y": 0.49773,
+              "z": -1.46596
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": -90,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/Divers/medipack.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.49218,
+              "y": 0.25793,
+              "z": -1.78877
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 180,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/Divers/collective.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.21597,
+              "y": -0.4431,
+              "z": -1.5363
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/Divers/rotorbreak.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -5.13884,
+              "y": 0.25355,
+              "z": -1.55816
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Interior/Panel/Instruments/Divers/o2-bottle.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.54072,
+              "y": -0.41078,
+              "z": -1.63437
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "cabin",
+          "label": "Cockpit and cabin",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "Models/Externals/MainRotor/mainrotor.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -2.407,
+              "y": 0,
+              "z": 1.302
+            },
+            "rotation": {
+              "pitch": -2.5,
+              "heading": 0,
+              "roll": -4.5
+            }
+          }
+        ],
+        "fallback": {
+          "id": "main-rotor",
+          "label": "Main rotor",
+          "system": "rotor"
+        }
+      },
+      {
+        "file": "Models/Externals/MainRotor/blade.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -2.407,
+              "y": 0,
+              "z": 1.302
+            },
+            "rotation": {
+              "pitch": -2.5,
+              "heading": 0,
+              "roll": -4.5
+            }
+          }
+        ],
+        "fallback": {
+          "id": "main-rotor",
+          "label": "Main rotor",
+          "system": "rotor"
+        }
+      },
+      {
+        "file": "Models/Externals/MainRotor/blade.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -2.407,
+              "y": 0,
+              "z": 1.302
+            },
+            "rotation": {
+              "pitch": -2.5,
+              "heading": 0,
+              "roll": -4.5
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 72,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "main-rotor",
+          "label": "Main rotor",
+          "system": "rotor"
+        }
+      },
+      {
+        "file": "Models/Externals/MainRotor/blade.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -2.407,
+              "y": 0,
+              "z": 1.302
+            },
+            "rotation": {
+              "pitch": -2.5,
+              "heading": 0,
+              "roll": -4.5
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 144,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "main-rotor",
+          "label": "Main rotor",
+          "system": "rotor"
+        }
+      },
+      {
+        "file": "Models/Externals/MainRotor/blade.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -2.407,
+              "y": 0,
+              "z": 1.302
+            },
+            "rotation": {
+              "pitch": -2.5,
+              "heading": 0,
+              "roll": -4.5
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 216,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "main-rotor",
+          "label": "Main rotor",
+          "system": "rotor"
+        }
+      },
+      {
+        "file": "Models/Externals/MainRotor/blade.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -2.407,
+              "y": 0,
+              "z": 1.302
+            },
+            "rotation": {
+              "pitch": -2.5,
+              "heading": 0,
+              "roll": -4.5
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 288,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "main-rotor",
+          "label": "Main rotor",
+          "system": "rotor"
+        }
+      },
+      {
+        "file": "Models/Externals/TailRotor/tailrotor.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 7.795,
+              "y": -0.803,
+              "z": 1.534
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 90
+            }
+          }
+        ],
+        "fallback": {
+          "id": "tail-rotor",
+          "label": "Tail rotor",
+          "system": "rotor"
+        }
+      },
+      {
+        "file": "Models/Externals/TailRotor/blade.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 7.795,
+              "y": -0.803,
+              "z": 1.534
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 90
+            }
+          }
+        ],
+        "fallback": {
+          "id": "tail-rotor",
+          "label": "Tail rotor",
+          "system": "rotor"
+        }
+      },
+      {
+        "file": "Models/Externals/TailRotor/blade.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 7.795,
+              "y": -0.803,
+              "z": 1.534
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 90
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 120,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "tail-rotor",
+          "label": "Tail rotor",
+          "system": "rotor"
+        }
+      },
+      {
+        "file": "Models/Externals/TailRotor/blade.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": 7.795,
+              "y": -0.803,
+              "z": 1.534
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 90
+            }
+          },
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 240,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "tail-rotor",
+          "label": "Tail rotor",
+          "system": "rotor"
+        }
+      }
+    ]
+  }
+}

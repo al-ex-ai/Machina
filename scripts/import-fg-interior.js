@@ -10,13 +10,20 @@ import { dirname, join, normalize, relative, basename } from 'node:path';
 
 // --all imports the whole aircraft from the XML tree (exterior with its placements too), for a new model.
 const all = process.argv.includes('--all');
-const [root, modelFile, topArg] = process.argv.slice(2).filter(a => a !== '--all');
+const [root, modelFile, topArg] = process.argv.slice(2).filter(a => a !== '--all' && !a.startsWith('--set='));
+// --set=<property>=<value>: the values a package's own variant switches read (the UH-1's sim/multiplay/generic/string[0]=uh1),
+// so sub-models shown only for another variant (the 412's four-blade rotor) are left out.
+const SET = new Map(process.argv.filter(a => a.startsWith('--set=')).map(a => { const kv = a.slice(6), i = kv.lastIndexOf('='); return [kv.slice(0, i).replace(/^\//, ''), kv.slice(i + 1)]; }));
+// A sub-model whose condition compares a set property with another value is never shown.
+const shown = block => { const c = /<condition>([\s\S]*?)<\/condition>/.exec(block)?.[1]; if (!c) return true; for (const m of c.matchAll(/<equals>\s*<property>\s*\/?([^<]+?)\s*<\/property>\s*<value>\s*([^<]*?)\s*<\/value>\s*<\/equals>/g)) if (SET.has(m[1]) && SET.get(m[1]) !== m[2]) return false; return true; };
 if (!root || !modelFile) { console.error('Usage: node scripts/import-fg-interior.js <aircraftRoot> <model.json> [Models/<top>.xml]'); process.exit(1); }
 const model = JSON.parse(readFileSync(modelFile, 'utf8'));
 const dest = model.asset.path;
 const aircraftName = basename(normalize(root));
 const INSIDE = /(^|\/)vc[._]|interior|cockpit|flight.?deck|panel|instrument|seat|pilot|yoke|pedal|cabin|stick|throttle|glareshield/i;
 const SKIP = /light(source|cone|_cone)|spot_light|roof_light|lightmap|halo|flare|effects?\/|lights?\/|sounds?\/|shadow|(?<!instruments)\/ai\/|immat|livery|liveries|procedural|flame|smoke|reflect|ground\/|services?\/|stairs?\b|pushback|catering|chocks?\b|traffic.?cone|floats?\b|amphib|\bskis?\b/i;
+// A float or amphibian kit is an option on a landplane, but it is the airframe of a seaplane.
+const FLOATS = /floats?\b|amphib/i, SEAPLANE = model.class === 'seaplanes';
 
 const num = (block, tag) => { const m = new RegExp(`<${tag}>\\s*([-\\d.eE+]+)\\s*</${tag}>`).exec(block); return m ? Number(m[1]) : undefined; };
 function placement(block) {
@@ -60,7 +67,7 @@ function walk(xmlPath, chain, inside) {
   }
   for (const b of blocks) {
     const p = /<path>\s*([^<]+?)\s*<\/path>/.exec(b)?.[1];
-    if (!p || SKIP.test(p)) continue;
+    if (!p || SKIP.test(p) && !(SEAPLANE && FLOATS.test(p) && !SKIP.test(p.replace(new RegExp(FLOATS, 'gi'), ''))) || !shown(b)) continue;
     const target = resolvePath(p, dir);
     if (!target) continue;
     const place = placement(b);
