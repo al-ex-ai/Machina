@@ -94,7 +94,8 @@ export function measureTakeoffRun(root, model, { every = 0.1, kind = 'takeoff', 
   const visible = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
   let worst = { depth: -Infinity, mesh: '', part: '', t: 0, phase: '' };
   const phase = kind === 'landing' ? s => (s.tD === null ? (s.tF === null ? 'approach' : 'flare') : s.tN === null ? 'touchdown' : 'rollout') : s => (s.tR === null ? 'roll' : s.tL === null ? 'rotation' : 'climb');
-  const end = kind === 'landing' ? () => sim.s.done : () => sim.s.tL !== null && sim.s.t > sim.s.tL + 3 + sim.gearTime + 1;
+  // A helicopter: through the hover and the transition into the climb.
+  const end = kind === 'landing' ? () => sim.s.done : sim.heli ? () => sim.s.tR !== null && sim.s.t > sim.s.tR + 12 : () => sim.s.tL !== null && sim.s.t > sim.s.tL + 3 + sim.gearTime + 1;
   const hull = { depth: -Infinity, mesh: '', part: '', t: 0, phase: '' };
   const systemOf = o => { let p = o; while (p && !p.userData.part) p = p.parent; return p?.userData.system ?? ''; };
   const wet = o => Boolean(sim.water) && (sim.water.wet.includes(partOf(o)) || systemOf(o) === 'hull' || systemOf(o) === 'interior');
@@ -120,6 +121,7 @@ export function measureTakeoffRun(root, model, { every = 0.1, kind = 'takeoff', 
     }
   }
   sim.anim?.reset();
+  sim.rotors?.rest();
   root.matrixAutoUpdate = true; root.matrix.identity(); root.updateMatrixWorld(true);
   return sim.water ? { ...worst, hull } : worst;
 }

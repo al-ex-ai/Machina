@@ -15,7 +15,8 @@ import * as THREE from 'three';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const { models } = loadCatalog();
-const listed = models.filter(m => m.asset && m.category === 'aviation' && m.listed !== false);
+// Helicopters with takeoff figures take off and land in the same scenes.
+const listed = models.filter(m => m.asset && (m.category === 'aviation' || (m.category === 'helicopters' && m.takeoff)) && m.listed !== false);
 // MODEL_STANDARD.md rules 23 to 25. Gear parts that are not wheels (doors, wells, struts, bumpers) are
 // held only to the retraction rule when they carry wheels.
 const JUMP = 0.03, BELOW = -0.03, ABOVE = 0.05, UNDER_BELLY = 0.1;
@@ -70,7 +71,8 @@ for (const m of listed) {
     }
     const p = lightPoints(root), size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
     assert.ok(p, 'no light positions');
-    assert.ok(p.left.z > 0.4 * size.z && p.right.z < -0.4 * size.z, `wingtip lights at z ${p.left.z.toFixed(1)} and ${p.right.z.toFixed(1)}, span ${size.z.toFixed(1)}`);
+    // A helicopter's navigation lights are on the fuselage or stub wings, well inside the rotor disc.
+    if (m.category !== 'helicopters') assert.ok(p.left.z > 0.4 * size.z && p.right.z < -0.4 * size.z, `wingtip lights at z ${p.left.z.toFixed(1)} and ${p.right.z.toFixed(1)}, span ${size.z.toFixed(1)}`);
     assert.ok(p.top.y > p.belly.y + 0.5, 'beacons not on top and bottom of the fuselage');
     const c = applyConditions(m, conditions);
     assert.ok(c.takeoff.roll_m * 1.1 < c.runway_m, `${c.takeoff.roll_m} m run on a ${c.runway_m} m runway`);
@@ -110,7 +112,7 @@ for (const m of listed) {
   });
   test(`${m.id}: pilots aboard`, () => {
     const files = (m.asset.files ?? [{ file: m.asset.file }]).map(f => f.file);
-    const crew = files.filter(f => /(^|\/)(pilots?|pilot-[a-z]|copilot|general_(co)?pilot|liner_pilot|pilotWWII|ww[12]_pilot(_old)?|fighter_default|[a-z]+-pilote(-et-co)?)\.ac$/i.test(f));
+    const crew = files.filter(f => /(^|\/)(pilots?|pilot-[a-z]|copilot|general_(co)?pilot|liner_pilot|pilotWWII|ww[12]_pilot(_old)?|fighter_default|[a-z]+-pilote(-et-co)?|[a-z0-9]+-crew)\.ac$/i.test(f));
     assert.ok(crew.length || m.asset.noCrew, 'no pilot figure and no asset.noCrew reason');
   });
   const animated = (m.asset.files ?? []).filter(f => f.anim?.length);

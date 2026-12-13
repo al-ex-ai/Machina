@@ -1897,6 +1897,50 @@
           "label": "Cockpit and cabin",
           "system": "interior"
         }
+      },
+      {
+        "file": "../crew/general_pilot.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.17,
+              "y": -0.565,
+              "z": -0.26
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "crew",
+          "label": "Pilots",
+          "system": "interior"
+        }
+      },
+      {
+        "file": "../crew/general_pilot.ac",
+        "chain": [
+          {
+            "offset": {
+              "x": -6.17,
+              "y": 0.445,
+              "z": -0.26
+            },
+            "rotation": {
+              "pitch": 0,
+              "heading": 0,
+              "roll": 0
+            }
+          }
+        ],
+        "fallback": {
+          "id": "crew",
+          "label": "Pilots",
+          "system": "interior"
+        }
       }
     ],
     "fallback": {
@@ -2060,6 +2104,30 @@
     "engines": {
       "Type": "Two Lycoming T55 turboshafts in pods either side of the rear pylon"
     }
+  },
+  "takeoff": {
+    "vr_kt": 80,
+    "roll_m": 706,
+    "hover_ft": 5,
+    "climb_fpm": 1500,
+    "pitch_deg": -3,
+    "note": "Approximate",
+    "offGround": [
+      "rear-landing-gear"
+    ],
+    "cockpit": {
+      "still": {
+        "controls": "the package draws no cyclic, collective or pedals that move, so there is nothing to move",
+        "throttle": "the package draws no engine condition levers or collective that move, so there is nothing to move"
+      }
+    }
+  },
+  "landing": {
+    "vapp_kt": 70,
+    "roll_m": 30,
+    "glide_deg": 8,
+    "from_m": 60,
+    "note": "Approximate"
   },
   "sources": [
     {

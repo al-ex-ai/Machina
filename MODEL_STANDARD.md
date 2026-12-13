@@ -67,5 +67,6 @@ Fixed-wing models only. `npm run takeoff-check` prints the measurements and `npm
 
 ## Gate
 
-33. `npm run validate` and `npm test` pass.
-34. Only after rules 1 to 33 pass does the model move from "workshop" to "models".
+33. Helicopters take off and land vertically in the same scenes: a `takeoff` block with the climb speed (`vr_kt`), the distance to reach it (`roll_m`), hover height and climb rate, and a `landing` block with the approach speed and slope. The rotors turn by themselves (system `rotor`; tandem and coaxial rotors turn opposite ways), so rotor parts must hold whole rotors, and tail rotor ids contain "tail". The lowest point of the airframe, skids or wheels, stays on the ground until liftoff and from touchdown. Rules 23 to 31 apply, with the wingtip light check left out.
+34. `npm run validate` and `npm test` pass.
+35. Only after rules 1 to 34 pass does the model move from "workshop" to "models".

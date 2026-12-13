@@ -312,6 +312,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
   };
   const teardown = () => {
     sim.anim?.reset();
+    sim.rotors?.rest();
     viewer.scene.remove(scenery.group);
     scenery.dispose?.();
     scenery.group.traverse(o => { if (o.isMesh || o.isPoints) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } });
@@ -398,7 +399,8 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
   };
 
   let speed = 2;
-  const runupLabel = model.takeoff.jet ? 'Spool up' : 'Engine run-up';
+  const heli = model.category === 'helicopters';
+  const runupLabel = heli ? 'Rotor run-up' : model.takeoff.jet ? 'Spool up' : 'Engine run-up';
   const label = s => (water && s === 'runway' ? 'Boat' : s[0].toUpperCase() + s.slice(1));
   hud.hidden = false;
   hud.classList.remove('cond-open');
@@ -427,6 +429,15 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     const ias = kt => fmt(kt * cx.iasK);
     const plain = isDefault(cond);
     const what = plain ? 'Scripted from published' : `Published figures scaled to ${cx.airportNote}, ${CONDITIONS.load[cond.load].toLowerCase()} load${cx.wet ? ', wet runway' : ''}${cx.wind.kt ? `, ${cx.wind.kt} kt crosswind${cx.wind.gust ? ` gusting ${cx.wind.kt + cx.wind.gust}` : ''}` : ''}`;
+    if (heli) {
+      const turning = 'The rotors turn at a rate the eye can follow.';
+      $('#to-note').innerHTML = kind === 'circuit'
+        ? `${what}${plain ? ' figures' : ''} (climb speed ${ias(cfg.vr_kt)} kt, approach ${ias(cx.landing.vapp_kt)} kt), round a left-hand circuit at 500 ft. ${turning}`
+        : kind === 'landing'
+        ? `${what}${plain ? ' figures' : ''}: an approach at ${ias(cx.landing.vapp_kt)} kt down a slope of ${cx.landing.glide_deg ?? 8} degrees, slowing to a hover over the spot, then set down. ${turning}`
+        : `${what}${plain ? ' figures' : ''}: a ${cfg.hover_ft ?? 5} ft hover, then away at a climb speed of ${ias(cfg.vr_kt)} kt and ${fmt(cfg.climb_fpm ?? 1000)} ft a minute. ${turning}`;
+      return;
+    }
     $('#to-note').innerHTML = kind === 'circuit'
       ? `${what}${plain ? ' takeoff and landing figures' : ''} (V<sub>R</sub> ${ias(cfg.vr_kt)} kt, V<sub>APP</sub> ${ias(cx.landing.vapp_kt)} kt), round a left-hand circuit at 500 ft (higher for an airplane that has climbed past it before turning), with turns at 25 degrees of bank. ${moved}`
       : kind === 'landing'
@@ -442,6 +453,7 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
   hud.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.kind === kind) return;
     sim.anim?.reset();
+    sim.rotors?.rest();
     kind = b.dataset.kind; sim = sims[kind]; spot = spotAt(kind);
     hud.querySelectorAll('[data-kind]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     note(); reset(); place(); setMode(mode);
@@ -526,11 +538,13 @@ export function startTakeoff(viewer, model, hud, onExit, start = 'takeoff') {
     if (kind === 'circuit' && sim.part === 'pattern') return sim.s.leg;
     if (kind === 'landing' || (kind === 'circuit' && sim.part === 'landing')) {
       const l = sim.s;
+      if (heli) return l.tD !== null ? (l.t - l.tD < 2 ? 'Touchdown' : 'Landed') : l.tH !== null ? (l.t - l.tH < 3 ? 'Hover' : 'Set down') : l.tF !== null ? 'Slowing to the hover' : kind === 'circuit' ? 'Final' : 'Approach';
       if (water && l.tD !== null) return l.tN === null ? 'On the step' : l.v > 0 ? 'Off the step' : 'Afloat';
       return l.tD === null ? (l.tF === null ? (kind === 'circuit' ? 'Final' : 'Approach') : 'Flare') : l.tN === null ? 'Touchdown' : l.v > 0 ? 'Rollout' : 'Stopped';
     }
     const { vr, RUNUP, gearTime, gearProps, tail } = sims.takeoff;
     if (sim.s.t < RUNUP) return runupLabel;
+    if (heli) return sim.s.tL === null ? runupLabel : sim.s.tR === null ? (sim.s.t - sim.s.tL < 3 ? 'Lift to hover' : 'Hover check') : sim.s.v < 0.8 * vr ? 'Transition' : sim.s.done ? 'Climb out' : 'Climb';
     if (water && sim.s.tR === null) return sim.s.v < 0.2 * vr ? 'Displacement' : sim.s.v < 0.45 * vr ? 'Over the hump' : 'On the step';
     if (sim.s.tR === null) return tail && sim.s.v > 0.5 * vr ? 'Tail up' : 'Takeoff roll';
     if (sim.s.tL === null) return 'Rotate';

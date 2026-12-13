@@ -58,6 +58,9 @@ export function createTakeoffSim(root, model, opts = {}) {
   // the bow raised (hump_deg) as it gathers speed, planes on the step (step_deg) and is lifted off it. The
   // parts named in water.wet (hull, floats, the fuselage the hull is drawn in) may go below the surface.
   const water = cfg.water ? { draft: cfg.water.draft_m ?? 1, hump: cfg.water.hump_deg ?? 7, step: cfg.water.step_deg ?? 3, wet: cfg.water.wet ?? ['hull'] } : null;
+  // A helicopter lifts off vertically: the rotors run up, it rises to a hover, dips its nose and accelerates
+  // through translational lift to its climb speed (takeoff.vr_kt, reached takeoff.roll_m along), and climbs.
+  const heli = model.category === 'helicopters';
   const hullMeshes = [];
   if (water) root.traverse(o => { if (o.isMesh) { let p = o; while (p && !p.userData.part) p = p.parent; if (p?.userData.system === 'hull' && !/float/.test(p.userData.id)) hullMeshes.push(o); } });
   let mains = water ? [] : contactPoints(root, cfg.mains ? new RegExp(cfg.mains) : /main-gear|body-gear|wing-gear/);
@@ -92,9 +95,35 @@ export function createTakeoffSim(root, model, opts = {}) {
   const toRoot = new THREE.Matrix4(), gv = new THREE.Vector3();
   // Lowest point with the model pitched as it will be placed (rear wheels swing down as the nose comes up).
   const pitched = new THREE.Matrix4(), PZ = new THREE.Matrix4();
+  // A helicopter: the lowest points of the whole airframe outside the rotors and cabin, gathered once (some
+  // packages draw the skids into the fuselage mesh, like the EC130), so its belly never touches down first.
+  const lowPts = heli ? (() => {
+    root.updateMatrixWorld(true);
+    const inv = root.matrixWorld.clone().invert(), w = new THREE.Vector3(), meshes = [];
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      for (let q = o; q; q = q.parent) if (!q.visible) return;
+      let p = o; while (p && !p.userData.part) p = p.parent;
+      if (p?.userData.system === 'rotor' || p?.userData.system === 'interior') return;
+      meshes.push([o.geometry.attributes.position, inv.clone().multiply(o.matrixWorld)]);
+    });
+    let lo = Infinity;
+    for (const [a, M] of meshes) for (let i = 0; i < a.count; i++) lo = Math.min(lo, w.fromBufferAttribute(a, i).applyMatrix4(M).y);
+    // Pitch turns about the lateral axis, so only the lower outline along the length matters: the lowest
+    // point in each 10 cm slice.
+    const bins = new Map();
+    for (const [a, M] of meshes) for (let i = 0; i < a.count; i++) {
+      w.fromBufferAttribute(a, i).applyMatrix4(M);
+      if (w.y > lo + 1.5) continue;
+      const k = Math.round(w.x * 10), b = bins.get(k);
+      if (!b || w.y < b.y) bins.set(k, w.clone());
+    }
+    return [...bins.values()];
+  })() : null;
   const lowestMain = () => {
     let y = Infinity;
     pitched.makeTranslation(pivot.x, pivot.y, pivot.z).multiply(PZ.makeRotationZ(-THREE.MathUtils.degToRad(s.pitch))).multiply(new THREE.Matrix4().makeTranslation(-pivot.x, -pivot.y, -pivot.z));
+    if (lowPts) { for (const p of lowPts) y = Math.min(y, gv.copy(p).applyMatrix4(pitched).y); return y === Infinity ? 0 : y; }
     for (const o of gearMeshes) {
       let shown = true;
       toRoot.identity();
@@ -109,7 +138,7 @@ export function createTakeoffSim(root, model, opts = {}) {
 
   // Profile from the published figures: constant acceleration to liftoff over the ground roll.
   const vr = cfg.vr_kt * KT, vlof = (cfg.lof_kt ?? cfg.vr_kt * 1.06) * KT, accel = (vlof * vlof) / (2 * cfg.roll_m);
-  const RUNUP = 5, pitchMax = cfg.pitch_deg ?? 8, climb = cfg.climb_deg ?? 4, gearTime = cfg.gear_s ?? 8, flaps = cfg.flaps ?? 0;
+  const RUNUP = heli ? 8 : 5, pitchMax = cfg.pitch_deg ?? 8, climb = cfg.climb_deg ?? 4, gearTime = cfg.gear_s ?? 8, flaps = cfg.flaps ?? 0;
   // A drooping nose (the Tu-144D): takeoff.nose { prop, value } holds it down for the takeoff and landing, and
   // the takeoff raises it once the airplane is climbing away.
   const nose = anim && cfg.nose && anim.props.includes(cfg.nose.prop) ? cfg.nose : null;
@@ -216,8 +245,10 @@ export function createTakeoffSim(root, model, opts = {}) {
     return f ? f(crew, p) : undefined;
   };
   let s; // simulation state
+  let rotors = null; // set up below, for a helicopter
   const reset = () => {
-    s = { t: 0, x: 0, v: 0, h: 0, gamma: 0, pitch: waterPitch(0), yaw: 0, roll: 0, bump: 0, tR: null, tL: null, yLift: 0, wheel: 0, prop: 0, power: 0, reheat: 0, done: false, dip: immersion(0), bob: 0, wet: Boolean(water) };
+    rotors?.rest();
+    s = { rotor: 0, vz: 0, t: 0, x: 0, v: 0, h: 0, gamma: 0, pitch: waterPitch(0), yaw: 0, roll: 0, bump: 0, tR: null, tL: null, yLift: 0, wheel: 0, prop: 0, power: 0, reheat: 0, done: false, dip: immersion(0), bob: 0, wet: Boolean(water) };
     anim?.reset();
     blur.set(0);
   };
@@ -245,7 +276,136 @@ export function createTakeoffSim(root, model, opts = {}) {
 
   const tailArm = Math.max(1, box.max.x - pivot.x);
 
+  // Rotors (parts of system 'rotor'): each main rotor turns about a vertical axis through its hub, found as the
+  // middle of its blades; tandem rotors (the Chinook) are told apart by where they stand, coaxial ones (the
+  // Ka-50) by height, and those turn opposite ways. Tail rotors turn about a lateral axis. They are shown at a
+  // rate the eye can follow, like the propellers.
+  rotors = heli ? (() => {
+    root.updateMatrixWorld(true);
+    const inv = root.matrixWorld.clone().invert(), main = new Map(), tails = [], b = new THREE.Box3();
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      let p = o; while (p && !p.userData.part) p = p.parent;
+      // A drive shaft filed with the rotors (the EC130's tail drive) does not turn about a rotor axis.
+      if (p?.userData.system !== 'rotor' || /drive|shaft/.test(p.userData.id)) return;
+      const c = b.setFromObject(o).applyMatrix4(inv).getCenter(new THREE.Vector3());
+      if (/tail/.test(p.userData.id)) tails.push({ o, c });
+      else { if (!main.has(p.userData.id)) main.set(p.userData.id, { items: [], box: new THREE.Box3() }); const g = main.get(p.userData.id); g.items.push({ o, c }); g.box.expandByPoint(c); }
+    });
+    // One group per rotor part, its hub the middle of the part (blades lie evenly round it); a rotor head filed
+    // apart from its blades (the Ka-50, the Black Hawk) joins the blades whose hub it sits on.
+    const groups = [];
+    for (const g of main.values()) {
+      const h = g.items.reduce((acc, i) => acc.add(i.c), new THREE.Vector3()).divideScalar(g.items.length), same = groups.find(q => Math.hypot(q.x - h.x, q.z - h.z) < 1.5);
+      if (same) same.items.push(...g.items); else groups.push({ items: [...g.items], x: h.x, z: h.z });
+    }
+    const spins = [];
+    groups.forEach((g, k) => {
+      // Coaxial: a gap of more than 0.4 m in height splits upper from lower. A blade drawn in several pieces
+      // (one file placed per blade) is judged as a whole, by the middle height of its file.
+      const keyOf = i => (i.o.userData.entry ? `e${i.o.userData.entry}` : i.o.uuid);
+      const hOf = new Map();
+      for (const i of g.items) { const k2 = keyOf(i), e = hOf.get(k2) ?? [0, 0]; hOf.set(k2, [e[0] + i.c.y, e[1] + 1]); }
+      const yOf = i => { const [sum, n] = hOf.get(keyOf(i)); return sum / n; };
+      const ys = g.items.map(yOf).sort((a, c) => a - c);
+      let cut = Infinity;
+      for (let i = 1; i < ys.length; i++) if (ys[i] - ys[i - 1] > 0.4 && ys[ys.length - 1] - ys[0] > 0.8) { cut = (ys[i] + ys[i - 1]) / 2; break; }
+      const c = new THREE.Vector3(g.x, 0, g.z);
+      // Tandem rotors turn opposite ways too (the Chinook's front one counterclockwise seen from above).
+      for (const i of g.items) spins.push({ o: i.o, c, axis: new THREE.Vector3(0, 1, 0), dir: (yOf(i) > cut ? -1 : 1) * (k % 2 ? -1 : 1), rate: 1 });
+    });
+    if (tails.length) {
+      const c = tails.reduce((a, i) => a.add(i.c), new THREE.Vector3()).divideScalar(tails.length);
+      for (const i of tails) spins.push({ o: i.o, c, axis: new THREE.Vector3(0, 0, 1), dir: 1, rate: 4.5 });
+    }
+    for (const sp of spins) {
+      sp.m0 = sp.o.matrix.clone();
+      sp.toRoot = inv.clone().multiply(sp.o.parent.matrixWorld);
+      sp.fromRoot = sp.toRoot.clone().invert();
+    }
+    const R = new THREE.Matrix4(), T = new THREE.Matrix4(), B = new THREE.Matrix4();
+    let angle = 0;
+    return {
+      count: spins.length,
+      // speed: 0 stopped .. 1 flight rpm (shown at 420 degrees a second for the main rotor).
+      turn: (dt, speed) => { angle += 420 * speed * dt; },
+      apply: () => {
+        for (const sp of spins) {
+          R.makeRotationAxis(sp.axis, THREE.MathUtils.degToRad(angle * sp.rate * sp.dir));
+          T.makeTranslation(sp.c.x, sp.c.y, sp.c.z).multiply(R).multiply(B.makeTranslation(-sp.c.x, -sp.c.y, -sp.c.z));
+          sp.o.matrixAutoUpdate = false;
+          sp.o.matrix.copy(sp.fromRoot).multiply(T).multiply(sp.toRoot).multiply(sp.m0);
+          sp.o.matrixWorldNeedsUpdate = true;
+        }
+      },
+      rest: () => {
+        angle = 0;
+        for (const sp of spins) { sp.o.matrix.copy(sp.m0); sp.o.matrix.decompose(sp.o.position, sp.o.quaternion, sp.o.scale); sp.o.matrixAutoUpdate = true; sp.o.matrixWorldNeedsUpdate = true; }
+      },
+    };
+  })() : null;
+
+  // Helicopter takeoff (see heli above): hover height, climb rate and attitudes from the takeoff block.
+  const HOV = (cfg.hover_ft ?? 5) / FT, climbRate = (cfg.climb_fpm ?? 1000) / FT / 60, hoverPitch = cfg.hover_pitch_deg ?? 2;
+  const heliAccel = (vr * vr) / (2 * cfg.roll_m);
+  function heliStep(dt) {
+    s.t += dt;
+    const t = s.t;
+    s.rotor = smooth(0.5, RUNUP, t);
+    rotors?.turn(dt, s.rotor);
+    if (s.tL === null && t >= RUNUP + 1) s.tL = t;
+    if (s.tL !== null && s.tR === null && t >= s.tL + 6) s.tR = t;
+    let vz = 0;
+    if (s.tR !== null) {
+      s.v = Math.min(vr, s.v + heliAccel * smooth(s.tR, s.tR + 1.5, t) * dt);
+      vz = climbRate * smooth(0.25 * vr, 0.9 * vr, s.v);
+      s.h += vz * dt;
+    } else if (s.tL !== null) {
+      const h = HOV * smooth(s.tL, s.tL + 3, t);
+      vz = (h - s.h) / dt;
+      s.h = h;
+    }
+    s.gamma = s.tR === null ? 0 : Math.atan2(vz, Math.max(s.v, 1));
+    s.vz = vz;
+    // Where the airframe is held when the circuit takes over (src: placeP).
+    s.yLift = -lowestMain();
+    // Nose a little up as it lifts, down to accelerate, and back up toward the climb attitude at climb speed.
+    const lift = s.tL === null ? 0 : hoverPitch * smooth(s.tL, s.tL + 2, t);
+    const forward = s.tR === null ? lift : lerp(lift, cfg.transition_pitch_deg ?? -8, smooth(s.tR, s.tR + 2, t));
+    s.pitch = lerp(forward, cfg.pitch_deg ?? -3, smooth(0.6 * vr, vr, s.v));
+    s.x += s.v * dt;
+    // Crosswind: in the hover it leans into the wind from the right; flying, it crabs into it. Near the
+    // ground the gusts are small, so a skid does not dip into it.
+    const wk = windAt(wind, t), wv = wk * KT, air = smooth(8, 20, s.v), clear = Math.min(1, s.h / 2);
+    if (wind) {
+      s.yaw = -Math.atan2(wv, Math.max(s.v, 1)) * R2D * air;
+      s.roll = (-Math.min(5, wk / 4) * (1 - air) + gusty * 2.5 * noise(t * 0.8, 2)) * clear;
+      s.bump = gusty * 0.3 * noise(t * 0.6, 3) * clear;
+    }
+    const power = s.rotor * (s.tL === null ? 0.3 : lerp(0.3, 1, smooth(s.tL - 1, s.tL + 1, t)));
+    s.power = power;
+    s.reheat = 0;
+    s.prop += lerp(0, 5400, s.rotor) * dt;
+    blur.set(0);
+    if (anim) {
+      for (const p of rpmProps) anim.spin[p] = s.prop;
+      // Retractable gear (the Mi-24) comes up once it is climbing away.
+      for (const p of gearProps) anim.values[p] = s.tR === null ? 1 : 1 - smooth(s.tR + 5, s.tR + 5 + gearTime, t);
+      // The crew: collective up to lift, cyclic forward to accelerate and eased back for the climb.
+      const ele = THREE.MathUtils.clamp((s.pitch - lift) / 20, -0.5, 0.5);
+      cockpit({
+        kt: (s.v / KT) * iasK, ft: s.h * FT, fpm: vz * FT * 60, pitch: s.pitch, roll: s.roll, power, rpm: lerp(0, cfg.rpm ?? 100, s.rotor),
+        ele, ail: 0.05 * Math.sin(t * 1.1 + 0.6) * (s.tL === null ? 0.2 : 1) + (s.roll ? -s.roll / 25 : 0), rud: 0.06 * Math.sin(t * 0.8) * (s.tL === null ? 0.2 : 1),
+        throttle: s.tL === null ? 0.25 * smooth(1, RUNUP, t) : lerp(0.25, s.tR === null ? 0.65 : 0.8, smooth(s.tL - 1, s.tL + 2, t)),
+        reverse: 0, brake: 0, speedbrake: 0, gearLever: s.tR === null || t < s.tR + 4 ? 1 : 0, flapLever: 0,
+      });
+      anim.apply();
+    }
+    if (s.tR !== null && t - s.tR > 30) s.done = true;
+  }
+
   function step(dt) {
+    if (heli) return heliStep(dt);
     s.t += dt;
     const t = s.t;
     const rpm = t < 2 ? 700 : lerp(700, cfg.rpm ?? 2800, smooth(2, RUNUP, t));
@@ -334,6 +494,8 @@ export function createTakeoffSim(root, model, opts = {}) {
   const place = () => {
     // After liftoff the climb carries the model, but the nose keeps coming up: wheels aft of the pivot (the
     // 747's body gear) must not swing into the runway while it is still close.
+    // A helicopter keeps the lowest point of its skids or wheels s.h above the ground, whatever its attitude.
+    if (heli) { pose(-s.x, -lowestMain() + s.h + s.bump, s.pitch, s.yaw, s.roll); return; }
     const y = s.tL === null ? -lowestMain() - s.dip + s.bob : Math.max(s.yLift + s.h, s.h < 20 ? -lowestMain() : -Infinity);
     root.matrixAutoUpdate = false;
     pose(-s.x, y + s.bump, s.pitch, s.yaw, s.roll);
@@ -349,12 +511,13 @@ export function createTakeoffSim(root, model, opts = {}) {
     M.multiply(P.makeTranslation(-pivot.x, -pivot.y, -pivot.z));
     root.matrix.copy(M);
     root.matrixWorldNeedsUpdate = true;
+    rotors?.apply();
   }
 
   if (opts.kind === 'landing') return landing();
   if (opts.kind === 'circuit') return circuit();
   return {
-    anim, cfg, water, pivot, lowestMain, tailClear, place, step, vr, RUNUP, gearTime, gearProps, tail, readout, iasK,
+    anim, cfg, water, heli, rotors, pivot, lowestMain, tailClear, place, step, vr, RUNUP, gearTime, gearProps, tail, readout, iasK,
     get s() { return s; }, get crew() { return crew; },
     reset: () => { reset(); },
   };
@@ -365,6 +528,7 @@ export function createTakeoffSim(root, model, opts = {}) {
    * takes the sink down to a metre a second, the mains first, the nose lowered, and a braked rollout.
    */
   function landing() {
+    if (heli) return heliLanding();
     const lc = model.landing, KT_ = 0.514444, jet = Boolean(cfg.jet);
     const vapp = lc.vapp_kt * KT_, decel = (0.97 * vapp) ** 2 / (2 * lc.roll_m), glide = THREE.MathUtils.degToRad(lc.glide_deg ?? 3);
     // A tailwheel airplane comes in with its tail up (nose down from its three-point rest, pitch 0 here) and
@@ -483,6 +647,78 @@ export function createTakeoffSim(root, model, opts = {}) {
   }
 
   /**
+   * Helicopter landing (model.landing): a steep approach (glide_deg, 8 by default, from from_m) slowing all the
+   * way down it to come to a hover over the spot it took off from, a few seconds' hover, a vertical set-down,
+   * and the rotors left turning. tF: the nose comes up to slow down; tH: hovering; tD: on the ground.
+   */
+  function heliLanding() {
+    const lc = model.landing, vapp = lc.vapp_kt * KT, glide = THREE.MathUtils.degToRad(lc.glide_deg ?? 8), H0 = lc.from_m ?? 60;
+    const r0 = (H0 - HOV) / Math.tan(glide), decel = (vapp * vapp) / (2 * r0), appPitch = lc.pitch_deg ?? 1, flare = lc.flare_deg ?? 6;
+    let L;
+    const resetL = (from = null) => {
+      if (!from) { anim?.reset(); rotors?.rest(); }
+      L = { t: from?.t ?? 0, r: r0, x: -r0, v: vapp, h: H0, pitch: appPitch, yaw: 0, roll: 0, bump: 0, tF: null, tH: null, tD: null, tN: null, sink: 0, pitchH: appPitch,
+        wheel: 0, prop: from?.prop ?? 0, rotor: 1, power: 0.5, reheat: 0, done: false, dip: 0, bob: 0, wet: false };
+      blur.set(0);
+    };
+    resetL();
+    const stepL = dt => {
+      L.t += dt;
+      const t = L.t, h0 = L.h;
+      if (L.tH === null) {
+        // Slowing evenly down the glide path, to a standstill over the spot at hover height.
+        L.v = Math.max(0.6, Math.sqrt(2 * decel * L.r));
+        L.r = Math.max(0, L.r - L.v * dt);
+        L.h = HOV + L.r * Math.tan(glide);
+        if (L.tF === null && L.r < 0.45 * r0) L.tF = t;
+        L.pitch = lerp(appPitch, flare, L.tF === null ? 0 : smooth(L.tF, L.tF + 3, t));
+        if (L.r === 0) { L.tH = t; L.v = 0; L.pitchH = L.pitch; }
+      } else if (L.tD === null) {
+        const a = t - L.tH;
+        L.pitch = lerp(L.pitchH, hoverPitch, smooth(0, 2, a));
+        L.h = HOV * (1 - smooth(3, 6.5, a));
+        if (a >= 6.5) { L.tD = L.tN = t; L.h = 0; }
+      } else {
+        L.pitch = lerp(hoverPitch, 0, smooth(L.tD, L.tD + 1.5, t));
+        if (t - L.tD > 5) L.done = true;
+      }
+      L.sink = (h0 - L.h) / dt;
+      L.x = -L.r;
+      L.rotor = L.tD === null ? 1 : 1 - 0.15 * smooth(L.tD + 1, L.tD + 4, t);
+      rotors?.turn(dt, L.rotor);
+      const wk = windAt(wind, t), wv = wk * KT, air = smooth(8, 20, L.v), clear = L.tD === null ? Math.min(1, L.h / 2) : 0;
+      if (wind) {
+        L.yaw = -Math.atan2(wv, Math.max(L.v, 1)) * R2D * air;
+        L.roll = (-Math.min(5, wk / 4) * (1 - air) + gusty * 2.5 * noise(t * 0.8, 2)) * clear;
+        L.bump = gusty * 0.3 * noise(t * 0.6, 3) * clear;
+      }
+      const power = L.tD === null ? (L.tH === null ? lerp(0.45, 0.7, smooth(0.5 * r0, 0, L.r)) : 0.65) : 0.3;
+      L.power = power;
+      L.prop += 5400 * L.rotor * dt;
+      blur.set(0);
+      if (anim) {
+        for (const p of rpmProps) anim.spin[p] = L.prop;
+        for (const p of gearProps) anim.values[p] = 1;
+        cockpit({
+          kt: (L.v / KT) * iasK, ft: L.h * FT, fpm: -L.sink * FT * 60, pitch: L.pitch, roll: L.roll, power, rpm: lerp(0, cfg.rpm ?? 100, L.rotor),
+          ele: THREE.MathUtils.clamp((L.pitch - appPitch) / 20, -0.5, 0.5), ail: 0.05 * Math.sin(t * 0.9) * (L.tD === null ? 1 : 0.2) + (L.roll ? -L.roll / 25 : 0),
+          rud: 0.05 * Math.sin(t * 0.6 + 1) * (L.tD === null ? 1 : 0.2), throttle: L.tD === null ? power : 0.25,
+          reverse: 0, brake: 0, speedbrake: 0, gearLever: 1, flapLever: 0,
+        });
+        anim.apply();
+      }
+    };
+    const placeL = () => pose(-L.x, -lowestMain() + L.h + L.bump, L.pitch, L.yaw, L.roll);
+    s = new Proxy({}, { get: (_, k) => L[k] });
+    return {
+      anim, cfg, water, heli, rotors, landing: lc, pivot, lowestMain, tailClear, place: placeL, step: stepL, vapp, gearProps, tail, readout, iasK,
+      get s() { return L; }, get crew() { return crew; },
+      reset: () => { resetL(); }, begin: from => resetL(from),
+      start: { x: -r0, h: H0, pitch: appPitch, glide, flaps: 0 },
+    };
+  }
+
+  /**
    * A circuit: the takeoff, a climb to 500 ft, a left turn onto a downwind leg beside the runway with
    * the gear and landing flaps going down, a descending turn onto final, and the landing, flown from where
    * the landing's approach starts. Turns are flown at 25 degrees of bank at the circuit speed (1.25 times the
@@ -519,7 +755,7 @@ export function createTakeoffSim(root, model, opts = {}) {
       const dG = Math.min(ends[2] + 0.4 * Ldown, D - (gearTime + 8) * vt);
       const dF = Math.max(dG + 1, Math.min(ends[3] + 0.5 * Math.PI * R, D - 3 * vapp));
       return { v1, vt, X1, XA, XB, R, Hp, H0, D, ends, Ld, dG, dF, h: d => Math.min(climbH(d), descH(Math.min(d, D))),
-        a1: T.pitch - g1 * R2D, aL: st.pitch + gl * R2D, yLift: T.yLift, tL: T.tL, flaps: st.flaps };
+        a1: T.pitch - g1 * R2D, aL: st.pitch + gl * R2D, p1: T.pitch, pL: st.pitch, yLift: T.yLift, tL: T.tL, flaps: st.flaps };
     };
     // Where the plan puts the airplane d metres along: X along the runway, Z to the left of it, and the track
     // (radians to the left of the runway heading).
@@ -552,7 +788,8 @@ export function createTakeoffSim(root, model, opts = {}) {
       const d = P.d, here = at(d), h = plan.h(d), dh = (plan.h(d + 1) - plan.h(d - 1)) / 2;
       P.X = here.X; P.Z = here.Z; P.track = here.track; P.x = -here.X; P.h = h;
       P.gamma = Math.atan(dh);
-      P.pitch = P.gamma * R2D + lerp(plan.a1, plan.aL, smooth(ends[3], D, d));
+      // A helicopter's attitude does not follow its flight path: it holds its cruise attitude round the circuit.
+      P.pitch = heli ? lerp(plan.p1, plan.pL, smooth(ends[3], D, d)) : P.gamma * R2D + lerp(plan.a1, plan.aL, smooth(ends[3], D, d));
       const bank = turning(d, v), rate = (bank - (P.bank ?? bank)) / dt;
       P.bank = bank;
       const wk = windAt(wind, t), wv = wk * KT;
@@ -598,11 +835,11 @@ export function createTakeoffSim(root, model, opts = {}) {
       pose(P.X, y + P.h + P.bump, P.pitch, P.track * R2D + P.yaw, P.roll, P.Z);
     };
     return {
-      anim, cfg, water, pivot, lowestMain, tailClear, vr, RUNUP, gearTime, gearProps, tail, readout, iasK, vapp, landing: model.landing,
+      anim, cfg, water, heli, rotors, pivot, lowestMain, tailClear, vr, RUNUP, gearTime, gearProps, tail, readout, iasK, vapp, landing: model.landing,
       get part() { return part; }, get plan() { return plan; },
       step: dt => {
-        if (part === 'takeoff') { step(dt); if (s.tL !== null && s.t - s.tL >= 22) beginPattern(); }
-        else if (part === 'pattern') stepP(dt);
+        if (part === 'takeoff') { step(dt); if (heli ? s.tR !== null && s.t - s.tR >= 25 : s.tL !== null && s.t - s.tL >= 22) beginPattern(); }
+        else if (part === 'pattern') { stepP(dt); rotors?.turn(dt, 1); }
         else land.step(dt);
       },
       place: () => (part === 'takeoff' ? place() : part === 'pattern' ? placeP() : land.place()),
@@ -612,7 +849,7 @@ export function createTakeoffSim(root, model, opts = {}) {
   }
 }
 
-const PILOT = /(^|\/)(pilots?|pilot-[a-z]|copilot|general_(co)?pilot|liner_pilot|pilotWWII|ww[12]_pilot(_old)?|fighter_default|[a-z]+-pilote(-et-co)?)\.ac$/i;
+const PILOT = /(^|\/)(pilots?|pilot-[a-z]|copilot|general_(co)?pilot|liner_pilot|pilotWWII|ww[12]_pilot(_old)?|fighter_default|[a-z]+-pilote(-et-co)?|[a-z0-9]+-crew)\.ac$/i;
 
 /**
  * Where the captain looks from: the head of the left-hand pilot figure in the front row, in root space

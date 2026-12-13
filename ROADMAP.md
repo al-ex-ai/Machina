@@ -71,6 +71,7 @@ One milestone per week. Each milestone ends with everything committed, `npm test
 - Runway, approach and threshold lights, windsocks and stars after dark; crabbed crosswind approaches with a de-crab in the flare (done)
 - Circuit: the takeoff, a left-hand circuit at 500 ft and the landing as one flight, turns at 25 degrees of bank sized from each airplane's own approach speed, gear and flaps down on the downwind leg, compass and attitude indicator following the turns (done)
 - Water: flying boats take off and land in a harbour, floating at their draft, over the hump and onto the step, with spray and a wake; landing on the step and afloat again (done)
+- Helicopters: rotor run-up, hover, transition and climb; a decelerating approach to the hover and a vertical set-down; the circuit; rotors turning, tandem and coaxial opposite ways (done)
 - Next: failures (engine out after V1, gear that will not come down), a grass strip for light airplanes, then You fly it (rotate and flare yourself, scored against the published profile)
 
 ## M4. Deeper detail

@@ -6840,6 +6840,21 @@
       "Type": "Turbomeca Artouste IIIB turboshaft, mounted in the open behind the cabin"
     }
   },
+  "takeoff": {
+    "vr_kt": 55,
+    "roll_m": 334,
+    "hover_ft": 5,
+    "climb_fpm": 850,
+    "pitch_deg": -3,
+    "note": "Approximate"
+  },
+  "landing": {
+    "vapp_kt": 50,
+    "roll_m": 30,
+    "glide_deg": 8,
+    "from_m": 60,
+    "note": "Approximate"
+  },
   "sources": [
     {
       "label": "Wikipedia: Aérospatiale Alouette III",

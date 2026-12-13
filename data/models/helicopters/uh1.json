@@ -22,6 +22,21 @@
     "engine_type": "Lycoming T53-L-13 turboshaft, 1,400 shp",
     "seats": "2 pilots plus up to 14 troops"
   },
+  "takeoff": {
+    "vr_kt": 60,
+    "roll_m": 397,
+    "hover_ft": 5,
+    "climb_fpm": 1300,
+    "pitch_deg": -3,
+    "note": "Approximate"
+  },
+  "landing": {
+    "vapp_kt": 60,
+    "roll_m": 30,
+    "glide_deg": 8,
+    "from_m": 60,
+    "note": "Approximate"
+  },
   "sources": [
     {
       "label": "Wikipedia: Bell UH-1 Iroquois",
@@ -148,7 +163,41 @@
     },
     "files": [
       {
-        "file": "Models/uh1.ac"
+        "file": "Models/uh1.ac",
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "elevatortrim"
+            ],
+            "prop": "surface-positions/elevator-pos-norm",
+            "table": [
+              [
+                -0.75,
+                -1.5
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0.75,
+                1.5
+              ]
+            ],
+            "origin": [
+              3.082,
+              0.023,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Externals/MainRotor/mainrotor.ac",
@@ -430,7 +479,46 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "ball"
+            ],
+            "prop": "orientation/roll-deg",
+            "factor": 1,
+            "origin": [
+              -0.0375,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "ball"
+            ],
+            "prop": "orientation/pitch-deg",
+            "factor": 1,
+            "origin": [
+              -0.0375,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/alt/alt.ac",
@@ -464,7 +552,130 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle100"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.36,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "needle1000"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.036,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "needle10000"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.0036,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "inhg"
+            ],
+            "steps": [
+              {
+                "kind": "rotate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 1,
+                "offset": 0,
+                "axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "table": [
+                  [
+                    27.9,
+                    0
+                  ],
+                  [
+                    28,
+                    9.35
+                  ],
+                  [
+                    28.5,
+                    59
+                  ],
+                  [
+                    29,
+                    109
+                  ],
+                  [
+                    29.5,
+                    159.5
+                  ],
+                  [
+                    29.9,
+                    200
+                  ],
+                  [
+                    30,
+                    210
+                  ],
+                  [
+                    30.5,
+                    261
+                  ],
+                  [
+                    31,
+                    310
+                  ],
+                  [
+                    31.4,
+                    350
+                  ]
+                ],
+                "center": [
+                  0.25,
+                  0.25
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/alt/alt.ac",
@@ -498,7 +709,130 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle100"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.36,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "needle1000"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.036,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "needle10000"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.0036,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "inhg"
+            ],
+            "steps": [
+              {
+                "kind": "rotate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 1,
+                "offset": 0,
+                "axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "table": [
+                  [
+                    27.9,
+                    0
+                  ],
+                  [
+                    28,
+                    9.35
+                  ],
+                  [
+                    28.5,
+                    59
+                  ],
+                  [
+                    29,
+                    109
+                  ],
+                  [
+                    29.5,
+                    159.5
+                  ],
+                  [
+                    29.9,
+                    200
+                  ],
+                  [
+                    30,
+                    210
+                  ],
+                  [
+                    30.5,
+                    261
+                  ],
+                  [
+                    31,
+                    310
+                  ],
+                  [
+                    31.4,
+                    350
+                  ]
+                ],
+                "center": [
+                  0.25,
+                  0.25
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/asi/asi.ac",
@@ -532,7 +866,101 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "asi-needle1"
+            ],
+            "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+            "table": [
+              [
+                -999,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                7
+              ],
+              [
+                20,
+                25
+              ],
+              [
+                30,
+                65
+              ],
+              [
+                40,
+                110
+              ],
+              [
+                50,
+                135
+              ],
+              [
+                60,
+                154
+              ],
+              [
+                70,
+                171
+              ],
+              [
+                80,
+                188
+              ],
+              [
+                90,
+                211
+              ],
+              [
+                100,
+                237
+              ],
+              [
+                110,
+                261
+              ],
+              [
+                120,
+                283
+              ],
+              [
+                130,
+                304
+              ],
+              [
+                140,
+                325
+              ],
+              [
+                150,
+                345
+              ],
+              [
+                999,
+                345
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/asi/asi.ac",
@@ -566,7 +994,101 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "asi-needle1"
+            ],
+            "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+            "table": [
+              [
+                -999,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                7
+              ],
+              [
+                20,
+                25
+              ],
+              [
+                30,
+                65
+              ],
+              [
+                40,
+                110
+              ],
+              [
+                50,
+                135
+              ],
+              [
+                60,
+                154
+              ],
+              [
+                70,
+                171
+              ],
+              [
+                80,
+                188
+              ],
+              [
+                90,
+                211
+              ],
+              [
+                100,
+                237
+              ],
+              [
+                110,
+                261
+              ],
+              [
+                120,
+                283
+              ],
+              [
+                130,
+                304
+              ],
+              [
+                140,
+                325
+              ],
+              [
+                150,
+                345
+              ],
+              [
+                999,
+                345
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/chronograph/chronograph.ac",
@@ -600,7 +1122,82 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "HourHand"
+            ],
+            "prop": "instrumentation/clock/indicated-sec",
+            "factor": 0.00833333333333333,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "MinuteHand"
+            ],
+            "prop": "instrumentation/clock/indicated-sec",
+            "factor": 0.1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "SecondHand"
+            ],
+            "prop": "instrumentation/clock/elapsed-sec",
+            "factor": 6,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "ElapsedMinutesHand"
+            ],
+            "prop": "instrumentation/clock/elapsed-sec",
+            "factor": 0.1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/fuel/fflowgauge.ac",
@@ -634,7 +1231,37 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "engines/engine[0]/fuel-flow-gph",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                119,
+                240
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/fuel/fuelqty.ac",
@@ -702,7 +1329,64 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "face"
+            ],
+            "prop": "instrumentation/magnetic-compass/indicated-heading-deg",
+            "factor": 1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "needle1"
+            ],
+            "prop": "instrumentation/adf/indicated-bearing-deg",
+            "factor": -1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "needle2"
+            ],
+            "prop": "instrumentation/adf/indicated-bearing-deg",
+            "factor": -1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/gyrocomp/gyro-compass.ac",
@@ -736,7 +1420,64 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "face"
+            ],
+            "prop": "instrumentation/magnetic-compass/indicated-heading-deg",
+            "factor": 1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "needle1"
+            ],
+            "prop": "instrumentation/adf/indicated-bearing-deg",
+            "factor": -1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "needle2"
+            ],
+            "prop": "instrumentation/adf/indicated-bearing-deg",
+            "factor": -1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/ILS/ils.ac",
@@ -770,7 +1511,130 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "translate",
+            "objects": [
+              "GSNeedle"
+            ],
+            "prop": "instrumentation/nav/gs-needle-deflection",
+            "table": [
+              [
+                -10,
+                -0.05
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0.05
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "VORNeedle"
+            ],
+            "prop": "instrumentation/nav/heading-needle-deflection",
+            "table": [
+              [
+                -10,
+                -0.018
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0.018
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "Course001"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/radials/selected-deg",
+                "factor": -0.1,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "Course010"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/radials/selected-deg",
+                "factor": -0.01,
+                "offset": 0,
+                "step": 10,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "Course100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/radials/selected-deg",
+                "factor": -0.001,
+                "offset": 0,
+                "step": 100,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/radaralt/rad-alt.ac",
@@ -804,7 +1668,108 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Needle"
+            ],
+            "prop": "position/altitude-agl-ft",
+            "table": [
+              [
+                -9999,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                -160
+              ],
+              [
+                1000,
+                -180
+              ],
+              [
+                1500,
+                -200
+              ],
+              [
+                2000,
+                -220
+              ],
+              [
+                2500,
+                -240
+              ],
+              [
+                3000,
+                -260
+              ],
+              [
+                30000,
+                -260
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "DH_Marker"
+            ],
+            "prop": "instrumentation/radar-altimeter/decision-height",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                -160
+              ],
+              [
+                1000,
+                -180
+              ],
+              [
+                1500,
+                -200
+              ],
+              [
+                2000,
+                -220
+              ],
+              [
+                2500,
+                -240
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/RPM/rpm.ac",
@@ -872,7 +1837,79 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "drum"
+            ],
+            "prop": "orientation/roll-deg",
+            "origin": [
+              -0.0113,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "drum"
+            ],
+            "prop": "orientation/pitch-deg",
+            "factor": 1.5,
+            "origin": [
+              -0.0117,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "ring"
+            ],
+            "prop": "orientation/roll-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "bank-index"
+            ],
+            "prop": "orientation/roll-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/Turn/Turn.ac",
@@ -906,7 +1943,48 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "instrumentation/turn-indicator/indicated-turn-rate",
+            "factor": 20,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "ball"
+            ],
+            "prop": "instrumentation/slip-skid-ball/indicated-slip-skid",
+            "factor": 21,
+            "min": -19,
+            "max": 19,
+            "origin": [
+              0,
+              0.05,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/vsi/vsi.ac",
@@ -940,7 +2018,65 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "instrumentation/vertical-speed-indicator/indicated-speed-fpm",
+            "table": [
+              [
+                -2000,
+                -173.5
+              ],
+              [
+                -1500,
+                -131.5
+              ],
+              [
+                -1000,
+                -81.5
+              ],
+              [
+                -500,
+                -35.3
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                35.7
+              ],
+              [
+                1000,
+                81.5
+              ],
+              [
+                1500,
+                131
+              ],
+              [
+                2000,
+                172.9
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/vsi/vsi.ac",
@@ -974,7 +2110,65 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "instrumentation/vertical-speed-indicator/indicated-speed-fpm",
+            "table": [
+              [
+                -2000,
+                -173.5
+              ],
+              [
+                -1500,
+                -131.5
+              ],
+              [
+                -1000,
+                -81.5
+              ],
+              [
+                -500,
+                -35.3
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                35.7
+              ],
+              [
+                1000,
+                81.5
+              ],
+              [
+                1500,
+                131
+              ],
+              [
+                2000,
+                172.9
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/map/map.ac",
@@ -1528,7 +2722,9 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Pedestal/panels/arc51bx/arc51bx.ac",
@@ -1630,7 +2826,124 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [],
+        "texanim": [
+          {
+            "objects": [
+              "khz001"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/selected-khz",
+                "factor": -0.2,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "khz010"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/selected-khz",
+                "factor": -0.01000001,
+                "offset": 0,
+                "step": 10,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "khz100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/selected-khz",
+                "factor": -0.00100001,
+                "offset": 0,
+                "step": 100,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "mhz001"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/selected-mhz",
+                "factor": -0.1,
+                "offset": 0,
+                "step": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "mhz010"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/selected-mhz",
+                "factor": -0.01,
+                "offset": 0,
+                "step": 10,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "mhz100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/selected-mhz",
+                "factor": -0.001,
+                "offset": 0,
+                "step": 100,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Pedestal/panels/arc134/arc134.ac",
@@ -1664,7 +2977,124 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [],
+        "texanim": [
+          {
+            "objects": [
+              "khz001"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/selected-khz",
+                "factor": -0.1,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "khz010"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/selected-khz",
+                "factor": -0.01000001,
+                "offset": 0,
+                "step": 10,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "khz100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/selected-khz",
+                "factor": -0.00100001,
+                "offset": 0,
+                "step": 100,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "mhz001"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/selected-mhz",
+                "factor": -0.1,
+                "offset": 0,
+                "step": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "mhz010"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/selected-mhz",
+                "factor": -0.01,
+                "offset": 0,
+                "step": 10,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "mhz100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/selected-mhz",
+                "factor": -0.001,
+                "offset": 0,
+                "step": 100,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Pedestal/panels/arn82/arn82.ac",
@@ -1698,7 +3128,105 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [],
+        "texanim": [
+          {
+            "objects": [
+              "freqdisplay0"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/frequencies/selected-khz",
+                "factor": -0.1,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "freqdisplay1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/frequencies/selected-khz",
+                "factor": -0.01,
+                "offset": 0,
+                "step": 10,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "freqdisplay2"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/frequencies/selected-khz",
+                "factor": -0.001,
+                "offset": 0,
+                "step": 100,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "freqdisplay3"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/frequencies/selected-khz",
+                "factor": -0.0001,
+                "offset": 0,
+                "step": 1000,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "freqdisplay4"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/frequencies/selected-khz",
+                "factor": -0.00001,
+                "offset": 0,
+                "step": 10000,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Pedestal/panels/arn83/arn83.ac",
@@ -1732,7 +3260,67 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "freqband"
+            ],
+            "prop": "instrumentation/adf/frequencies/freqpos",
+            "factor": 0.0459,
+            "offset": 20,
+            "origin": [
+              0,
+              -0.023,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "pointer"
+            ],
+            "prop": "instrumentation/adf/in-range",
+            "factor": -90,
+            "origin": [
+              -0.018,
+              -0.001,
+              -0.05
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "freqband"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/adf/frequencies/freqbandselect",
+                "factor": 1.075,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Pedestal/panels/c6533/c6533.ac",
@@ -2060,7 +3648,316 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "groups": {
+          "AnimeTete": [
+            "tete",
+            "casque",
+            "lunettes"
+          ]
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/elevator",
+            "factor": -15,
+            "origin": [
+              0.366,
+              0.411,
+              -0.005
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -25,
+            "origin": [
+              0.366,
+              0.411,
+              -0.005
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": -10,
+            "origin": [
+              0.366,
+              0.411,
+              -0.005
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "brasG",
+              "avantbrasG"
+            ],
+            "prop": "controls/engines/engine[0]/throttle",
+            "factor": 20,
+            "origin": [
+              0.4304,
+              0.319,
+              0.288
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "avantbrasG"
+            ],
+            "prop": "controls/engines/engine[0]/throttle",
+            "factor": -55,
+            "origin": [
+              0.4083,
+              -0.0371,
+              0.288
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "brasD",
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/elevator",
+            "table": [
+              [
+                -1,
+                -20
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                25
+              ]
+            ],
+            "origin": [
+              0.4032,
+              0.3138,
+              -0.202
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/elevator",
+            "table": [
+              [
+                -1,
+                30
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -50
+              ]
+            ],
+            "origin": [
+              0.1938,
+              0.0782,
+              -0.202
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "brasD",
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/aileron",
+            "table": [
+              [
+                -1,
+                25
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -20
+              ]
+            ],
+            "origin": [
+              0.4032,
+              0.3138,
+              -0.202
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/aileron",
+            "table": [
+              [
+                -1,
+                -25
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                15
+              ]
+            ],
+            "origin": [
+              0.1938,
+              0.0782,
+              -0.202
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "cuisseG",
+              "jambeG",
+              "piedG"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 10,
+            "origin": [
+              0.237,
+              -0.065,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "jambeG",
+              "piedG"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 16,
+            "origin": [
+              -0.132,
+              -0.008,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "cuisseD",
+              "jambeD",
+              "piedD"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 10,
+            "origin": [
+              0.237,
+              -0.065,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "jambeD",
+              "piedD"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 16,
+            "origin": [
+              -0.132,
+              -0.008,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Pilot/general_pilot.ac",
@@ -2082,7 +3979,316 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "groups": {
+          "AnimeTete": [
+            "tete",
+            "casque",
+            "lunettes"
+          ]
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/elevator",
+            "factor": -15,
+            "origin": [
+              0.366,
+              0.411,
+              -0.005
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -25,
+            "origin": [
+              0.366,
+              0.411,
+              -0.005
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": -10,
+            "origin": [
+              0.366,
+              0.411,
+              -0.005
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "brasG",
+              "avantbrasG"
+            ],
+            "prop": "controls/engines/engine[0]/throttle",
+            "factor": 20,
+            "origin": [
+              0.4304,
+              0.319,
+              0.288
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "avantbrasG"
+            ],
+            "prop": "controls/engines/engine[0]/throttle",
+            "factor": -55,
+            "origin": [
+              0.4083,
+              -0.0371,
+              0.288
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "brasD",
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/elevator",
+            "table": [
+              [
+                -1,
+                -20
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                25
+              ]
+            ],
+            "origin": [
+              0.4032,
+              0.3138,
+              -0.202
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/elevator",
+            "table": [
+              [
+                -1,
+                30
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -50
+              ]
+            ],
+            "origin": [
+              0.1938,
+              0.0782,
+              -0.202
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "brasD",
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/aileron",
+            "table": [
+              [
+                -1,
+                25
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -20
+              ]
+            ],
+            "origin": [
+              0.4032,
+              0.3138,
+              -0.202
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/aileron",
+            "table": [
+              [
+                -1,
+                -25
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                15
+              ]
+            ],
+            "origin": [
+              0.1938,
+              0.0782,
+              -0.202
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "cuisseG",
+              "jambeG",
+              "piedG"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 10,
+            "origin": [
+              0.237,
+              -0.065,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "jambeG",
+              "piedG"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 16,
+            "origin": [
+              -0.132,
+              -0.008,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "cuisseD",
+              "jambeD",
+              "piedD"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 10,
+            "origin": [
+              0.237,
+              -0.065,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "jambeD",
+              "piedD"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 16,
+            "origin": [
+              -0.132,
+              -0.008,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Seats/pilotseat.ac",
@@ -2170,7 +4376,108 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "stickgrippilot"
+            ],
+            "prop": "controls/flight/elevator",
+            "factor": 9,
+            "offset": -5,
+            "origin": [
+              0.0727,
+              -0.5134,
+              -0.5048
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "stickgrippilot"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": 7,
+            "origin": [
+              0.0727,
+              -0.5134,
+              -0.5048
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "stickgripcopilot"
+            ],
+            "prop": "controls/flight/elevator",
+            "factor": 9,
+            "offset": -5,
+            "origin": [
+              0.0727,
+              -0.5134,
+              0.5048
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "stickgripcopilot"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": 7,
+            "origin": [
+              0.0727,
+              -0.5134,
+              0.5048
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "collectivestickpilot",
+              "sl_switch",
+              "ldglt_switch",
+              "ldgltext_switch",
+              "search_cont",
+              "collectivestickcopilot",
+              "switchcopilot"
+            ],
+            "prop": "controls/engines/engine/throttle",
+            "factor": -17.5,
+            "origin": [
+              0.5519,
+              -0.5085,
+              -0.194
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/controls/pedals.ac",
@@ -2204,7 +4511,84 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "rightverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0.0034,
+              0.0479,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "rightpedal",
+              "rightverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "leftverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0.0034,
+              0.0479,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "leftpedal",
+              "leftverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/controls/pedals.ac",
@@ -2238,7 +4622,84 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "rightverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0.0034,
+              0.0479,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "rightpedal",
+              "rightverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "leftverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0.0034,
+              0.0479,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "leftpedal",
+              "leftverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/controls/pedals.ac",
@@ -2272,7 +4733,84 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "rightverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0.0034,
+              0.0479,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "rightpedal",
+              "rightverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "leftverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0.0034,
+              0.0479,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "leftpedal",
+              "leftverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/controls/pedals.ac",
@@ -2306,7 +4844,84 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "rightverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0.0034,
+              0.0479,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "rightpedal",
+              "rightverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "leftverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0.0034,
+              0.0479,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "leftpedal",
+              "leftverin"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/pedals/pedals.ac",
@@ -2328,7 +4943,84 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "verinL",
+              "pedalL"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              -0.1335,
+              -0.0302,
+              0.0786
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "verinL"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -20,
+            "origin": [
+              -0.13,
+              0.0199,
+              0.0891
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "verinR",
+              "pedalR"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -20,
+            "origin": [
+              -0.1335,
+              -0.0302,
+              -0.0786
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "verinR"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              -0.1298,
+              0.0199,
+              -0.0667
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/pedals/pedals.ac",
@@ -2350,7 +5042,84 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "verinL",
+              "pedalL"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              -0.1335,
+              -0.0302,
+              0.0786
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "verinL"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -20,
+            "origin": [
+              -0.13,
+              0.0199,
+              0.0891
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "verinR",
+              "pedalR"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -20,
+            "origin": [
+              -0.1335,
+              -0.0302,
+              -0.0786
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "verinR"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 20,
+            "origin": [
+              -0.1298,
+              0.0199,
+              -0.0667
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/rotorbrake/rotorbrake.ac",

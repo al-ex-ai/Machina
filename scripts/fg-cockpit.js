@@ -8,7 +8,16 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, normalize, relative, basename } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const [root, modelFile, top] = process.argv.slice(2);
+const [root, modelFile, top] = process.argv.slice(2).filter(a => !a.startsWith('--set='));
+// --set=<property>=<value>: the variant the model was imported as (scripts/import-fg-interior.js --set), so the
+// files pair with the same placements.
+const SET = new Map(process.argv.filter(a => a.startsWith('--set=')).map(a => { const kv = a.slice(6), i = kv.lastIndexOf('='); return [kv.slice(0, i).replace(/^\//, ''), kv.slice(i + 1)]; }));
+const shown = block => {
+  const c = /<condition>([\s\S]*?)<\/condition>/.exec(block)?.[1];
+  if (!c) return true;
+  for (const m of c.matchAll(/<equals>\s*<property>\s*\/?([^<]+?)\s*<\/property>\s*<value>\s*([^<]*?)\s*<\/value>\s*<\/equals>/g)) if (SET.has(m[1]) && SET.get(m[1]) !== m[2]) return false;
+  return true;
+};
 if (!root || !modelFile || !top) { console.error('Usage: node scripts/fg-cockpit.js <aircraftRoot> <model.json> Models/<top>.xml'); process.exit(1); }
 const aircraftName = basename(normalize(root));
 
@@ -30,7 +39,7 @@ function walk(xmlPath, depth) {
   seen.add(key);
   const text = readFileSync(xmlPath, 'latin1').replace(/<!--[\s\S]*?-->/g, '');
   const dir = dirname(xmlPath);
-  const own = text.replace(/<(model|animation|text|light|effect|particlesystem|params)>[\s\S]*?<\/\1>/g, '');
+  const own = text.replace(/<([\w-]+)\s[^>]*>[^<]*<\/\1>/g, '').replace(/<(model|animation|text|light|effect|particlesystem|params)>[\s\S]*?<\/\1>/g, '');
   const ownPath = /<path>\s*([^<]+?)\s*<\/path>/.exec(own)?.[1];
   if (ownPath && /\.ac$/i.test(ownPath)) {
     const ac = resolvePath(ownPath, dir);
@@ -38,7 +47,7 @@ function walk(xmlPath, depth) {
   }
   for (const [, b] of text.matchAll(/<model>([\s\S]*?)<\/model>/g)) {
     const p = /<path>\s*([^<]+?)\s*<\/path>/.exec(b)?.[1];
-    if (!p) continue;
+    if (!p || !shown(b)) continue;
     const target = resolvePath(p, dir);
     if (!target) continue;
     if (/\.xml$/i.test(target)) walk(target, depth + 1);

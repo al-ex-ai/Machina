@@ -23,6 +23,27 @@
     "engine_type": "Klimov TV3-117VMA turboshaft, 2,200 shp",
     "seats": "1 pilot"
   },
+  "takeoff": {
+    "vr_kt": 70,
+    "roll_m": 540,
+    "hover_ft": 5,
+    "climb_fpm": 1500,
+    "pitch_deg": -3,
+    "note": "Approximate",
+    "cockpit": {
+      "still": {
+        "controls": "the package draws the cockpit without a separate cyclic stick or pedals, so there is nothing to move",
+        "throttle": "the package draws no collective lever in the cockpit, so there is nothing to move"
+      }
+    }
+  },
+  "landing": {
+    "vapp_kt": 65,
+    "roll_m": 30,
+    "glide_deg": 8,
+    "from_m": 60,
+    "note": "Approximate"
+  },
   "sources": [
     {
       "label": "Wikipedia: Kamov Ka-50",
@@ -185,7 +206,356 @@
     },
     "files": [
       {
-        "file": "Models/ka50.ac"
+        "file": "Models/ka50.ac",
+        "groups": {
+          "DirectionComplete": [
+            "direction",
+            "trimdir"
+          ],
+          "TrainAvant": [
+            "roueA",
+            "axeAH",
+            "axeAB"
+          ],
+          "TrainGauche": [
+            "roueG",
+            "axeG1",
+            "axeG2",
+            "axeG3",
+            "axeG4"
+          ],
+          "TrainDroit": [
+            "roueD",
+            "axeD1",
+            "axeD2",
+            "axeD3",
+            "axeD4"
+          ]
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "DirectionComplete"
+            ],
+            "prop": "surface-positions/rudder-pos-norm",
+            "factor": -15,
+            "origin": [
+              7.191,
+              0.341,
+              0
+            ],
+            "axis": [
+              0.227639,
+              0.973746,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "profondeurG"
+            ],
+            "prop": "surface-positions/elevator-pos-norm",
+            "factor": 15,
+            "origin": [
+              4.777,
+              0.56,
+              1.494
+            ],
+            "axis": [
+              0.066752,
+              0,
+              -0.99777
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "profondeurD"
+            ],
+            "prop": "surface-positions/elevator-pos-norm",
+            "factor": 15,
+            "origin": [
+              4.853,
+              0.56,
+              -0.358
+            ],
+            "axis": [
+              -0.066752,
+              0,
+              -0.99777
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "TrainAvant"
+            ],
+            "prop": "gear/gear[0]/position-norm",
+            "table": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                -75
+              ]
+            ],
+            "origin": [
+              -3.465,
+              -0.743,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "TrainGauche"
+            ],
+            "prop": "gear/gear[1]/position-norm",
+            "table": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                35
+              ]
+            ],
+            "origin": [
+              0.89,
+              -0.235,
+              0.893
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "TrainGauche"
+            ],
+            "prop": "gear/gear[1]/position-norm",
+            "table": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                -55
+              ]
+            ],
+            "origin": [
+              0.89,
+              -0.235,
+              0.893
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "TrainDroit"
+            ],
+            "prop": "gear/gear[2]/position-norm",
+            "table": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                -35
+              ]
+            ],
+            "origin": [
+              0.89,
+              -0.235,
+              -0.893
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "TrainDroit"
+            ],
+            "prop": "gear/gear[2]/position-norm",
+            "table": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                -55
+              ]
+            ],
+            "origin": [
+              0.89,
+              -0.235,
+              -0.893
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "porteAG"
+            ],
+            "prop": "gear/gear[1]/position-norm",
+            "table": [
+              [
+                1,
+                0
+              ],
+              [
+                0.5,
+                0
+              ],
+              [
+                0,
+                35
+              ]
+            ],
+            "origin": [
+              0.899,
+              -0.067,
+              0.923
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "porteAD"
+            ],
+            "prop": "gear/gear[2]/position-norm",
+            "table": [
+              [
+                1,
+                0
+              ],
+              [
+                0.5,
+                0
+              ],
+              [
+                0,
+                -35
+              ]
+            ],
+            "origin": [
+              0.899,
+              -0.067,
+              -0.923
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "porteG"
+            ],
+            "prop": "gear/gear[1]/position-norm",
+            "table": [
+              [
+                1,
+                0
+              ],
+              [
+                0.2,
+                -50
+              ],
+              [
+                0.8,
+                -50
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "origin": [
+              1.145,
+              -0.067,
+              0.923
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "porteD"
+            ],
+            "prop": "gear/gear[2]/position-norm",
+            "table": [
+              [
+                1,
+                0
+              ],
+              [
+                0.2,
+                50
+              ],
+              [
+                0.8,
+                50
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "origin": [
+              1.145,
+              -0.067,
+              -0.923
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/interior.ac",
@@ -283,7 +653,103 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "AttitudeBall"
+            ],
+            "prop": "orientation/roll-deg",
+            "factor": 1,
+            "origin": [
+              -0.051,
+              -0.001,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AttitudeBall"
+            ],
+            "prop": "orientation/pitch-deg",
+            "factor": 1,
+            "origin": [
+              -0.051,
+              -0.001,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "SkyPointer"
+            ],
+            "prop": "orientation/roll-deg",
+            "factor": 1,
+            "origin": [
+              -0.051,
+              -0.001,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "slip-ball"
+            ],
+            "prop": "instrumentation/slip-skid-ball/indicated-slip-skid",
+            "factor": 20,
+            "min": -13,
+            "max": 13,
+            "origin": [
+              -0.051,
+              -0.001,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "bank-index"
+            ],
+            "prop": "orientation/roll-deg",
+            "min": -120,
+            "max": 120,
+            "origin": [
+              -0.051,
+              -0.001,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/ai2/ai.ac",
@@ -317,7 +783,50 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "background",
+              "scale",
+              "float"
+            ],
+            "prop": "orientation/roll-deg",
+            "factor": 1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "float"
+            ],
+            "prop": "orientation/pitch-deg",
+            "factor": -0.0002,
+            "min": -0.1,
+            "max": 0.1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/vsi/vsi.ac",
@@ -351,7 +860,57 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "instrumentation/vertical-speed-indicator/indicated-speed-fpm",
+            "table": [
+              [
+                -2000,
+                -170
+              ],
+              [
+                -1000,
+                -85
+              ],
+              [
+                -500,
+                -42.5
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                42.5
+              ],
+              [
+                1000,
+                85
+              ],
+              [
+                1500,
+                170
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/hsi/hsi.ac",
@@ -385,7 +944,279 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "HSI.navbrg"
+            ],
+            "prop": "orientation/heading-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "HSI.crsneedle",
+              "HSI.crsdeflection",
+              "toflag",
+              "fromflag"
+            ],
+            "prop": "instrumentation/nav/radials/selected-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "HSI.crsdeflection"
+            ],
+            "prop": "instrumentation/nav/heading-needle-deflection",
+            "table": [
+              [
+                -5,
+                -0.0117
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                5,
+                0.0117
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "HSI.navbrg"
+            ],
+            "prop": "instrumentation/nav/heading-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "gs.needle"
+            ],
+            "prop": "instrumentation/nav/gs-needle-deflection",
+            "table": [
+              [
+                -2,
+                -0.0133
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0.0133
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "HSI.crsknob"
+            ],
+            "prop": "instrumentation/nav/radials/selected-deg",
+            "factor": 2,
+            "origin": [
+              0,
+              -0.034,
+              0.044
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "HSI.crs100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/radials/selected-deg",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "HSI.crs10"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/radials/selected-deg",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "HSI.crs1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/radials/selected-deg",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "HSI.dst100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/nav-distance",
+                "factor": 5.39956803e-7,
+                "offset": 0,
+                "step": 185200,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "HSI.dst10"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/nav-distance",
+                "factor": 0.00000539956803,
+                "offset": 0,
+                "step": 18520,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "HSI.dst1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/nav-distance",
+                "factor": 0.0000539956803,
+                "offset": 0,
+                "step": 1852,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "HSI.dst0"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav/nav-distance",
+                "factor": 0.000539956803,
+                "offset": 0,
+                "step": 185.2,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/accel/accel.ac",
@@ -453,7 +1284,95 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "Needle1"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.36,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Needle2"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.036,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "Needle3"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.0036,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "PressureDial"
+            ],
+            "prop": "instrumentation/altimeter/setting-inhg",
+            "table": [
+              [
+                28,
+                -200
+              ],
+              [
+                30,
+                0
+              ],
+              [
+                31.3,
+                130
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/asi/asi.ac",
@@ -487,7 +1406,85 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                20,
+                23
+              ],
+              [
+                30,
+                45
+              ],
+              [
+                40,
+                71
+              ],
+              [
+                50,
+                105
+              ],
+              [
+                60,
+                135
+              ],
+              [
+                70,
+                167
+              ],
+              [
+                80,
+                194
+              ],
+              [
+                90,
+                219
+              ],
+              [
+                100,
+                243
+              ],
+              [
+                110,
+                267
+              ],
+              [
+                120,
+                292
+              ],
+              [
+                130,
+                314
+              ],
+              [
+                140,
+                338
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/ralt/ralt.ac",
@@ -521,7 +1518,144 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "position/altitude-agl-ft",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                25,
+                342.07
+              ],
+              [
+                50,
+                322.3
+              ],
+              [
+                100,
+                282.88
+              ],
+              [
+                150,
+                237
+              ],
+              [
+                200,
+                93
+              ],
+              [
+                400,
+                127
+              ],
+              [
+                500,
+                200
+              ],
+              [
+                1000,
+                180
+              ],
+              [
+                1500,
+                160
+              ],
+              [
+                2000,
+                140
+              ],
+              [
+                2500,
+                120
+              ],
+              [
+                2700,
+                90
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "bug"
+            ],
+            "prop": "instrumentation/radar-altimeter/decision-height",
+            "table": [
+              [
+                0,
+                359
+              ],
+              [
+                50,
+                344
+              ],
+              [
+                100,
+                330
+              ],
+              [
+                200,
+                298
+              ],
+              [
+                300,
+                267
+              ],
+              [
+                400,
+                233
+              ],
+              [
+                500,
+                200
+              ],
+              [
+                1000,
+                180
+              ],
+              [
+                1500,
+                160
+              ],
+              [
+                2000,
+                140
+              ],
+              [
+                2500,
+                120
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/rpm/rpm.ac",
@@ -623,7 +1757,64 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "CLOCK.HourHand"
+            ],
+            "prop": "instrumentation/clock/indicated-sec",
+            "factor": 0.00833333333333333,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "CLOCK.MinuteHand"
+            ],
+            "prop": "instrumentation/clock/indicated-sec",
+            "factor": 0.1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "CLOCK.SecondHand"
+            ],
+            "prop": "instrumentation/clock/indicated-sec",
+            "factor": 6,
+            "origin": [
+              0,
+              -0.0133,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/bladeangle/bladeangle.ac",
@@ -1037,7 +2228,61 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "ball"
+            ],
+            "prop": "instrumentation/magnetic-compass/indicated-heading-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "ball"
+            ],
+            "prop": "instrumentation/attitude-indicator/internal-pitch-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "ball"
+            ],
+            "prop": "instrumentation/attitude-indicator/internal-roll-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/Warning/warning.ac",
@@ -1105,7 +2350,9 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/screen/mfd_Radar.ac",
@@ -1151,7 +2398,45 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "horizon"
+            ],
+            "prop": "orientation/roll-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "scan_marker"
+            ],
+            "prop": "instrumentation/radar2/sweep-marker-norm",
+            "factor": 0.0422,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/screen/radar-screen.ac",
@@ -1197,7 +2482,50 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [],
+        "texanim": [
+          {
+            "objects": [
+              "miles-drum-1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/radar/range-selected",
+                "factor": 0.1,
+                "offset": -1,
+                "step": 1,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "miles-drum-2"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/radar/range-selected",
+                "factor": 0.01,
+                "offset": -10,
+                "step": 10,
+                "scroll": 0.5,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panel/Instruments/egt/egt.ac",
@@ -1287,7 +2615,70 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "groups": {
+          "AnimeTete": [
+            "lunettes",
+            "tete"
+          ]
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "surface-positions/elevator-pos-norm",
+            "factor": -15,
+            "origin": [
+              0.074,
+              0.359,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "surface-positions/rudder-pos-norm",
+            "factor": -25,
+            "origin": [
+              0.074,
+              0.359,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "surface-positions/left-aileron-pos-norm",
+            "factor": -10,
+            "origin": [
+              0.074,
+              0.359,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Externals/MainRotor/mainrotor.ac",

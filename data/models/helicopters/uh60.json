@@ -22,6 +22,21 @@
     "engine_type": "General Electric T700-GE-701C turboshaft, 1,890 shp",
     "seats": "2 pilots, 2 crew chiefs plus 11 troops"
   },
+  "takeoff": {
+    "vr_kt": 75,
+    "roll_m": 620,
+    "hover_ft": 5,
+    "climb_fpm": 1500,
+    "pitch_deg": -3,
+    "note": "Approximate"
+  },
+  "landing": {
+    "vapp_kt": 65,
+    "roll_m": 30,
+    "glide_deg": 8,
+    "from_m": 60,
+    "note": "Approximate"
+  },
   "sources": [
     {
       "label": "Wikipedia: Sikorsky UH-60 Black Hawk",
@@ -169,7 +184,39 @@
     },
     "files": [
       {
-        "file": "Models/uh60.ac"
+        "file": "Models/uh60.ac",
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "elevator"
+            ],
+            "prop": "surface-positions/elevator-pos-norm",
+            "table": [
+              [
+                -0.04,
+                -9.66
+              ],
+              [
+                0.04,
+                45.88
+              ]
+            ],
+            "origin": [
+              5.929,
+              -0.625,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {
+          "surface-positions/elevator-pos-norm": -0.026086
+        }
       },
       {
         "file": "Models/Interior/interior.ac",
@@ -1687,7 +1734,103 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "AttitudeBall"
+            ],
+            "prop": "orientation/roll-deg",
+            "factor": 1,
+            "origin": [
+              -0.056,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AttitudeBall"
+            ],
+            "prop": "orientation/pitch-deg",
+            "factor": 1,
+            "origin": [
+              -0.056,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "SkyPointer"
+            ],
+            "prop": "orientation/roll-deg",
+            "factor": 1,
+            "origin": [
+              -0.056,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "slip-ball"
+            ],
+            "prop": "instrumentation/slip-skid-ball/indicated-slip-skid",
+            "factor": 8,
+            "min": -13,
+            "max": 13,
+            "origin": [
+              -0.056,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "bank-index"
+            ],
+            "prop": "orientation/roll-deg",
+            "min": -120,
+            "max": 120,
+            "origin": [
+              -0.056,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/ai/ai.ac",
@@ -1721,7 +1864,103 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "AttitudeBall"
+            ],
+            "prop": "orientation/roll-deg",
+            "factor": 1,
+            "origin": [
+              -0.056,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AttitudeBall"
+            ],
+            "prop": "orientation/pitch-deg",
+            "factor": 1,
+            "origin": [
+              -0.056,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "SkyPointer"
+            ],
+            "prop": "orientation/roll-deg",
+            "factor": 1,
+            "origin": [
+              -0.056,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "slip-ball"
+            ],
+            "prop": "instrumentation/slip-skid-ball/indicated-slip-skid",
+            "factor": 8,
+            "min": -13,
+            "max": 13,
+            "origin": [
+              -0.056,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "bank-index"
+            ],
+            "prop": "orientation/roll-deg",
+            "min": -120,
+            "max": 120,
+            "origin": [
+              -0.056,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/alt/alt.ac",
@@ -1755,7 +1994,130 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle100"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.36,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "needle1000"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.036,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "needle10000"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.0036,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "inhg"
+            ],
+            "steps": [
+              {
+                "kind": "rotate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 1,
+                "offset": 0,
+                "axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "table": [
+                  [
+                    27.9,
+                    0
+                  ],
+                  [
+                    28,
+                    9.35
+                  ],
+                  [
+                    28.5,
+                    59
+                  ],
+                  [
+                    29,
+                    109
+                  ],
+                  [
+                    29.5,
+                    159.5
+                  ],
+                  [
+                    29.9,
+                    200
+                  ],
+                  [
+                    30,
+                    210
+                  ],
+                  [
+                    30.5,
+                    261
+                  ],
+                  [
+                    31,
+                    310
+                  ],
+                  [
+                    31.4,
+                    350
+                  ]
+                ],
+                "center": [
+                  0.25,
+                  0.25
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/alt/alt.ac",
@@ -1789,7 +2151,130 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle100"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.36,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "needle1000"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.036,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "needle10000"
+            ],
+            "prop": "instrumentation/altimeter/indicated-altitude-ft",
+            "factor": 0.0036,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "inhg"
+            ],
+            "steps": [
+              {
+                "kind": "rotate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 1,
+                "offset": 0,
+                "axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "table": [
+                  [
+                    27.9,
+                    0
+                  ],
+                  [
+                    28,
+                    9.35
+                  ],
+                  [
+                    28.5,
+                    59
+                  ],
+                  [
+                    29,
+                    109
+                  ],
+                  [
+                    29.5,
+                    159.5
+                  ],
+                  [
+                    29.9,
+                    200
+                  ],
+                  [
+                    30,
+                    210
+                  ],
+                  [
+                    30.5,
+                    261
+                  ],
+                  [
+                    31,
+                    310
+                  ],
+                  [
+                    31.4,
+                    350
+                  ]
+                ],
+                "center": [
+                  0.25,
+                  0.25
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/asi/asi.ac",
@@ -1823,7 +2308,61 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+            "table": [
+              [
+                -999,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                50,
+                68
+              ],
+              [
+                100,
+                139
+              ],
+              [
+                150,
+                209
+              ],
+              [
+                200,
+                282
+              ],
+              [
+                250,
+                354
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/asi/asi.ac",
@@ -1857,7 +2396,61 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+            "table": [
+              [
+                -999,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                50,
+                68
+              ],
+              [
+                100,
+                139
+              ],
+              [
+                150,
+                209
+              ],
+              [
+                200,
+                282
+              ],
+              [
+                250,
+                354
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/caution/caution.ac",
@@ -1891,7 +2484,9 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/caution/caution.ac",
@@ -1925,7 +2520,9 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/combimeter/combimeter.ac",
@@ -1959,7 +2556,9 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/hsi/hsi.ac",
@@ -1993,7 +2592,170 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "hsi-ring",
+              "hdg-arrow",
+              "sphere",
+              "CrsNum.off",
+              "CrsNum.1",
+              "CrsNum.2",
+              "CrsNum.3",
+              "To",
+              "From",
+              "noNav",
+              "needle"
+            ],
+            "prop": "instrumentation/heading-indicator/indicated-heading-deg",
+            "factor": -1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "sphere",
+              "CrsNum.off",
+              "CrsNum.1",
+              "CrsNum.2",
+              "CrsNum.3",
+              "To",
+              "From",
+              "noNav",
+              "needle"
+            ],
+            "prop": "instrumentation/nav[0]/radials/selected-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "instrumentation/nav[0]/heading-needle-deflection",
+            "table": [
+              [
+                -10,
+                -0.0152
+              ],
+              [
+                10,
+                0.0152
+              ]
+            ],
+            "origin": [
+              0,
+              -0.006,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "course-knob"
+            ],
+            "prop": "instrumentation/nav[0]/radials/selected-deg",
+            "factor": -10,
+            "origin": [
+              0,
+              -0.0381,
+              0.0393
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "CrsNum.1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/radials/selected-deg",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "CrsNum.2"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/radials/selected-deg",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "CrsNum.3"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/radials/selected-deg",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/hsi/hsi.ac",
@@ -2027,7 +2789,170 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "hsi-ring",
+              "hdg-arrow",
+              "sphere",
+              "CrsNum.off",
+              "CrsNum.1",
+              "CrsNum.2",
+              "CrsNum.3",
+              "To",
+              "From",
+              "noNav",
+              "needle"
+            ],
+            "prop": "instrumentation/heading-indicator/indicated-heading-deg",
+            "factor": -1,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "sphere",
+              "CrsNum.off",
+              "CrsNum.1",
+              "CrsNum.2",
+              "CrsNum.3",
+              "To",
+              "From",
+              "noNav",
+              "needle"
+            ],
+            "prop": "instrumentation/nav[1]/radials/selected-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "instrumentation/nav[1]/heading-needle-deflection",
+            "table": [
+              [
+                -10,
+                -0.0152
+              ],
+              [
+                10,
+                0.0152
+              ]
+            ],
+            "origin": [
+              0,
+              -0.006,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "course-knob"
+            ],
+            "prop": "instrumentation/nav[1]/radials/selected-deg",
+            "factor": -10,
+            "origin": [
+              0,
+              -0.0381,
+              0.0393
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "CrsNum.1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/radials/selected-deg",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "CrsNum.2"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/radials/selected-deg",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "CrsNum.3"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/radials/selected-deg",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/prop-rpm/prop-rpm.ac",
@@ -2129,7 +3054,108 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "position/altitude-agl-ft",
+            "table": [
+              [
+                -9999,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                -160
+              ],
+              [
+                1000,
+                -180
+              ],
+              [
+                1500,
+                -200
+              ],
+              [
+                2000,
+                -220
+              ],
+              [
+                2500,
+                -240
+              ],
+              [
+                3000,
+                -260
+              ],
+              [
+                30000,
+                -260
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "marker"
+            ],
+            "prop": "instrumentation/radar-altimeter/decision-height",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                -160
+              ],
+              [
+                1000,
+                -180
+              ],
+              [
+                1500,
+                -200
+              ],
+              [
+                2000,
+                -220
+              ],
+              [
+                2500,
+                -240
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/RadarAlt/RadarAlt.ac",
@@ -2163,7 +3189,108 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "needle"
+            ],
+            "prop": "position/altitude-agl-ft",
+            "table": [
+              [
+                -9999,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                -160
+              ],
+              [
+                1000,
+                -180
+              ],
+              [
+                1500,
+                -200
+              ],
+              [
+                2000,
+                -220
+              ],
+              [
+                2500,
+                -240
+              ],
+              [
+                3000,
+                -260
+              ],
+              [
+                30000,
+                -260
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "marker"
+            ],
+            "prop": "instrumentation/radar-altimeter/decision-height",
+            "table": [
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                -160
+              ],
+              [
+                1000,
+                -180
+              ],
+              [
+                1500,
+                -200
+              ],
+              [
+                2000,
+                -220
+              ],
+              [
+                2500,
+                -240
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/torque/torque.ac",
@@ -2265,7 +3392,1645 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "ai.roll.ref"
+            ],
+            "prop": "orientation/roll-deg",
+            "origin": [
+              0.061,
+              0.027,
+              0.011
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "ai.fd.bars"
+            ],
+            "prop": "orientation/roll-deg",
+            "origin": [
+              0.061,
+              0.027,
+              0.011
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai.fd.bars"
+            ],
+            "prop": "orientation/pitch-deg",
+            "factor": 0.00135,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "asi.bug"
+            ],
+            "prop": "instrumentation/zkv1000/afcs/selected-ias-kt-diff",
+            "table": [
+              [
+                -30,
+                -0.0331
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                30,
+                0.0331
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "alt.bug"
+            ],
+            "prop": "instrumentation/zkv1000/pfd/afcs/selected-alt-ft-diff",
+            "table": [
+              [
+                -300,
+                -0.0358
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                300,
+                0.0358
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "alt.vs.ptr",
+              "alt-vspd1000",
+              "alt-vspd100",
+              "alt-vspd10",
+              "alt-vspd1"
+            ],
+            "prop": "velocities/vertical-speed-fps",
+            "table": [
+              [
+                -33.3333333,
+                -0.03
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                33.3333333,
+                0.03
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "hsi.crs.pointer",
+              "hsi.crs.deflect.ref",
+              "hsi.crs.deflection"
+            ],
+            "prop": "instrumentation/nav[0]/radials/selected-deg",
+            "origin": [
+              0.004,
+              -0.038,
+              0.011
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "hsi.crs.deflection"
+            ],
+            "prop": "instrumentation/nav[0]/heading-needle-deflection",
+            "table": [
+              [
+                -10,
+                -0.018
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0.018
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "hsi.bug.HDG"
+            ],
+            "prop": "instrumentation/zkv1000/pfd/afcs/heading-bug-deg",
+            "origin": [
+              0.062,
+              -0.038,
+              0.011
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "ai.pitch.indicator"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "orientation/pitch-deg",
+                "factor": 0.005,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "kind": "rotate",
+                "prop": "orientation/roll-deg",
+                "factor": 1,
+                "offset": 0,
+                "min": -180,
+                "max": 180,
+                "axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "center": [
+                  0.5,
+                  0.5
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "ai.background"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "orientation/pitch-deg",
+                "factor": 0.003,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "kind": "rotate",
+                "prop": "orientation/roll-deg",
+                "factor": 1,
+                "offset": 0,
+                "min": -180,
+                "max": 180,
+                "axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "center": [
+                  0.5,
+                  0.5
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "asi.tape"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+                "factor": 0.0025,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "asi.cursor.100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "asi.cursor.010"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "asi.cursor.001"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+                "factor": 0.1,
+                "offset": 0,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt.tape"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": 0.0000437,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt.cursor.10000"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": -0.00001,
+                "offset": 0,
+                "step": 10000,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt.cursor.01000"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": -0.0001,
+                "offset": 0,
+                "step": 1000,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt.cursor.00100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": -0.001,
+                "offset": 0,
+                "step": 100,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt.cursor.00011"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": -0.01,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "crs100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/radials/selected-deg",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "crs10"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/radials/selected-deg",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "crs1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/radials/selected-deg",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "tas1000"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+                "factor": 0.0001,
+                "offset": 0,
+                "step": 1000,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "tas100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "tas10"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "tas1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "ingh10"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "ingh1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "ingh01"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 1,
+                "offset": 0,
+                "step": 0.1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "ingh001"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/setting-inhg",
+                "factor": 10,
+                "offset": 0,
+                "step": 0.01,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "transp1000"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/transponder/id-code",
+                "factor": 0.0001,
+                "offset": 0,
+                "step": 1000,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "transp100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/transponder/id-code",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "transp10"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/transponder/id-code",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "transp1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/transponder/id-code",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav100.0"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/frequencies/selected-mhz",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav10.0"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/frequencies/selected-mhz",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav1.0"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/frequencies/selected-mhz",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav01.0"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/frequencies/selected-mhz",
+                "factor": 1,
+                "offset": 0,
+                "step": 0.1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav001.0"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/frequencies/selected-mhz",
+                "factor": 10,
+                "offset": 0,
+                "step": 0.01,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav100.1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/frequencies/selected-mhz",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav10.1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/frequencies/selected-mhz",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav1.1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/frequencies/selected-mhz",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav01.1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/frequencies/selected-mhz",
+                "factor": 1,
+                "offset": 0,
+                "step": 0.1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav001.1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/frequencies/selected-mhz",
+                "factor": 10,
+                "offset": 0,
+                "step": 0.01,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav100.0stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/frequencies/standby-mhz",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav10.0stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/frequencies/standby-mhz",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav1.0stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/frequencies/standby-mhz",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav01.0stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/frequencies/standby-mhz",
+                "factor": 1,
+                "offset": 0,
+                "step": 0.1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav001.0stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[0]/frequencies/standby-mhz",
+                "factor": 10,
+                "offset": 0,
+                "step": 0.01,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav100.1stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/frequencies/standby-mhz",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav10.1stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/frequencies/standby-mhz",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav1.1stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/frequencies/standby-mhz",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav01.1stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/frequencies/standby-mhz",
+                "factor": 1,
+                "offset": 0,
+                "step": 0.1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "nav001.1stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/nav[1]/frequencies/standby-mhz",
+                "factor": 10,
+                "offset": 0,
+                "step": 0.01,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com100.0"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/selected-mhz",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com10.0"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/selected-mhz",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com1.0"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/selected-mhz",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com01.0"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/selected-mhz",
+                "factor": 1,
+                "offset": 0,
+                "step": 0.1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com001.0"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/selected-mhz",
+                "factor": 10,
+                "offset": 0,
+                "step": 0.01,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com100.1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/selected-mhz",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com10.1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/selected-mhz",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com1.1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/selected-mhz",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com01.1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/selected-mhz",
+                "factor": 1,
+                "offset": 0,
+                "step": 0.1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com001.1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/selected-mhz",
+                "factor": 10,
+                "offset": 0,
+                "step": 0.01,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com100.0stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/standby-mhz",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com10.0stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/standby-mhz",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com1.0stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/standby-mhz",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com01.0stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/standby-mhz",
+                "factor": 1,
+                "offset": 0,
+                "step": 0.1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com001.0stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[0]/frequencies/standby-mhz",
+                "factor": 10,
+                "offset": 0,
+                "step": 0.01,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com100.1stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/standby-mhz",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com10.1stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/standby-mhz",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com1.1stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/standby-mhz",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com01.1stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/standby-mhz",
+                "factor": 1,
+                "offset": 0,
+                "step": 0.1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "com001.1stby"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/comm[1]/frequencies/standby-mhz",
+                "factor": 10,
+                "offset": 0,
+                "step": 0.01,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt-vspd1000"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "velocities/vertical-speed-fps",
+                "factor": 0.0001,
+                "offset": 0,
+                "step": 1000,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt-vspd100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "velocities/vertical-speed-fps",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt-vspd10"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "velocities/vertical-speed-fps",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt-vspd1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "velocities/vertical-speed-fps",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "bias": 0.005,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/zkv1000/mfd.ac",
@@ -2299,7 +5064,712 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "translate",
+            "objects": [
+              "map.alt"
+            ],
+            "prop": "instrumentation/zkv1000/map/alt",
+            "factor": 0.006873333,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "map.alt.selected"
+            ],
+            "prop": "instrumentation/zkv1000/map/alt-selected",
+            "factor": 0.006873333,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "map.alt.1min"
+            ],
+            "prop": "instrumentation/zkv1000/map/alt-1-min",
+            "factor": 0.006873333,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "cursor.leftLoad"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/thrust0",
+            "factor": 0.0257,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "cursor.rightLoad"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/thrust1",
+            "factor": 0.0257,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "cursor.leftRPM"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/rpm0",
+            "factor": 0.0257,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "cursor.rightRPM"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/rpm1",
+            "factor": 0.0257,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "eis.bar.0"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/oilt0",
+            "factor": 0.016,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "eis.bar.1"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/oilt1",
+            "factor": 0.016,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "eis.bar.2"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/egt0",
+            "factor": 0.016,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "eis.bar.3"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/egt1",
+            "factor": 0.016,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "eis.bar.4"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/volt0",
+            "factor": 0.016,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "eis.bar.5"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/volt1",
+            "factor": 0.016,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "ai.roll.ref"
+            ],
+            "prop": "orientation/roll-deg",
+            "origin": [
+              0.061,
+              0.027,
+              0.011
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "ai.fd.bars"
+            ],
+            "prop": "orientation/roll-deg",
+            "origin": [
+              0.061,
+              0.027,
+              0.011
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai.fd.bars"
+            ],
+            "prop": "orientation/pitch-deg",
+            "factor": 0.00135,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "asi.bug"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/afcs/selected-ias-kt-diff",
+            "table": [
+              [
+                -30,
+                -0.0331
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                30,
+                0.0331
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "alt.bug"
+            ],
+            "prop": "instrumentation/zkv1000/afcs/selected-alt-ft-diff",
+            "table": [
+              [
+                -300,
+                -0.0358
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                300,
+                0.0358
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "alt.vs.ptr"
+            ],
+            "prop": "velocities/vertical-speed-fps",
+            "table": [
+              [
+                -33.3333333,
+                -0.03
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                33.3333333,
+                0.03
+              ]
+            ],
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "hsi.crs.pointer",
+              "hsi.crs.deflect.ref",
+              "hsi.crs.deflection"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/cdi/course",
+            "origin": [
+              0.004,
+              -0.038,
+              0.011
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "hsi.crs.deflection"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/cdi/course-deflection",
+            "factor": 0.006,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "hsi.bug.HDG"
+            ],
+            "prop": "instrumentation/zkv1000/mfd/afcs/heading-bug-deg",
+            "origin": [
+              0.062,
+              -0.038,
+              0.011
+            ],
+            "axis": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "ai.pitch.indicator"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "orientation/pitch-deg",
+                "factor": 0.005,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "kind": "rotate",
+                "prop": "orientation/roll-deg",
+                "factor": 1,
+                "offset": 0,
+                "min": -180,
+                "max": 180,
+                "axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "center": [
+                  0.5,
+                  0.5
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "ai.background"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "orientation/pitch-deg",
+                "factor": 0.003,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "kind": "rotate",
+                "prop": "orientation/roll-deg",
+                "factor": 1,
+                "offset": 0,
+                "min": -180,
+                "max": 180,
+                "axis": [
+                  0,
+                  0,
+                  -1
+                ],
+                "center": [
+                  0.5,
+                  0.5
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "asi.tape"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+                "factor": 0.0025,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "asi.cursor.100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+                "factor": 0.001,
+                "offset": 0,
+                "step": 100,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "asi.cursor.010"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "asi.cursor.001"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/airspeed-indicator/indicated-speed-kt",
+                "factor": 0.1,
+                "offset": 0,
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt.tape"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": 0.0000437,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt.cursor.10000"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": -0.00001,
+                "offset": 0,
+                "step": 10000,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt.cursor.01000"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": -0.0001,
+                "offset": 0,
+                "step": 1000,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt.cursor.00100"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": -0.001,
+                "offset": 0,
+                "step": 100,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "alt.cursor.00011"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/altimeter/indicated-altitude-ft",
+                "factor": -0.01,
+                "offset": 0,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "hsi.crs.deflection",
+              "hsi.crs.pointer"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/zkv1000/mfd/cdi/pointer-type",
+                "factor": 0.166666667,
+                "offset": 0,
+                "axis": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "kind": "translate",
+                "prop": "instrumentation/zkv1000/mfd/cdi/from-flag",
+                "factor": 0.166666667,
+                "offset": 0,
+                "axis": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/map/map.ac",
@@ -2333,7 +5803,749 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "nav"
+            ],
+            "prop": "orientation/heading-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai0"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[0]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai0"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[0]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai1"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[1]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai1"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[1]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai2"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[2]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai2"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[2]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai3"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[3]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai3"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[3]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai4"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[4]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai4"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[4]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai5"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[5]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai5"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[5]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai6"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[6]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai6"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[6]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai7"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[7]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai7"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[7]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai8"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[8]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai8"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[8]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai9"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[9]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai9"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[9]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi0"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[0]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi0"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[0]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi1"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[1]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi1"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[1]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi2"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[2]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi2"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[2]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi3"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[3]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi3"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[3]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi4"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[4]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi4"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[4]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi5"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[5]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi5"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[5]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi6"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[6]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi6"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[6]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi7"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[7]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi7"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[7]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi8"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[8]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi8"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[8]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi9"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[9]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi9"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[9]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "num10"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/radar[0]/range",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "num1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/radar[0]/range",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/map/Row/row.ac",
@@ -3793,7 +8005,749 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "nav"
+            ],
+            "prop": "orientation/heading-deg",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai0"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[0]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai0"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[0]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai1"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[1]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai1"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[1]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai2"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[2]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai2"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[2]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai3"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[3]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai3"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[3]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai4"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[4]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai4"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[4]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai5"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[5]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai5"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[5]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai6"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[6]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai6"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[6]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai7"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[7]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai7"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[7]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai8"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[8]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai8"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[8]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai9"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[9]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "ai9"
+            ],
+            "prop": "instrumentation/radar/ai/models/aircraft[9]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi0"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[0]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi0"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[0]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi1"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[1]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi1"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[1]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi2"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[2]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi2"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[2]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi3"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[3]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi3"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[3]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi4"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[4]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi4"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[4]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi5"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[5]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi5"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[5]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi6"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[6]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi6"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[6]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi7"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[7]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi7"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[7]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi8"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[8]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi8"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[8]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi9"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[9]/radar/y-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "translate",
+            "objects": [
+              "multi9"
+            ],
+            "prop": "instrumentation/radar/ai/models/multiplayer[9]/radar/x-shift",
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "texanim": [
+          {
+            "objects": [
+              "num10"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/radar[0]/range",
+                "factor": 0.01,
+                "offset": 0,
+                "step": 10,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "objects": [
+              "num1"
+            ],
+            "steps": [
+              {
+                "kind": "translate",
+                "prop": "instrumentation/radar[0]/range",
+                "factor": 0.1,
+                "offset": 0,
+                "step": 1,
+                "scroll": 1,
+                "axis": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/map/Row/row.ac",
@@ -5241,7 +10195,237 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "groups": {
+          "AnimeTete": [
+            "tete",
+            "casque",
+            "lunettes"
+          ]
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/elevator",
+            "factor": -15,
+            "origin": [
+              0.366,
+              0.411,
+              -0.005
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -25,
+            "origin": [
+              0.366,
+              0.411,
+              -0.005
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": -10,
+            "origin": [
+              0.366,
+              0.411,
+              -0.005
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "brasD",
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/elevator",
+            "table": [
+              [
+                -1,
+                -20
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                25
+              ]
+            ],
+            "origin": [
+              0.4032,
+              0.3138,
+              -0.202
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/elevator",
+            "table": [
+              [
+                -1,
+                30
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -50
+              ]
+            ],
+            "origin": [
+              0.1938,
+              0.0782,
+              -0.202
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "brasD",
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/aileron",
+            "table": [
+              [
+                -1,
+                25
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -20
+              ]
+            ],
+            "origin": [
+              0.4032,
+              0.3138,
+              -0.202
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/aileron",
+            "table": [
+              [
+                -1,
+                -25
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                15
+              ]
+            ],
+            "origin": [
+              0.1938,
+              0.0782,
+              -0.202
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "piedG"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 15,
+            "origin": [
+              -0.413,
+              -0.268,
+              0.122
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "piedD"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -15,
+            "origin": [
+              -0.412,
+              -0.26,
+              -0.158
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Pilot/general_pilot.ac",
@@ -5263,7 +10447,237 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "groups": {
+          "AnimeTete": [
+            "tete",
+            "casque",
+            "lunettes"
+          ]
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/elevator",
+            "factor": -15,
+            "origin": [
+              0.366,
+              0.411,
+              -0.005
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -25,
+            "origin": [
+              0.366,
+              0.411,
+              -0.005
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "AnimeTete"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": -10,
+            "origin": [
+              0.366,
+              0.411,
+              -0.005
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "brasD",
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/elevator",
+            "table": [
+              [
+                -1,
+                -20
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                25
+              ]
+            ],
+            "origin": [
+              0.4032,
+              0.3138,
+              -0.202
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/elevator",
+            "table": [
+              [
+                -1,
+                30
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -50
+              ]
+            ],
+            "origin": [
+              0.1938,
+              0.0782,
+              -0.202
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "brasD",
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/aileron",
+            "table": [
+              [
+                -1,
+                25
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -20
+              ]
+            ],
+            "origin": [
+              0.4032,
+              0.3138,
+              -0.202
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "avantbrasD",
+              "manche"
+            ],
+            "prop": "controls/flight/aileron",
+            "table": [
+              [
+                -1,
+                -25
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                15
+              ]
+            ],
+            "origin": [
+              0.1938,
+              0.0782,
+              -0.202
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "piedG"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 15,
+            "origin": [
+              -0.413,
+              -0.268,
+              0.122
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "piedD"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -15,
+            "origin": [
+              -0.412,
+              -0.26,
+              -0.158
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/sticks/cyclic.ac",
@@ -5285,7 +10699,57 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "groups": {
+          "CyclicComplet": [
+            "yoke",
+            "hat",
+            "button1",
+            "button2",
+            "button3",
+            "button4",
+            "trigger2"
+          ]
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "CyclicComplet"
+            ],
+            "prop": "controls/flight/elevator",
+            "factor": -10,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "CyclicComplet"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": -10,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/sticks/collective.ac",
@@ -5307,7 +10771,39 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "groups": {
+          "CollectiveComplet": [
+            "collective",
+            "hat",
+            "button1",
+            "toggle1",
+            "toggle2",
+            "toggle3",
+            "switch1"
+          ]
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "CollectiveComplet"
+            ],
+            "prop": "controls/engines/engine[0]/throttle",
+            "factor": -20,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/sticks/cyclic.ac",
@@ -5329,7 +10825,57 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "groups": {
+          "CyclicComplet": [
+            "yoke",
+            "hat",
+            "button1",
+            "button2",
+            "button3",
+            "button4",
+            "trigger2"
+          ]
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "CyclicComplet"
+            ],
+            "prop": "controls/flight/elevator",
+            "factor": -10,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "CyclicComplet"
+            ],
+            "prop": "controls/flight/aileron",
+            "factor": -10,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/sticks/collective.ac",
@@ -5351,7 +10897,39 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "groups": {
+          "CollectiveComplet": [
+            "collective",
+            "hat",
+            "button1",
+            "toggle1",
+            "toggle2",
+            "toggle3",
+            "switch1"
+          ]
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "CollectiveComplet"
+            ],
+            "prop": "controls/engines/engine[0]/throttle",
+            "factor": -20,
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/Pedals/pedals.ac",
@@ -5373,7 +10951,46 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "pedalL"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 15,
+            "origin": [
+              0,
+              0.1108,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "pedalR"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -15,
+            "origin": [
+              0,
+              0.1108,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Interior/Panels/Instruments/Pedals/pedals.ac",
@@ -5395,7 +11012,46 @@
           "id": "cabin",
           "label": "Cockpit and cabin",
           "system": "interior"
-        }
+        },
+        "anim": [
+          {
+            "type": "rotate",
+            "objects": [
+              "pedalL"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": 15,
+            "origin": [
+              0,
+              0.1108,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "type": "rotate",
+            "objects": [
+              "pedalR"
+            ],
+            "prop": "controls/flight/rudder",
+            "factor": -15,
+            "origin": [
+              0,
+              0.1108,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "poseState": {}
       },
       {
         "file": "Models/Externals/MainRotor/mainrotor.ac",
