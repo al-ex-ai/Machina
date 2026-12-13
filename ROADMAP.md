@@ -82,9 +82,8 @@ One milestone per week. Each milestone ends with everything committed, `npm test
 
 ## M5. More aircraft and categories (in progress)
 
-- Shipped: 777, A380 real mesh, 707 full package, Spitfire Mk IX, P-51D (Warbirds collection), Helicopters category with classes and collections, Ju 52, Constellation L-1049H, DC-3, DHC-6, EC135, Tu-154B-2, Tu-144D, Yak-40, XB-70, Bell X-1, Caravelle, ATR 72, DC-10, DC-6B, CH-47D Chinook, Alouette III, B-17F, Bf 109 G-14, Lancaster B.I, Ju 87 B-2, He 111 H, Mosquito FB Mk VI, B-25J, Hughes H-4 Hercules (new Flying boats class)
+- Shipped: 777, A380 real mesh, 707 full package, Spitfire Mk IX, P-51D (Warbirds collection), Helicopters category with classes and collections, Ju 52, Constellation L-1049H, DC-3, DHC-6, EC135, Tu-154B-2, Tu-144D, Yak-40, XB-70, Bell X-1, Caravelle, ATR 72, DC-10, DC-6B, CH-47D Chinook, Alouette III, B-17F, Bf 109 G-14, Lancaster B.I, Ju 87 B-2, He 111 H, Mosquito FB Mk VI, B-25J, Hughes H-4 Hercules (new Flying boats class), Dornier Do X, Boeing 314 Clipper, PBY Catalina
 - In the workshop: Tu-154M (below the standard)
-- Next flying boats: Boeing 314 Clipper, Dornier Do X, PBY Catalina
 - Space category from NASA's public-domain models: Space Shuttle, ISS, Hubble, Curiosity
 
 ## M6. Data and authoring
