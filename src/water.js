@@ -2,6 +2,7 @@
 // trees on either side, and the spray and wake the hull throws up as it runs. The takeoff and landing are the
 // same simulation as on a runway (src/takeoff-sim.js), with the hull floating at its draft.
 import * as THREE from 'three';
+import { Water } from 'three/addons/objects/Water.js';
 
 const KT = 0.514444;
 let seed = 7;
@@ -11,9 +12,10 @@ const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647
  * A tileable ripple normal map: sums of waves that repeat over the tile, so the surface has no seams.
  * @returns {THREE.CanvasTexture}
  */
-function rippleNormals(size = 256) {
+function rippleNormals(size = 512) {
   seed = 3;
-  const waves = Array.from({ length: 14 }, () => ({ fx: Math.round((rnd() - 0.5) * 10), fy: Math.round((rnd() - 0.5) * 10) || 1, a: 0.4 + rnd(), p: rnd() * 6.28 }));
+  // Long swells and short chop: the shorter a wave, the lower it is, as on open water.
+  const waves = Array.from({ length: 40 }, (_, i) => { const f = 1 + Math.floor(rnd() * (i < 10 ? 4 : i < 25 ? 12 : 30)), th = rnd() * Math.PI * 2; return { fx: Math.round(f * Math.cos(th)), fy: Math.round(f * Math.sin(th)) || 1, a: (0.5 + rnd()) / Math.sqrt(f), p: rnd() * 6.28 }; });
   const h = new Float32Array(size * size);
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     let v = 0;
@@ -25,7 +27,7 @@ function rippleNormals(size = 256) {
   const ctx = c.getContext('2d'), img = ctx.createImageData(size, size);
   const at = (x, y) => h[((y + size) % size) * size + ((x + size) % size)];
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    const dx = (at(x + 1, y) - at(x - 1, y)) * 2.2, dy = (at(x, y + 1) - at(x, y - 1)) * 2.2;
+    const dx = (at(x + 1, y) - at(x - 1, y)) * 4, dy = (at(x, y + 1) - at(x, y - 1)) * 4;
     const n = new THREE.Vector3(-dx, -dy, 1).normalize(), i = (y * size + x) * 4;
     img.data[i] = (n.x * 0.5 + 0.5) * 255; img.data[i + 1] = (n.y * 0.5 + 0.5) * 255; img.data[i + 2] = (n.z * 0.5 + 0.5) * 255; img.data[i + 3] = 255;
   }
@@ -81,14 +83,15 @@ function createWake(root, hull, pivot, L, shade = 1) {
   const g = new THREE.Group();
   g.name = 'wake';
   // Spray: particles in world space, so they hang where they were thrown as the boat runs on.
-  const N = 1400, pos = new Float32Array(N * 3), vel = new Float32Array(N * 3), age = new Float32Array(N).fill(99), life = new Float32Array(N), size = new Float32Array(N), alpha = new Float32Array(N);
+  // Most of it droplets, thrown in sheets off the chines and falling back; a little mist that hangs and spreads.
+  const N = 4000, pos = new Float32Array(N * 3), vel = new Float32Array(N * 3), age = new Float32Array(N).fill(99), life = new Float32Array(N), size = new Float32Array(N), alpha = new Float32Array(N), base = new Float32Array(N), grow = new Float32Array(N);
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setAttribute('size', new THREE.BufferAttribute(size, 1));
   geo.setAttribute('alpha', new THREE.BufferAttribute(alpha, 1));
   const map = dot();
   const mat = new THREE.ShaderMaterial({
-    uniforms: { map: { value: map }, scale: { value: 600 }, tint: { value: new THREE.Color('#f4f8fa').multiplyScalar(shade) } },
+    uniforms: { map: { value: map }, scale: { value: 600 }, tint: { value: new THREE.Color('#eef4f7').multiplyScalar(shade) } },
     vertexShader: `attribute float size; attribute float alpha; varying float vA; uniform float scale;
       void main() { vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = size * scale / -mv.z; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `uniform sampler2D map; uniform vec3 tint; varying float vA;
@@ -169,7 +172,7 @@ function createWake(root, hull, pivot, L, shade = 1) {
       prevX = W.x;
       // Spray: heaviest over the hump and early on the step, thinning as the hull lifts out.
       const k = onWater ? Math.min(1, v / (0.3 * vr)) * (1 - 0.6 * Math.min(1, Math.max(0, (v - 0.5 * vr) / (0.5 * vr)))) * (1 - Math.min(1, (s.h ?? 0) / 0.3)) : 0;
-      const rate = k * 900;
+      const rate = k * 2600;
       next += rate * dt;
       let j = 0;
       while (next >= 1) {
@@ -178,19 +181,24 @@ function createWake(root, hull, pivot, L, shade = 1) {
         const side = rnd() < 0.5 ? 1 : -1, fwd = (rnd() - 0.2) * 0.35 * L;
         V.set(pivot.x - fwd, pivot.y + (s.dip ?? 0) * 0.6, side * beam * 0.5).applyMatrix4(root.matrix);
         pos[j * 3] = V.x; pos[j * 3 + 1] = Math.max(0.2, V.y * 0.2); pos[j * 3 + 2] = V.z;
-        const out = (2 + rnd() * 6) * (0.4 + k), up = (2 + rnd() * 7) * (0.3 + k);
-        vel[j * 3] = vx * (0.35 + 0.3 * rnd()); vel[j * 3 + 1] = up; vel[j * 3 + 2] = side * out;
-        age[j] = 0; life[j] = 0.8 + rnd() * 1.4; size[j] = beam * (0.25 + rnd() * 0.45);
+        const mist = rnd() < 0.12;
+        const out = (3 + rnd() * 7) * (0.4 + k), up = (1.5 + rnd() * 6) * (0.3 + k);
+        vel[j * 3] = vx * (0.3 + 0.4 * rnd()); vel[j * 3 + 1] = mist ? up * 0.4 : up; vel[j * 3 + 2] = side * out * (mist ? 0.5 : 1);
+        age[j] = 0;
+        if (mist) { life[j] = 1.5 + rnd() * 1.5; size[j] = beam * (0.3 + rnd() * 0.35); base[j] = 0.22; grow[j] = 1.2; }
+        else { life[j] = 0.5 + rnd() * 0.9; size[j] = beam * (0.04 + rnd() * 0.09); base[j] = 0.9; grow[j] = 0.15; }
       }
       for (let i = 0; i < N; i++) {
         if (age[i] > life[i]) { alpha[i] = 0; continue; }
         age[i] += dt;
         vel[i * 3 + 1] -= 9.81 * dt;
         pos[i * 3] += vel[i * 3] * dt; pos[i * 3 + 1] += vel[i * 3 + 1] * dt; pos[i * 3 + 2] += vel[i * 3 + 2] * dt;
-        if (pos[i * 3 + 1] < 0) { pos[i * 3 + 1] = 0; vel[i * 3 + 1] = 0; }
+        // A droplet that falls back into the sea is gone; mist settles and thins.
+        if (pos[i * 3 + 1] < 0) { if (grow[i] < 1) { age[i] = life[i] + 1; alpha[i] = 0; continue; } pos[i * 3 + 1] = 0; vel[i * 3 + 1] = 0; }
+        vel[i * 3] *= 1 - 0.6 * dt; vel[i * 3 + 2] *= 1 - 0.6 * dt; // air drag
         const f = age[i] / life[i];
-        alpha[i] = 0.75 * (1 - f) * Math.min(1, f * 8);
-        size[i] *= 1 + dt * 0.8;
+        alpha[i] = base[i] * (1 - f) * Math.min(1, f * 10);
+        size[i] *= 1 + dt * grow[i];
       }
       geo.attributes.position.needsUpdate = geo.attributes.alpha.needsUpdate = geo.attributes.size.needsUpdate = true;
       // Wake: a sample every few metres while the hull is in the water (and a still one while it floats).
@@ -220,12 +228,25 @@ export function buildWaterScenery(root, pivot, { width, length, start, time = 'd
   g.name = 'water-scenery';
   seed = 7;
   const night = time === 'night', dusk = time === 'dusk';
-  // The surface: deep blue-green with moving ripples, glossy enough to carry the sky.
+  // The surface: a mirror of the sky, the shores and the airplane itself, broken up by ripples sampled at
+  // several scales and drifting different ways (so no tile repeats), deep blue-green looking down into it and
+  // bright toward the horizon, with the sun's glitter on it.
   const normals = rippleNormals();
-  normals.repeat.set(1500, 1500);
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(18000, 18000), new THREE.MeshStandardMaterial({
-    color: night ? '#0c2230' : dusk ? '#1d3c4c' : '#24566b', roughness: 0.22, metalness: 0.0, normalMap: normals, normalScale: new THREE.Vector2(0.22, 0.22),
-  }));
+  const sea = new Water(new THREE.PlaneGeometry(18000, 18000), {
+    textureWidth: 1024, textureHeight: 1024, waterNormals: normals, fog: true, alpha: 1,
+    sunDirection: new THREE.Vector3(-0.45, night ? 0.2 : dusk ? 0.25 : 0.75, 0.5).normalize(),
+    sunColor: night ? 0x1c2433 : dusk ? 0xffb27a : 0xfff4e0,
+    waterColor: night ? 0x03121a : dusk ? 0x0e2c38 : 0x0f3d4c,
+    distortionScale: 3.5,
+  });
+  // Ripples a few metres long, the size an airplane's wake and the chop of a sheltered harbour share.
+  sea.material.uniforms.size.value = 2.5;
+  // Water reflects 2% of the light straight down and nearly all of it at a grazing angle (the module's 30% made
+  // it milky, a mirror of the pale sky even underfoot): deep water below, the sky toward the horizon.
+  sea.material.fragmentShader = sea.material.fragmentShader
+    .replace('float rf0 = 0.3;', 'float rf0 = 0.02;')
+    .replace('vec3( 0.1 ) + reflectionSample * 0.9', 'waterColor * 0.4 + reflectionSample * 0.85');
+  sea.material.needsUpdate = true;
   sea.rotation.x = -Math.PI / 2;
   sea.position.set(start - length / 2, 0, 0);
   sea.receiveShadow = true;
@@ -295,7 +316,7 @@ export function buildWaterScenery(root, pivot, { width, length, start, time = 'd
     group: g,
     update(t, ctx) {
       // Ripples drift with the breeze.
-      normals.offset.set((t * 0.004) % 1, (t * 0.0025) % 1);
+      sea.material.uniforms.time.value = t * 0.35;
       if (ctx?.s) {
         const dt = prevT === null || t < prevT ? 0 : t - prevT;
         if (prevT !== null && t < prevT) wake.reset();
@@ -304,7 +325,7 @@ export function buildWaterScenery(root, pivot, { width, length, start, time = 'd
       }
     },
     reset() { wake.reset(); prevT = null; },
-    dispose() { normals.dispose(); map.dispose(); wake.dispose(); },
+    dispose() { normals.dispose(); map.dispose(); wake.dispose(); sea.material.uniforms.mirrorSampler.value?.dispose?.(); },
   };
 }
 
