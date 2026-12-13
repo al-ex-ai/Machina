@@ -200,7 +200,7 @@ function rotorBlur(root, rotors) {
     set(k) {
       for (const o of blades) {
         if (!saved.has(o)) { saved.set(o, o.material); o.material = [o.material].flat().map(m => m.clone()); if (!Array.isArray(saved.get(o))) o.material = o.material[0]; }
-        for (const m of [o.material].flat()) { m.transparent = k > 0; m.opacity = 1 - 0.85 * k; m.depthWrite = k < 0.5; }
+        for (const m of [o.material].flat()) { m.transparent = k > 0; m.opacity = 1 - 0.92 * k; m.depthWrite = k < 0.5; }
       }
       for (const disc of discs) { disc.visible = k > 0.02; disc.material.opacity = 0.3 * k; }
     },

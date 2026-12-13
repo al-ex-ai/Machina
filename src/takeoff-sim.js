@@ -364,7 +364,7 @@ export function createTakeoffSim(root, model, opts = {}) {
     if (tails.length) {
       const c = centroid(tails), axis = shaftOf(tails, c, new THREE.Vector3(0, 0, 1));
       discOf(tails, c, axis);
-      for (const i of tails) spins.push({ o: i.o, c, axis, dir: 1, rate: 2.5 });
+      for (const i of tails) spins.push({ o: i.o, c, axis, dir: 1, rate: 2 });
     }
     for (const sp of spins) {
       sp.m0 = sp.o.matrix.clone();
@@ -372,13 +372,15 @@ export function createTakeoffSim(root, model, opts = {}) {
       sp.fromRoot = sp.toRoot.clone().invert();
     }
     const R = new THREE.Matrix4(), T = new THREE.Matrix4(), B = new THREE.Matrix4();
-    let angle = 0;
+    let angle = 0, speed = 0;
     return {
       count: spins.length, discs,
-      // speed: 0 stopped .. 1 flight rpm, shown at two turns a second for the main rotor, blurred (a real one turns
-      // about five, which a screen's frame rate would freeze or run backwards).
-      turn: (dt, speed) => { angle += 720 * speed * dt; },
+      // speed: 0 stopped .. 1 flight rpm. The blades advance a fixed 6 degrees each frame drawn at full rpm (a tenth
+      // of the gap between six blades), whatever the frame rate: turning by time, a slow frame rate makes them jump
+      // most of the way to the next blade, and they seem to shake or creep backwards. The blur shows the speed.
+      turn: (dt, k) => { speed = k; },
       apply: () => {
+        angle += 6 * speed;
         for (const sp of spins) {
           R.makeRotationAxis(sp.axis, THREE.MathUtils.degToRad(angle * sp.rate * sp.dir));
           T.makeTranslation(sp.c.x, sp.c.y, sp.c.z).multiply(R).multiply(B.makeTranslation(-sp.c.x, -sp.c.y, -sp.c.z));
@@ -388,7 +390,7 @@ export function createTakeoffSim(root, model, opts = {}) {
         }
       },
       rest: () => {
-        angle = 0;
+        angle = 0; speed = 0;
         for (const sp of spins) { sp.o.matrix.copy(sp.m0); sp.o.matrix.decompose(sp.o.position, sp.o.quaternion, sp.o.scale); sp.o.matrixAutoUpdate = true; sp.o.matrixWorldNeedsUpdate = true; }
       },
     };
